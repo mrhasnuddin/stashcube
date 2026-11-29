@@ -268,4 +268,5 @@ export const descriptions = {
   'liquid-charts': 'React charts in liquid, glass, and light styles installed directly as source with the shadcn CLI.',
   'aura-clash-ui': 'Twelve zero-dependency web component controls with real-time anime fighting-game WebGL2 shaders, Canvas2D sakuga VFX, inked katakana SFX, and audio.',
   'type-garden': 'Interactive generative typography canvas by Akshat Agarwal where every keystroke grows animated botanical flowers with poster mode, SVG/PNG export, and copyable code.',
+  'openmotion': 'Open-source Claude Motion & CapCut alternative: full-stack agentic video studio with 300+ Motion.md guides, HTML-to-MP4 editing, and support for 22 coding agents.',
 };

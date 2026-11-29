@@ -1,0 +1,37 @@
+{
+  "slug": "openmotion",
+  "title": "OpenMotion",
+  "url": "https://github.com/nexu-io/openmotion",
+  "description": "Open-source Claude Motion & CapCut alternative: full-stack agentic video studio with 300+ Motion.md guides, HTML-to-MP4 editing, and support for 22 coding agents.",
+  "category": "motion",
+  "subcategory": "ai-motion",
+  "tags": [
+    "motion",
+    "video",
+    "ai-video",
+    "skills",
+    "mcp",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "html-video",
+    "open-source"
+  ],
+  "install": [
+    "npx skills add nexu-io/openmotion --skill openmotion"
+  ],
+  "also": [
+    {
+      "category": "skills",
+      "subcategory": "motion"
+    },
+    {
+      "category": "mcp-agents",
+      "subcategory": "agent-tools"
+    }
+  ],
+  "thumbnail": "/thumbs/openmotion.webp",
+  "addedAt": "2026-11-29T19:24:00.000Z",
+  "source": "manual",
+  "order": 283
+}
