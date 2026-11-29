@@ -267,4 +267,5 @@ export const descriptions = {
   'gemini-4-neon-skills': 'Curated directory of official skills, plugins, MCP servers, and guides from Google and Googlers — copy one prompt to install them all.',
   'liquid-charts': 'React charts in liquid, glass, and light styles installed directly as source with the shadcn CLI.',
   'aura-clash-ui': 'Twelve zero-dependency web component controls with real-time anime fighting-game WebGL2 shaders, Canvas2D sakuga VFX, inked katakana SFX, and audio.',
+  'type-garden': 'Interactive generative typography canvas by Akshat Agarwal where every keystroke grows animated botanical flowers with poster mode, SVG/PNG export, and copyable code.',
 };

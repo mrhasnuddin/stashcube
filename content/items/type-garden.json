@@ -1,0 +1,32 @@
+{
+  "slug": "type-garden",
+  "title": "Type Garden",
+  "url": "https://type-garden.vercel.app/",
+  "description": "Interactive generative typography canvas by Akshat Agarwal where every keystroke grows animated botanical flowers with poster mode, SVG/PNG export, and copyable code.",
+  "category": "fonts",
+  "subcategory": "typefaces-tools",
+  "tags": [
+    "typography",
+    "generative",
+    "interactive",
+    "canvas",
+    "svg",
+    "poster",
+    "text-effects",
+    "creative-coding"
+  ],
+  "also": [
+    {
+      "category": "ui",
+      "subcategory": "text-effects"
+    },
+    {
+      "category": "colors-effects",
+      "subcategory": "shaders-effects"
+    }
+  ],
+  "thumbnail": "/thumbs/type-garden.webp",
+  "addedAt": "2026-11-29T15:06:00.000Z",
+  "source": "manual",
+  "order": 282
+}
