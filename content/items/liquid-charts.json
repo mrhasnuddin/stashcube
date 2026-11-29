@@ -1,0 +1,25 @@
+{
+  "slug": "liquid-charts",
+  "title": "Liquid Charts",
+  "url": "https://liquid.ojieame.design/",
+  "description": "React charts in liquid, glass, and light styles installed directly as source with the shadcn CLI.",
+  "category": "ui",
+  "subcategory": "dashboards-charts",
+  "tags": [
+    "charts",
+    "data-viz",
+    "shadcn",
+    "react",
+    "liquid-glass",
+    "ui",
+    "dashboards",
+    "components"
+  ],
+  "install": [
+    "npx shadcn@latest add https://liquid.ojieame.design/r/liquid-starter.json"
+  ],
+  "thumbnail": "/thumbs/liquid-charts.webp",
+  "addedAt": "2026-11-29T12:49:00.000Z",
+  "source": "manual",
+  "order": 280
+}
