@@ -266,4 +266,5 @@ export const descriptions = {
   'line-art-animation': 'A Claude skill and TypeScript library for animated line-art SVG components: ink-on-paper figures that walk and react in scenes with day/night cycles.',
   'gemini-4-neon-skills': 'Curated directory of official skills, plugins, MCP servers, and guides from Google and Googlers — copy one prompt to install them all.',
   'liquid-charts': 'React charts in liquid, glass, and light styles installed directly as source with the shadcn CLI.',
+  'aura-clash-ui': 'Twelve zero-dependency web component controls with real-time anime fighting-game WebGL2 shaders, Canvas2D sakuga VFX, inked katakana SFX, and audio.',
 };
