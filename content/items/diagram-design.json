@@ -2,7 +2,7 @@
   "slug": "diagram-design",
   "title": "diagram-design",
   "url": "https://github.com/cathrynlavery/diagram-design",
-  "description": "Editorial diagram design for coding agents: 44 diagram types as self-contained HTML and SVG.",
+  "description": "Editorial diagram design for coding agents: 52 diagram types as self-contained HTML and SVG with no shadows and no Mermaid slop.",
   "category": "skills",
   "tags": [
     "diagrams",
