@@ -1,0 +1,22 @@
+{
+  "slug": "gemini-4-neon-skills",
+  "title": "Gemini 4 Neon Skills",
+  "url": "https://0xcodila.com/gemini-4-neon/",
+  "description": "Curated directory of official skills, plugins, MCP servers, and guides from Google and Googlers — copy one prompt to install them all.",
+  "category": "skills",
+  "subcategory": "registries",
+  "tags": [
+    "skills",
+    "gemini",
+    "antigravity",
+    "google",
+    "registry",
+    "mcp",
+    "plugins",
+    "agents"
+  ],
+  "thumbnail": "/thumbs/gemini-4-neon-skills.webp",
+  "addedAt": "2026-11-29T12:10:00.000Z",
+  "source": "manual",
+  "order": 279
+}
