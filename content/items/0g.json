@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/0g.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 91
+  "order": 91,
+  "visual": {
+    "theme": "mixed",
+    "aesthetic": [
+      "technical",
+      "playful"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "shader-bg",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#A85BD2",
+      "#F3BEE0",
+      "#7958A8",
+      "#D58FDB"
+    ],
+    "designNotes": "Violet and pink gradient backgrounds behind clean card sections for a decentralized AI chain."
+  }
 }

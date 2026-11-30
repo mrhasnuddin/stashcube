@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/fancy-design.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 130
+  "order": 130,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "playful",
+      "luxury"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "webgl",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#BFAAE2",
+      "#F6C0D2",
+      "#F3ECF7",
+      "#2ED1FE"
+    ],
+    "designNotes": "Soft lilac and pink gradients with glossy 3D objects and clear subscription tiers."
+  }
 }

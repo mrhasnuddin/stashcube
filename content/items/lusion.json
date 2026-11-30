@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/lusion.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 104
+  "order": 104,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "kinetic-3d",
+      "luxury"
+    ],
+    "layout": [
+      "interactive-stage",
+      "full-bleed-hero"
+    ],
+    "motion": [
+      "webgl",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#BEBEC0",
+      "#17181B",
+      "#434348",
+      "#1D41DB"
+    ],
+    "designNotes": "Real-time metallic WebGL scenes tied closely to scroll progression."
+  }
 }

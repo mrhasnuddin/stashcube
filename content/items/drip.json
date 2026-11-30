@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/drip.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 99
+  "order": 99,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "playful"
+    ],
+    "layout": [
+      "bento",
+      "grid-index"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#09090D",
+      "#2E2E32",
+      "#474649",
+      "#FFFFFF"
+    ],
+    "designNotes": "Dark creator marketplace built around dense media grids and Solana-native UI."
+  }
 }

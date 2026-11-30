@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/kpr-story.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 131
+  "order": 131,
+  "visual": {
+    "theme": "mixed",
+    "aesthetic": [
+      "brutalist",
+      "kinetic-3d"
+    ],
+    "layout": [
+      "interactive-stage",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "webgl",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#E9B9A0",
+      "#7F75BD",
+      "#120417",
+      "#2B1640"
+    ],
+    "designNotes": "Sci-fi terminal story site in muted coral, violet and dark purple with interactive chapters."
+  }
 }

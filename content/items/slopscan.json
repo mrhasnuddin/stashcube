@@ -22,5 +22,27 @@
   "thumbnail": "/thumbs/slopscan.webp",
   "addedAt": "2026-11-02T16:17:05.681Z",
   "source": "manual",
-  "order": 234
+  "order": 234,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#D5DEDB",
+      "#5E605F",
+      "#767877"
+    ],
+    "designNotes": "Clean white and pale sage audit tool with direct score readouts and plain copy."
+  }
 }

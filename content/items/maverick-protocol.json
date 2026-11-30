@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/maverick-protocol.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 89
+  "order": 89,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "minimal"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "shader-bg",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#090919",
+      "#353442",
+      "#8C8C94",
+      "#5B5A65"
+    ],
+    "designNotes": "Dark navy DeFi site with readable liquidity metrics and subtle background glow."
+  }
 }

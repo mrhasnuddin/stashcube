@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/easya.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 88
+  "order": 88,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "playful"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#04131C",
+      "#303145",
+      "#5E6064",
+      "#483291"
+    ],
+    "designNotes": "Dark teal developer learning site with structured quest cards and clear onboarding."
+  }
 }

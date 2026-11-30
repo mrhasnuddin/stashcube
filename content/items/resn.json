@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/resn.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 103
+  "order": 103,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "kinetic-3d",
+      "luxury"
+    ],
+    "layout": [
+      "interactive-stage",
+      "full-bleed-hero"
+    ],
+    "motion": [
+      "webgl",
+      "shader-bg"
+    ],
+    "palette": [
+      "#010101",
+      "#464646",
+      "#626262",
+      "#7B7B7B"
+    ],
+    "designNotes": "All-black creative studio site known for weird, interactive WebGL set pieces."
+  }
 }

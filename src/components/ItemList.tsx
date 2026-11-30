@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ItemView } from "@/lib/content";
 import { InstallBlock } from "./InstallBlock";
+import { LazyThumb } from "./LazyThumb";
 import { NewBadge } from "./NewBadge";
 import { PixelCells } from "./PixelCells";
 import { PixelArrow } from "./pixel";
@@ -18,7 +18,7 @@ export function ItemList({ items, showCategory = true }: { items: ItemView[]; sh
           <li key={i.slug}>
             <details className="lrow">
               <summary>
-                <span className="row-thumb">{i.thumbnail ? <Image src={i.thumbnail} alt="" width={44} height={44} /> : null}</span>
+                <span className="row-thumb">{i.thumbnail ? <LazyThumb src={i.thumbnail} width={44} height={44} /> : null}</span>
                 <span className="row-title">
                   <b>{i.title}</b>
                   <small>{host}</small>
@@ -26,7 +26,6 @@ export function ItemList({ items, showCategory = true }: { items: ItemView[]; sh
                 <span className="row-desc">{i.description}</span>
                 <span className="row-meta">
                   {i.comingSoon ? <span className="badge soon">COMING SOON</span> : null}
-                  {i.pick ? <span className="badge pick">PICK</span> : null}
                   <NewBadge since={i.newSince} />
                   {showCategory || i.home ? <span className="badge out">{i.categoryName}</span> : null}
                 </span>

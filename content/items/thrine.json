@@ -14,5 +14,27 @@
   "thumbnail": "/thumbs/thrine.webp",
   "addedAt": "2026-10-19T14:51:03.823Z",
   "source": "manual",
-  "order": 192
+  "order": 192,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "kinetic-3d",
+      "minimal"
+    ],
+    "layout": [
+      "interactive-stage",
+      "grid-index"
+    ],
+    "motion": [
+      "webgl",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#030302",
+      "#5DACED",
+      "#2C1B07",
+      "#2F7ED5"
+    ],
+    "designNotes": "Dark studio-lit 3D template editor framed inside clean browser chrome."
+  }
 }

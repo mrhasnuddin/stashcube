@@ -49,7 +49,7 @@ export function SearchResults({ items }: { items: ItemView[] }) {
       </label>
       <div className="listing-bar">
         <p className="label result-count" aria-live="polite">
-          {q.trim() ? `${results.length} ${results.length === 1 ? "result" : "results"} for “${q.trim()}”` : `${items.length} links in the stash`}
+          {q.trim() ? `${results.length} ${results.length === 1 ? "result" : "results"} for "${q.trim()}"` : `${items.length} links in the stash`}
         </p>
         <ViewToggle />
       </div>

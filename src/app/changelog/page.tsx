@@ -3,7 +3,11 @@ import { PageHeader } from "@/components/PageHeader";
 import { pageMeta } from "@/lib/site";
 import { getChangelog, type ChangeType, type ChangelogEntry } from "@/lib/content";
 
-export const metadata: Metadata = pageMeta({ title: "Changelog", description: "What changed in Stashcube, latest build first.", path: "/changelog" });
+export const metadata: Metadata = pageMeta({
+  title: "Changelog",
+  description: "Release history and updates for Stashcube, including new curated tools, starter packs, MCP endpoints, and design improvements.",
+  path: "/changelog",
+});
 
 const LABELS: Record<ChangeType, string> = { added: "Added", changed: "Changed", fixed: "Fixed" };
 const ORDER: ChangeType[] = ["added", "changed", "fixed"];

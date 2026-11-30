@@ -14,5 +14,27 @@
   "thumbnail": "/thumbs/overseer.webp",
   "addedAt": "2026-10-19T16:24:18.013Z",
   "source": "manual",
-  "order": 199
+  "order": 199,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "bento",
+      "split-hero"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#F0F4F1",
+      "#A8D8C1",
+      "#83CEA8",
+      "#7A7162"
+    ],
+    "designNotes": "Light-mode AI observability dashboard with pale sage panels and dense trace tables."
+  }
 }

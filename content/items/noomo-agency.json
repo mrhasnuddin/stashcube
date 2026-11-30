@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/noomo-agency.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 107
+  "order": 107,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "kinetic-3d",
+      "playful"
+    ],
+    "layout": [
+      "interactive-stage",
+      "full-bleed-hero"
+    ],
+    "motion": [
+      "webgl",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#ACBDE7",
+      "#D7C4EA",
+      "#010102",
+      "#41444E"
+    ],
+    "designNotes": "Periwinkle and lavender 3D worlds built around playful scroll transitions."
+  }
 }

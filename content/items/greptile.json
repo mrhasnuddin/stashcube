@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/greptile.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 124
+  "order": 124,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "brutalist",
+      "technical"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#2EEA9F",
+      "#5CEFA1",
+      "#F2C6FE",
+      "#2A5F49"
+    ],
+    "designNotes": "Bright mint-green hero that skips the usual dark devtool look in favor of sharp copy."
+  }
 }

@@ -12,5 +12,27 @@
   "addedAt": "2026-10-10",
   "source": "notion",
   "order": 39,
-  "subcategory": "saas-ai"
+  "subcategory": "saas-ai",
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "editorial"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#F0EEE1",
+      "#1F1F1F",
+      "#474644",
+      "#A8A7A1"
+    ],
+    "designNotes": "Warm off-white background, dark charcoal type and tidy agency layout blocks."
+  }
 }

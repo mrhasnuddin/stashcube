@@ -12,5 +12,26 @@
   "thumbnail": "/thumbs/m-studio-paris.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 111
+  "order": 111,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "luxury"
+    ],
+    "layout": [
+      "grid-index",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "static-crisp",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#FCFBFC",
+      "#FAFAFA"
+    ],
+    "designNotes": "Pure white gallery for Paris photo studios with clean architectural crops and quiet type."
+  }
 }

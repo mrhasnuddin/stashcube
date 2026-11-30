@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/tempo.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 93
+  "order": 93,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "split-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "static-crisp",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#A6A6A6",
+      "#7E7E7E",
+      "#323232"
+    ],
+    "designNotes": "White and graphite payments site with plain institutional typography."
+  }
 }

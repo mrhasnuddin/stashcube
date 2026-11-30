@@ -11,5 +11,26 @@
   "thumbnail": "/thumbs/tenbin.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 98
+  "order": 98,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "luxury",
+      "technical"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "shader-bg"
+    ],
+    "palette": [
+      "#131313",
+      "#2F2F2F",
+      "#606060"
+    ],
+    "designNotes": "Dark monochrome tokenization site with thin hairline dividers and steady pacing."
+  }
 }

@@ -13,7 +13,27 @@ const merged: [string, string, string][] = [
   ["github", "skills", "registries"],
 ];
 
+const DISCOVERY_LINK_HEADER = [
+  '</llms.txt>; rel="describedby"; type="text/plain"',
+  '</llms-full.txt>; rel="describedby"; type="text/plain"',
+  '</SKILL.md>; rel="describedby"; type="text/markdown"',
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+  '</.well-known/mcp/server-card.json>; rel="service-meta"; type="application/json"',
+].join(", ");
+
 const nextConfig: NextConfig = {
+  async headers() {
+    const baseHeaders = [{ key: "Link", value: DISCOVERY_LINK_HEADER }];
+    if (process.env.VERCEL_ENV === "preview") {
+      baseHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+    }
+    return [
+      {
+        source: "/:path*",
+        headers: baseHeaders,
+      },
+    ];
+  },
   async redirects() {
     // 2026-10: the gallery and UI-details groups of Inspiration became the Galleries category
     const split = ["galleries", "ui-details"].map((sub) => ({
@@ -22,7 +42,11 @@ const nextConfig: NextConfig = {
       destination: sub === "galleries" ? "/c/galleries" : "/c/galleries?sub=ui-details",
       permanent: true,
     }));
-    return [...split, ...merged.map(([from, to, sub]) => ({ source: `/c/${from}`, destination: `/c/${to}?sub=${sub}`, permanent: true }))];
+    return [
+      { source: "/picks", destination: "/packs", permanent: true },
+      ...split,
+      ...merged.map(([from, to, sub]) => ({ source: `/c/${from}`, destination: `/c/${to}?sub=${sub}`, permanent: true })),
+    ];
   },
   /* config options here */
   cacheComponents: true,

@@ -14,5 +14,27 @@
   "thumbnail": "/thumbs/heron-ai.webp",
   "addedAt": "2026-10-13T10:35:13.053Z",
   "source": "manual",
-  "order": 169
+  "order": 169,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "industrial"
+    ],
+    "layout": [
+      "split-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#F5F3EF",
+      "#DBDAD6",
+      "#AAAAA6",
+      "#61625F"
+    ],
+    "designNotes": "Warm paper background with architectural line drawings and spec callouts."
+  }
 }

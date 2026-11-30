@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/solflare.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 95
+  "order": 95,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "brutalist",
+      "playful"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#FFEF45",
+      "#141618",
+      "#78732A",
+      "#ACA435"
+    ],
+    "designNotes": "Bright yellow and charcoal contrast that gives this Solana wallet instant recall."
+  }
 }

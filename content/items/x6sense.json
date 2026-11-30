@@ -15,5 +15,27 @@
   "thumbnail": "/thumbs/x6sense.webp",
   "addedAt": "2026-10-19T17:16:27.148Z",
   "source": "manual",
-  "order": 209
+  "order": 209,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "editorial"
+    ],
+    "layout": [
+      "spatial-canvas",
+      "grid-index"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#FDFDFD",
+      "#D5D7DB",
+      "#8897AB",
+      "#ACB9C9"
+    ],
+    "designNotes": "Plain white design-reference board that keeps the UI out of the way of the screenshots."
+  }
 }

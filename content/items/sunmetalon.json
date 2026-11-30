@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/sunmetalon.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 129
+  "order": 129,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "industrial",
+      "luxury"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "webgl"
+    ],
+    "palette": [
+      "#1C1810",
+      "#472B18",
+      "#EBE7E1",
+      "#93745F"
+    ],
+    "designNotes": "Bronze and dark charcoal industrial storytelling built around dramatic metal visuals."
+  }
 }

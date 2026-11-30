@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/active-theory.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 102
+  "order": 102,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "kinetic-3d",
+      "luxury"
+    ],
+    "layout": [
+      "interactive-stage",
+      "full-bleed-hero"
+    ],
+    "motion": [
+      "webgl",
+      "shader-bg"
+    ],
+    "palette": [
+      "#171448",
+      "#444279",
+      "#4645A4",
+      "#7678A9"
+    ],
+    "designNotes": "Dark indigo WebGL stage with soft lighting and cursor-reactive scene transitions."
+  }
 }

@@ -17,5 +17,27 @@
   "thumbnail": "/thumbs/shopify-supply.webp",
   "addedAt": "2026-11-23T03:23:00.000Z",
   "source": "manual",
-  "order": 267
+  "order": 267,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "editorial",
+      "kinetic-3d"
+    ],
+    "layout": [
+      "spatial-canvas",
+      "grid-index"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#9CA7D3",
+      "#EBEDF1",
+      "#2B2C32",
+      "#7E8AAA"
+    ],
+    "designNotes": "Spatial commerce canvas on periwinkle gray with tactile product filters."
+  }
 }

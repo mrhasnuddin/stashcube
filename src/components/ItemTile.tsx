@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ItemView } from "@/lib/content";
+import { LazyThumb } from "./LazyThumb";
 import { NewBadge } from "./NewBadge";
 import { PixelArrow, PixelPlaceholder, PopCube } from "./pixel";
 
@@ -19,14 +19,13 @@ export function ItemTile({ item, priority = false }: { item: ItemView; priority?
         <i className="c" />
         <div className="thumb">
           {item.thumbnail ? (
-            <Image src={item.thumbnail} alt="" fill sizes="(max-width: 820px) 100vw, 280px" priority={priority} className="thumb-img" />
+            <LazyThumb src={item.thumbnail} fill sizes="(max-width: 820px) 100vw, 280px" priority={priority} className="thumb-img" />
           ) : (
             <PixelPlaceholder seed={item.slug} />
           )}
-          {item.comingSoon || item.pick || item.newSince || item.home ? (
+          {item.comingSoon || item.newSince || item.home ? (
             <span className="thumb-badges">
               {item.comingSoon ? <span className="badge soon">COMING SOON</span> : null}
-              {item.pick ? <span className="badge pick">PICK</span> : null}
               <NewBadge since={item.newSince} />
               {item.home ? <span className="badge out home">{item.home.name}</span> : null}
             </span>

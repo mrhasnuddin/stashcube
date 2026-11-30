@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/jackie-zhang.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 119
+  "order": 119,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "editorial",
+      "luxury"
+    ],
+    "layout": [
+      "editorial-scroll",
+      "grid-index"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#F2DFCD",
+      "#EEBEAB",
+      "#1D1D1D",
+      "#D14B38"
+    ],
+    "designNotes": "Warm peach-neutral portfolio with calm typography and plenty of whitespace."
+  }
 }

@@ -12,5 +12,26 @@
   "thumbnail": "/thumbs/silencio.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 105
+  "order": 105,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "luxury"
+    ],
+    "layout": [
+      "editorial-scroll",
+      "grid-index"
+    ],
+    "motion": [
+      "static-crisp",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#F0F1EF",
+      "#E0DEDD",
+      "#FEFEFE"
+    ],
+    "designNotes": "Alabaster studio site with wide open whitespace so brand marks carry the page."
+  }
 }

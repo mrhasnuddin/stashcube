@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/spark.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 97
+  "order": 97,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "minimal"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#101014",
+      "#DBDBDC",
+      "#47464A",
+      "#757477"
+    ],
+    "designNotes": "High-contrast charcoal and silver DeFi page focused on clear stablecoin rate numbers."
+  }
 }

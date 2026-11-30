@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 /*
@@ -31,9 +32,11 @@ const noise = (a: number, b: number, s: number) =>
   (Math.sin(a * 0.37 + b * 0.21 + s) + Math.sin(a * 0.11 - b * 0.43 + s * 2.3) + Math.sin(a * 0.07 + b * 0.05 + s * 5.1)) / 3;
 
 export function PixelTexture() {
+  const pathname = usePathname();
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (pathname === "/") return;
     const cv = ref.current;
     if (!cv) return;
     const draw = () => {
@@ -81,7 +84,9 @@ export function PixelTexture() {
       clearTimeout(timer);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [pathname]);
+
+  if (pathname === "/") return null;
 
   return <canvas ref={ref} className="tex tex-pixels" aria-hidden="true" />;
 }

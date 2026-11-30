@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/shardeum.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 87
+  "order": 87,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "playful"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "shader-bg",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#3042FA",
+      "#7144B1",
+      "#222DAB",
+      "#6AA179"
+    ],
+    "designNotes": "Cobalt and violet blockchain landing page with layered gradients and modular cards."
+  }
 }

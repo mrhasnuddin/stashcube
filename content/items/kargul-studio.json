@@ -15,5 +15,27 @@
   "thumbnail": "/thumbs/kargul-studio.webp",
   "addedAt": "2026-10-19T16:57:39.338Z",
   "source": "manual",
-  "order": 205
+  "order": 205,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "editorial"
+    ],
+    "layout": [
+      "grid-index",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#EFEFEF",
+      "#C1C1C1",
+      "#616161",
+      "#8F8F8F"
+    ],
+    "designNotes": "Monochrome light-gray studio index driven by strict grid alignment."
+  }
 }

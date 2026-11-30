@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/manifold.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 90
+  "order": 90,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#222222",
+      "#7A7A7A",
+      "#464646",
+      "#A7A7A7"
+    ],
+    "designNotes": "Dark charcoal creator tools site with restrained hierarchy and focused product previews."
+  }
 }

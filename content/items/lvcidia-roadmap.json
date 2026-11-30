@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/lvcidia-roadmap.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 100
+  "order": 100,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "kinetic-3d",
+      "brutalist"
+    ],
+    "layout": [
+      "interactive-stage",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "webgl",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#5F0F08",
+      "#BF4520",
+      "#330402",
+      "#8D1B11"
+    ],
+    "designNotes": "Crimson and amber space roadmap with heavy sci-fi art direction and scroll stages."
+  }
 }

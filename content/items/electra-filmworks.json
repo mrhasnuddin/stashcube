@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/electra-filmworks.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 110
+  "order": 110,
+  "visual": {
+    "theme": "mixed",
+    "aesthetic": [
+      "luxury",
+      "editorial"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "grid-index"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#2C2C27",
+      "#A5A17F",
+      "#FFFFFF",
+      "#776446"
+    ],
+    "designNotes": "Warm cinema palette that pairs full-bleed film stills with simple production credits."
+  }
 }

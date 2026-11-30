@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/glaido.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 120
+  "order": 120,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "split-hero"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#010100",
+      "#364319",
+      "#484848",
+      "#787878"
+    ],
+    "designNotes": "Near-black SaaS hero focused on live voice-to-text UI previews and simple type."
+  }
 }

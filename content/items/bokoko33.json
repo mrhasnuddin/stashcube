@@ -12,5 +12,26 @@
   "thumbnail": "/thumbs/bokoko33.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 115
+  "order": 115,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "playful"
+    ],
+    "layout": [
+      "interactive-stage",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "webgl",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#FAFCFC",
+      "#C4BCDC",
+      "#A491D0"
+    ],
+    "designNotes": "Pale white and lilac canvas with subtle 3D depth and playful cursor details."
+  }
 }

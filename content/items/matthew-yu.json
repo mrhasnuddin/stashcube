@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/matthew-yu.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 118
+  "order": 118,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "editorial"
+    ],
+    "layout": [
+      "grid-index",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#E6EAED",
+      "#D3D0C6",
+      "#AABCEA",
+      "#48474C"
+    ],
+    "designNotes": "Cool light-gray portfolio with tidy film and art thumbnails and minimal chrome."
+  }
 }

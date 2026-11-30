@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/soul.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 127
+  "order": 127,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "minimal",
+      "kinetic-3d"
+    ],
+    "layout": [
+      "interactive-stage",
+      "full-bleed-hero"
+    ],
+    "motion": [
+      "shader-bg",
+      "webgl"
+    ],
+    "palette": [
+      "#010101",
+      "#2B2B2B",
+      "#141414",
+      "#404040"
+    ],
+    "designNotes": "Pitch-black animated canvas landing page with soft moving light and sparse type."
+  }
 }

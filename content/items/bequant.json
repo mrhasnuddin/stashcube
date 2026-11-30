@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/bequant.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 92
+  "order": 92,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "industrial"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#151515",
+      "#2E2E2E",
+      "#464646",
+      "#EFEFEF"
+    ],
+    "designNotes": "Dark B2B layout built from tight gray surfaces and structured network diagrams."
+  }
 }

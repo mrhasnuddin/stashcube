@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/dragonfly.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 94
+  "order": 94,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "minimal",
+      "luxury"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "static-crisp",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#010101",
+      "#606060",
+      "#2F2F2F",
+      "#8C8C8C"
+    ],
+    "designNotes": "Plain black and white layout with disciplined typography and almost no ornament."
+  }
 }

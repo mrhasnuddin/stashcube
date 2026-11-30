@@ -15,5 +15,27 @@
   "thumbnail": "/thumbs/april-zhu.webp",
   "addedAt": "2026-10-27T13:42:27.570Z",
   "source": "manual",
-  "order": 214
+  "order": 214,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "grid-index",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#101010",
+      "#2F2F2F",
+      "#484848",
+      "#919191"
+    ],
+    "designNotes": "Dark monochrome grid with restrained type and clear product case studies."
+  }
 }

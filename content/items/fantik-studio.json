@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/fantik-studio.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 101
+  "order": 101,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "editorial",
+      "minimal"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#E0E0E0",
+      "#091311",
+      "#A6A6A6",
+      "#7A7A7B"
+    ],
+    "designNotes": "Light gray studio page with heavy dark type, tight grids and quick motion reels."
+  }
 }

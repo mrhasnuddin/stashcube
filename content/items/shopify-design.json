@@ -16,5 +16,27 @@
   "thumbnail": "/thumbs/shopify-design.webp",
   "addedAt": "2026-11-21T10:55:00.000Z",
   "source": "manual",
-  "order": 254
+  "order": 254,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "editorial",
+      "minimal"
+    ],
+    "layout": [
+      "editorial-scroll",
+      "grid-index"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#141612",
+      "#757574",
+      "#8E8E8E"
+    ],
+    "designNotes": "White and black editorial showcase with expressive type and long-form craft essays."
+  }
 }

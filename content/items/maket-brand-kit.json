@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/maket-brand-kit.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 125
+  "order": 125,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "editorial",
+      "minimal"
+    ],
+    "layout": [
+      "grid-index",
+      "bento"
+    ],
+    "motion": [
+      "static-crisp",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#195A94",
+      "#4A8DB8",
+      "#77A7C6",
+      "#0D3A72"
+    ],
+    "designNotes": "Cobalt blue brand-kit page laid out with token specimens, logo grids and usage rules."
+  }
 }

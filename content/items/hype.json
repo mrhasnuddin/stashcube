@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/hype.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 109
+  "order": 109,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "brutalist",
+      "editorial"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "grid-index"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#D2D2D2",
+      "#7F7F7F",
+      "#010101"
+    ],
+    "designNotes": "High-contrast black and white agency site with oversized grotesque type and case grids."
+  }
 }

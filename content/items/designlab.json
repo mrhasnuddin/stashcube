@@ -22,5 +22,27 @@
   "thumbnail": "/thumbs/designlab.webp",
   "addedAt": "2026-11-02T16:16:26.345Z",
   "source": "manual",
-  "order": 233
+  "order": 233,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "editorial",
+      "playful"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#DAFDDB",
+      "#345100",
+      "#356879",
+      "#608D92"
+    ],
+    "designNotes": "Mint green and forest palette with clear course cards and readable editorial type."
+  }
 }

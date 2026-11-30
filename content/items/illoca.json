@@ -13,5 +13,27 @@
   "addedAt": "2026-10-10",
   "source": "notion",
   "order": 126,
-  "subcategory": "architecture"
+  "subcategory": "architecture",
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "industrial",
+      "minimal"
+    ],
+    "layout": [
+      "split-hero",
+      "interactive-stage"
+    ],
+    "motion": [
+      "webgl",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#E7DCC8",
+      "#010101",
+      "#4C4B47",
+      "#8F8A7E"
+    ],
+    "designNotes": "Warm sand palette, black type and interactive parametric 3D viewport demos."
+  }
 }

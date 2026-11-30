@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/ameen-abdullah.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 116
+  "order": 116,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "kinetic-3d",
+      "minimal"
+    ],
+    "layout": [
+      "interactive-stage",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "webgl",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#F9F2EC",
+      "#DABCA8",
+      "#EFD9BF",
+      "#A67975"
+    ],
+    "designNotes": "Warm cream page with Three.js and WebGPU demos paced by GSAP scroll triggers."
+  }
 }

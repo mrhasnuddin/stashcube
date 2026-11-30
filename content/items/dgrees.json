@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/dgrees.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 106
+  "order": 106,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "luxury",
+      "editorial"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "webgl"
+    ],
+    "palette": [
+      "#00021A",
+      "#010148",
+      "#626375",
+      "#010175"
+    ],
+    "designNotes": "Deep navy studio site with bold display type and full-screen project reveals."
+  }
 }

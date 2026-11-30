@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/space.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 128
+  "order": 128,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "split-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "static-crisp"
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#BDBFC3",
+      "#D7DEE9",
+      "#929293"
+    ],
+    "designNotes": "White and silver macOS utility aesthetic with clear disk-space product visuals."
+  }
 }

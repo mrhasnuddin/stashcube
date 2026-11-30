@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/namada.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 96
+  "order": 96,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "brutalist",
+      "technical"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "grid-index"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#FFFF00",
+      "#C0C102",
+      "#787902",
+      "#444404"
+    ],
+    "designNotes": "Bright yellow brutalist canvas with hard black ink type and stark cypherpunk graphics."
+  }
 }

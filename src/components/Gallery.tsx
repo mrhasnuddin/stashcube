@@ -6,19 +6,49 @@ import { getSearch, getServerSearch, replaceSearch, subscribeSearch } from "@/li
 import { ItemCollection } from "./ItemCollection";
 import { ViewToggle } from "./ViewToggle";
 
-/** Category gallery with a sleek, modern sub-category pill bar. */
+const THEME_ORDER = ["dark", "light", "mixed"] as const;
+
+const FACET_LABELS: Record<string, string> = {
+  dark: "Dark",
+  light: "Light",
+  mixed: "Mixed",
+  minimal: "Minimal",
+  editorial: "Editorial",
+  brutalist: "Brutalist",
+  "kinetic-3d": "Kinetic 3D",
+  technical: "Technical",
+  industrial: "Industrial",
+  luxury: "Luxury",
+  playful: "Playful",
+  webgl: "WebGL",
+  "scroll-scrub": "Scroll scrub",
+  "shader-bg": "Shader bg",
+  "micro-interactions": "Micro-interactions",
+  "static-crisp": "Static crisp",
+};
+
+const labelFor = (slug: string) => FACET_LABELS[slug] ?? slug;
+
+/** Category gallery with sub-category capsule tabs and optional visual filter chips. */
 export function Gallery({ items, subcategories }: { items: ItemView[]; subcategories: Subcategory[] }) {
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const subParam = params.get("sub");
   const sub = subParam && subcategories.some((s) => s.slug === subParam) ? subParam : null;
   const tags = useMemo(() => params.getAll("tag"), [params]);
+  const theme = params.get("theme");
+  const aesthetic = params.get("aesthetic");
+  const motion = params.get("motion");
 
-  const pickSub = (s: string | null) => {
+  const setParam = (key: string, val: string | null) => {
     const next = new URLSearchParams(params);
-    if (s) next.set("sub", s);
-    else next.delete("sub");
+    if (val) next.set(key, val);
+    else next.delete(key);
     replaceSearch(next.toString());
+  };
+
+  const toggleParam = (key: string, val: string) => {
+    setParam(key, params.get(key) === val ? null : val);
   };
 
   const removeTag = (t: string) => {
@@ -28,9 +58,12 @@ export function Gallery({ items, subcategories }: { items: ItemView[]; subcatego
     replaceSearch(next.toString());
   };
 
-  const clearAllTags = () => {
+  const clearAllFilters = () => {
     const next = new URLSearchParams(params);
     next.delete("tag");
+    next.delete("theme");
+    next.delete("aesthetic");
+    next.delete("motion");
     replaceSearch(next.toString());
   };
 
@@ -44,7 +77,49 @@ export function Gallery({ items, subcategories }: { items: ItemView[]; subcatego
   }, [items]);
 
   const scoped = useMemo(() => (sub ? items.filter((i) => i.subs.includes(sub)) : items), [items, sub]);
-  const shown = useMemo(() => scoped.filter((i) => tags.every((t) => i.tags.includes(t))), [scoped, tags]);
+
+  const hasVisual = useMemo(() => items.some((i) => Boolean(i.visual)), [items]);
+
+  const themeOptions = useMemo(() => {
+    if (!hasVisual) return [];
+    const counts = new Map<string, number>();
+    for (const item of scoped) {
+      if (item.visual?.theme) {
+        counts.set(item.visual.theme, (counts.get(item.visual.theme) ?? 0) + 1);
+      }
+    }
+    return THEME_ORDER.map((t) => ({ slug: t, count: counts.get(t) ?? 0 })).filter(
+      (x) => x.count > 0 || x.slug === theme,
+    );
+  }, [hasVisual, scoped, theme]);
+
+  const aestheticOptions = useMemo(() => {
+    if (!hasVisual) return [];
+    const counts = new Map<string, number>();
+    for (const item of scoped) {
+      for (const a of item.visual?.aesthetic ?? []) {
+        counts.set(a, (counts.get(a) ?? 0) + 1);
+      }
+    }
+    if (aesthetic && !counts.has(aesthetic)) counts.set(aesthetic, 0);
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([slug, count]) => ({ slug, count }));
+  }, [hasVisual, scoped, aesthetic]);
+
+  const shown = useMemo(
+    () =>
+      scoped.filter(
+        (i) =>
+          tags.every((t) => i.tags.includes(t)) &&
+          (!theme || i.visual?.theme === theme) &&
+          (!aesthetic || (i.visual?.aesthetic ?? []).includes(aesthetic)) &&
+          (!motion || (i.visual?.motion ?? []).includes(motion)),
+      ),
+    [scoped, tags, theme, aesthetic, motion],
+  );
+
+  const hasActiveChips = tags.length > 0 || Boolean(theme) || Boolean(aesthetic) || Boolean(motion);
 
   return (
     <>
@@ -54,7 +129,7 @@ export function Gallery({ items, subcategories }: { items: ItemView[]; subcatego
             type="button"
             className="filter-capsule"
             aria-pressed={sub === null}
-            onClick={() => pickSub(null)}
+            onClick={() => setParam("sub", null)}
           >
             <span className="capsule-name">All</span>
             <span className="capsule-count">{items.length}</span>
@@ -67,7 +142,7 @@ export function Gallery({ items, subcategories }: { items: ItemView[]; subcatego
                 type="button"
                 className="filter-capsule"
                 aria-pressed={sub === s.slug}
-                onClick={() => pickSub(s.slug)}
+                onClick={() => setParam("sub", s.slug)}
               >
                 <span className="capsule-name">{s.name}</span>
                 {count > 0 ? <span className="capsule-count">{count}</span> : null}
@@ -77,15 +152,62 @@ export function Gallery({ items, subcategories }: { items: ItemView[]; subcatego
         </div>
       ) : null}
 
-      {tags.length > 0 ? (
+      {hasVisual && (themeOptions.length > 0 || aestheticOptions.length > 0) ? (
+        <div className="visual-filter-bar" role="group" aria-label="Visual filters">
+          {themeOptions.map((t) => (
+            <button
+              key={t.slug}
+              type="button"
+              className="visual-chip"
+              aria-pressed={theme === t.slug}
+              onClick={() => toggleParam("theme", t.slug)}
+            >
+              <span>{labelFor(t.slug)}</span>
+              <span className="visual-chip-count">{t.count}</span>
+            </button>
+          ))}
+          {themeOptions.length > 0 && aestheticOptions.length > 0 ? (
+            <span className="visual-sep" aria-hidden="true" />
+          ) : null}
+          {aestheticOptions.map((a) => (
+            <button
+              key={a.slug}
+              type="button"
+              className="visual-chip"
+              aria-pressed={aesthetic === a.slug}
+              onClick={() => toggleParam("aesthetic", a.slug)}
+            >
+              <span>{labelFor(a.slug)}</span>
+              <span className="visual-chip-count">{a.count}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      {hasActiveChips ? (
         <div className="active-tag-bar">
           <span className="label">Filtered by:</span>
+          {theme ? (
+            <button type="button" className="active-tag-chip" onClick={() => setParam("theme", null)}>
+              theme:{labelFor(theme)} <span className="remove-x">×</span>
+            </button>
+          ) : null}
+          {aesthetic ? (
+            <button type="button" className="active-tag-chip" onClick={() => setParam("aesthetic", null)}>
+              style:{labelFor(aesthetic)} <span className="remove-x">×</span>
+            </button>
+          ) : null}
+          {motion ? (
+            <button type="button" className="active-tag-chip" onClick={() => setParam("motion", null)}>
+              motion:{labelFor(motion)} <span className="remove-x">×</span>
+            </button>
+          ) : null}
           {tags.map((t) => (
             <button key={t} type="button" className="active-tag-chip" onClick={() => removeTag(t)}>
               #{t} <span className="remove-x">×</span>
             </button>
           ))}
-          <button type="button" className="clear-tags-btn" onClick={clearAllTags}>
+          <button type="button" className="clear-tags-btn" onClick={clearAllFilters}>
             Clear
           </button>
         </div>

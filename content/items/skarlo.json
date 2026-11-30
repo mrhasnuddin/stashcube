@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/skarlo.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 108
+  "order": 108,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "luxury",
+      "editorial"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#2F471C",
+      "#325A80",
+      "#5C5A1B",
+      "#5B6347"
+    ],
+    "designNotes": "Deep moss and slate Nordic studio palette with calm editorial pacing."
+  }
 }

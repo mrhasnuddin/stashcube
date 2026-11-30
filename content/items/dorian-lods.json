@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/dorian-lods.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 117
+  "order": 117,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "kinetic-3d",
+      "editorial"
+    ],
+    "layout": [
+      "interactive-stage",
+      "full-bleed-hero"
+    ],
+    "motion": [
+      "webgl",
+      "shader-bg"
+    ],
+    "palette": [
+      "#10041C",
+      "#45485F",
+      "#A7BDD6",
+      "#302A30"
+    ],
+    "designNotes": "Dark obsidian canvas with generative shader surfaces and tight interactive pacing."
+  }
 }

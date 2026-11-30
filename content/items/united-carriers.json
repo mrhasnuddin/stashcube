@@ -14,5 +14,27 @@
   "thumbnail": "/thumbs/united-carriers.webp",
   "addedAt": "2026-10-13T14:34:13.787Z",
   "source": "manual",
-  "order": 171
+  "order": 171,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "industrial",
+      "minimal"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "scroll-scrub",
+      "static-crisp"
+    ],
+    "palette": [
+      "#040404",
+      "#101230",
+      "#10195E",
+      "#414CA7"
+    ],
+    "designNotes": "Dark B2B logistics site pairing moody cargo photography with sharp grids."
+  }
 }

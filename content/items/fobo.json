@@ -23,5 +23,27 @@
   "thumbnail": "/thumbs/fobo.webp",
   "addedAt": "2026-11-21T08:15:00.000Z",
   "source": "manual",
-  "order": 253
+  "order": 253,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "brutalist"
+    ],
+    "layout": [
+      "interactive-stage",
+      "bento"
+    ],
+    "motion": [
+      "shader-bg",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#03040B",
+      "#1A1D28",
+      "#767178",
+      "#474747"
+    ],
+    "designNotes": "Dark DeFi launchpad built with hairline panels and terminal-style interactive states."
+  }
 }

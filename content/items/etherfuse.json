@@ -17,5 +17,27 @@
   "thumbnail": "/thumbs/etherfuse.webp",
   "addedAt": "2026-11-09T06:00:45.958Z",
   "source": "manual",
-  "order": 243
+  "order": 243,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "split-hero",
+      "grid-index"
+    ],
+    "motion": [
+      "static-crisp",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#474747",
+      "#FFFFFF",
+      "#42491B",
+      "#D8D9D9"
+    ],
+    "designNotes": "Clean light-mode grayscale layout made for tokenized bonds and treasury products."
+  }
 }

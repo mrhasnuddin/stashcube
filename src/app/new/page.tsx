@@ -5,7 +5,11 @@ import { PageHeader } from "@/components/PageHeader";
 import { latestItems } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({ title: "Recently added", description: "The newest links in the stash.", path: "/new" });
+export const metadata: Metadata = pageMeta({
+  title: "Recently added",
+  description: "The latest curated frontend tools, AI agent skills, shaders, and website references added to Stashcube, newest first.",
+  path: "/new",
+});
 
 export default function NewPage() {
   const items = latestItems(48);

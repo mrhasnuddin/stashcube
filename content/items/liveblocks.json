@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/liveblocks.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 122
+  "order": 122,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "minimal"
+    ],
+    "layout": [
+      "bento",
+      "split-hero"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#070707",
+      "#2F2F2F",
+      "#777777",
+      "#484848"
+    ],
+    "designNotes": "Dark devtool site with live multiplayer demos tucked into sharp bento cards."
+  }
 }

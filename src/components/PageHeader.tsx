@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { SearchBox } from "./SearchBox";
 
 export type Crumb = { label: string; href?: string };
 
-export function PageHeader({ trail, hideSearch = false }: { trail: Crumb[]; hideSearch?: boolean }) {
+export function PageHeader({ trail }: { trail: Crumb[]; hideSearch?: boolean }) {
   return (
     <div className="crumb label">
       {trail.map((c, i) => {
@@ -22,8 +21,6 @@ export function PageHeader({ trail, hideSearch = false }: { trail: Crumb[]; hide
           </Fragment>
         );
       })}
-      <span className="grow" />
-      {hideSearch ? null : <SearchBox />}
     </div>
   );
 }

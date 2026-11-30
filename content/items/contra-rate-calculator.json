@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/contra-rate-calculator.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 123
+  "order": 123,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "playful"
+    ],
+    "layout": [
+      "interactive-stage",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "shader-bg"
+    ],
+    "palette": [
+      "#131214",
+      "#2D1E44",
+      "#616076",
+      "#D9E8E9"
+    ],
+    "designNotes": "Dark interactive calculator with violet accents and responsive sliders."
+  }
 }

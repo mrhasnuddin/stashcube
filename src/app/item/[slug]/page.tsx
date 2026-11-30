@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/CopyButton";
 import { InstallBlock } from "@/components/InstallBlock";
 import { ItemTile } from "@/components/ItemTile";
+import { LazyThumb } from "@/components/LazyThumb";
 import { PageHeader } from "@/components/PageHeader";
 import { PixelCells } from "@/components/PixelCells";
 import { PixelArrow, PixelPlaceholder } from "@/components/pixel";
 import { allItems, getCategory, getItem, neighbours, related } from "@/lib/content";
-import { OG_LANDSCAPE, pageMeta } from "@/lib/site";
+import { OG_LANDSCAPE, pageMeta, safeJsonLd, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return allItems().map((i) => ({ slug: i.slug }));
@@ -38,8 +38,39 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
   const sub = cat.subcategories.find((s) => s.slug === item.subcategory);
   const { prev, next } = neighbours(item);
   const more = related(item, 4);
+
+  const isSoftware = ["ui", "icons", "fonts", "backend", "3d-tools", "colors-effects", "motion", "skills", "mcp-agents", "tools"].includes(
+    item.category,
+  );
+  const itemUrl = `${SITE_URL}/item/${item.slug}`;
+  const jsonLd = safeJsonLd({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: cat.name, item: `${SITE_URL}/c/${cat.slug}` },
+          { "@type": "ListItem", position: 3, name: item.title, item: itemUrl },
+        ],
+      },
+      {
+        "@type": isSoftware ? "SoftwareApplication" : "WebSite",
+        name: item.title,
+        description: item.description || `${item.title} in ${cat.name}`,
+        url: itemUrl,
+        sameAs: item.url,
+        ...(item.thumbnail ? { image: `${SITE_URL}${item.thumbnail}` } : {}),
+        ...(item.tags.length ? { keywords: item.tags.join(", ") } : {}),
+        datePublished: item.addedAt,
+        ...(isSoftware ? { applicationCategory: cat.name } : {}),
+      },
+    ],
+  });
+
   return (
     <article className="item">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <PageHeader trail={[{ label: cat.group }, { label: cat.name, href: `/c/${cat.slug}` }, { label: item.title }]} />
       <div className="item-grid">
         <div>
@@ -52,10 +83,9 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
               </>
             ) : null}
           </p>
-          {item.comingSoon || item.pick ? (
+          {item.comingSoon ? (
             <p className="badges">
-              {item.comingSoon ? <span className="badge soon">COMING SOON</span> : null}
-              {item.pick ? <span className="badge pick">PICK</span> : null}
+              <span className="badge soon">COMING SOON</span>
             </p>
           ) : null}
           <h1>{item.title}</h1>
@@ -93,6 +123,44 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
               </p>
             );
           })()}
+          {item.visual ? (
+            <div className="visual-block">
+              <span className="label">Visual profile</span>
+              {item.visual.designNotes ? <p className="visual-notes">{item.visual.designNotes}</p> : null}
+              {item.visual.palette?.length ? (
+                <div className="visual-swatches" aria-label="Color palette">
+                  {item.visual.palette.map((hex) => (
+                    <span key={hex} className="visual-swatch">
+                      <span className="visual-dot" style={{ background: hex }} aria-hidden="true" />
+                      {hex}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              <div className="item-tags">
+                {item.visual.theme ? (
+                  <Link className="item-tag-pill" href={`/c/${item.category}?theme=${encodeURIComponent(item.visual.theme)}`}>
+                    theme:{item.visual.theme}
+                  </Link>
+                ) : null}
+                {(item.visual.aesthetic ?? []).map((a) => (
+                  <Link key={a} className="item-tag-pill" href={`/c/${item.category}?aesthetic=${encodeURIComponent(a)}`}>
+                    {a}
+                  </Link>
+                ))}
+                {(item.visual.motion ?? []).map((m) => (
+                  <Link key={m} className="item-tag-pill" href={`/c/${item.category}?motion=${encodeURIComponent(m)}`}>
+                    {m}
+                  </Link>
+                ))}
+                {(item.visual.layout ?? []).map((l) => (
+                  <span key={l} className="badge out">
+                    {l}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
           {item.tags.length > 0 ? (
             <div className="item-tags" style={{ marginTop: "var(--primitive-spacing-6)" }}>
               {item.tags.map((t) => (
@@ -106,7 +174,7 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
         </div>
         <a className="item-preview" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title}`}>
           {item.thumbnail ? (
-            <Image src={item.thumbnail} alt={`${item.title} homepage`} fill sizes="(max-width: 820px) 100vw, 55vw" priority className="thumb-img" />
+            <LazyThumb src={item.thumbnail} alt={`${item.title} homepage`} fill sizes="(max-width: 820px) 100vw, 55vw" priority className="thumb-img" />
           ) : (
             <PixelPlaceholder seed={item.slug} />
           )}

@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "frontend-craft",
+    "title": "Frontend and anti-slop",
+    "audience": "Founders and frontend devs",
+    "summary": "Themes, product mockups and custom type for landing pages and web apps.",
+    "featured": true,
+    "skills": ["hallmark", "stageshow", "make-font"],
+    "alternatives": ["anti-slop", "genjutsu", "unslop"],
+    "tools": ["aceternity-ui", "react-bits", "cult-ui", "best-free-fonts"],
+    "inspirations": ["shopify-design", "liveblocks", "greptile", "slopscan"]
+  },
+  {
+    "slug": "ui-motion-polish",
+    "title": "UI motion and polish",
+    "audience": "Design engineers",
+    "summary": "Easing rules, motion spec posters and animated icons for UI work.",
+    "featured": true,
+    "skills": ["motion-design-skill", "interface-bts", "kubai-icons"],
+    "alternatives": ["transitions-dev"],
+    "tools": ["motion", "amicro", "its-hover", "pp-neue-montreal"],
+    "inspirations": ["fantik-studio", "dgrees", "skarlo", "kargul-studio"]
+  },
+  {
+    "slug": "video-launch-films",
+    "title": "Launch films and product video",
+    "audience": "Creators and founders",
+    "summary": "Scripts, product recordings and Remotion recipes for coded launch videos.",
+    "featured": true,
+    "skills": ["favstash-creator-skills", "playthru", "video-shotcraft"],
+    "alternatives": ["hyperframes", "motion-video-skill"],
+    "tools": ["remotion", "hyperframes", "ffmpeg", "raea"],
+    "inspirations": ["electra-filmworks", "kpr-story", "m-studio-paris", "resn"]
+  },
+  {
+    "slug": "diagrams-isometrics",
+    "title": "Diagrams and isometrics",
+    "audience": "Technical writers and builders",
+    "summary": "SVG diagrams, codebase explainers and isometric machine art.",
+    "featured": false,
+    "skills": ["diagram-design", "archify", "anatomy"],
+    "alternatives": ["fun-isometric"],
+    "tools": ["isocons", "svg-shapes", "bklit-ui", "reicon"],
+    "inspirations": ["bequant", "overseer", "heron-ai", "sunmetalon"]
+  },
+  {
+    "slug": "3d-creative-web",
+    "title": "3D, WebGPU and creative coding",
+    "audience": "Creative developers",
+    "summary": "WebGPU shaders, Three.js models from reference images and Blender workflows.",
+    "featured": false,
+    "skills": ["vgpu", "img2threejs", "blender-skills"],
+    "alternatives": ["pixelfx", "text-to-cad"],
+    "tools": ["ogl", "paper-shaders", "shaders", "pixelfx"],
+    "inspirations": ["active-theory", "lusion", "ameen-abdullah", "noomo-agency"]
+  },
+  {
+    "slug": "clone-and-reverse",
+    "title": "Clone and rebuild",
+    "audience": "Designers and engineers",
+    "summary": "Tools for studying and rebuilding live sites, WebGL animations and videos.",
+    "featured": false,
+    "skills": ["replica-skill", "reanimate", "rea-video"],
+    "alternatives": ["web-clone-skill"],
+    "tools": ["getdesign-md", "refero-styles", "sitereel", "font-of-web"],
+    "inspirations": ["shopify-supply", "thrine", "dorian-lods", "april-zhu"]
+  },
+  {
+    "slug": "web3-and-onchain",
+    "title": "Web3 and onchain",
+    "audience": "Crypto and DeFi teams",
+    "summary": "Solana and Ethereum agent skills, security audits and Web3 site references.",
+    "featured": false,
+    "skills": ["solana-skills", "ethskills", "security-audit-skill"],
+    "alternatives": [],
+    "tools": ["23rd", "canvas-ui", "grainrad", "evil-charts"],
+    "inspirations": ["0g", "solflare", "manifold", "maverick-protocol"]
+  },
+  {
+    "slug": "engineering-core",
+    "title": "Engineering and agent workflow",
+    "audience": "Developers",
+    "summary": "Planning workflows, smaller diffs, security checks and local session memory.",
+    "featured": false,
+    "skills": ["superpowers", "ponytail", "security-audit-skill", "omni-graph"],
+    "alternatives": ["agent-skills"],
+    "tools": ["context7", "axe-core", "ai-templates", "gstack"],
+    "inspirations": ["greptile", "liveblocks", "overseer", "space"]
+  }
+]

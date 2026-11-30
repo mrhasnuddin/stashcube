@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/peter-oravec.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 114
+  "order": 114,
+  "visual": {
+    "theme": "mixed",
+    "aesthetic": [
+      "minimal",
+      "editorial"
+    ],
+    "layout": [
+      "editorial-scroll",
+      "grid-index"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#959192",
+      "#3A9FB1",
+      "#D9D8D8",
+      "#1D644C"
+    ],
+    "designNotes": "Neutral slate developer portfolio with teal accents and tidy editorial spacing."
+  }
 }

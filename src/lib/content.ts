@@ -11,6 +11,15 @@ export type Category = {
   groupSlug: string;
   subcategories: Subcategory[];
 };
+export type VisualMeta = {
+  theme?: "dark" | "light" | "mixed";
+  aesthetic?: string[];
+  layout?: string[];
+  motion?: string[];
+  palette?: string[];
+  designNotes?: string;
+};
+
 export type Item = {
   slug: string;
   title: string;
@@ -29,6 +38,7 @@ export type Item = {
   notes?: string;
   /** Commands to install it (skills, plugins), shown with a copy button */
   install?: string[];
+  visual?: VisualMeta;
   addedAt: string;
   source?: string;
   order: number;
@@ -135,21 +145,6 @@ export function related(item: Item, n: number): ItemView[] {
 }
 
 export const totalCount = () => items.length;
-
-/** The order categories appear in on the "My go-to stack" page; any other category follows in taxonomy order. */
-const PICK_ORDER = ["skills", "ui", "icons", "fonts"];
-
-export function picksByCategory() {
-  const picked = items.filter((i) => i.pick);
-  const rank = (slug: string) => {
-    const r = PICK_ORDER.indexOf(slug);
-    return r === -1 ? PICK_ORDER.length + categories.findIndex((c) => c.slug === slug) : r;
-  };
-  return [...new Set(picked.map((i) => i.category))]
-    .sort((a, b) => rank(a) - rank(b))
-    .map((slug) => ({ category: categoryBySlug.get(slug)!, items: picked.filter((i) => i.category === slug).map(view) }));
-}
-export const pickCount = () => items.filter((i) => i.pick).length;
 
 export type ChangeType = "added" | "changed" | "fixed";
 export type ChangelogEntry = { version: string; date: string; title: string; summary?: string; changes: { type: ChangeType; text: string; minor?: boolean }[] };

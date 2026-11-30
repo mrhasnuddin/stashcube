@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/dmitrii-dark.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 113
+  "order": 113,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "minimal",
+      "technical"
+    ],
+    "layout": [
+      "grid-index",
+      "editorial-scroll"
+    ],
+    "motion": [
+      "webgl",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#D9D7CF",
+      "#A9A8A4",
+      "#797875",
+      "#8D4534"
+    ],
+    "designNotes": "Warm stone background that keeps focus on WebGL and technical art demos."
+  }
 }

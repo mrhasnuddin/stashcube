@@ -11,5 +11,27 @@
   "thumbnail": "/thumbs/eternacloud.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 121
+  "order": 121,
+  "visual": {
+    "theme": "dark",
+    "aesthetic": [
+      "technical",
+      "industrial"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "shader-bg",
+      "micro-interactions"
+    ],
+    "palette": [
+      "#090717",
+      "#191846",
+      "#BF5D60",
+      "#4938A7"
+    ],
+    "designNotes": "Dark navy-violet B2B layout with technical schematics and structured product sections."
+  }
 }

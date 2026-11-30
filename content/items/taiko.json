@@ -12,5 +12,27 @@
   "thumbnail": "/thumbs/taiko.webp",
   "addedAt": "2026-10-10",
   "source": "notion",
-  "order": 86
+  "order": 86,
+  "visual": {
+    "theme": "light",
+    "aesthetic": [
+      "playful",
+      "minimal"
+    ],
+    "layout": [
+      "full-bleed-hero",
+      "bento"
+    ],
+    "motion": [
+      "micro-interactions",
+      "scroll-scrub"
+    ],
+    "palette": [
+      "#F5F4F8",
+      "#D5D6D9",
+      "#A3A6AA",
+      "#EE7BC3"
+    ],
+    "designNotes": "Soft lavender light-mode rollup site with clean diagrams and light pink accents."
+  }
 }
