@@ -5,7 +5,8 @@ import { Footer } from "@/components/Footer";
 import { PixelTexture } from "@/components/PixelTexture";
 import { TopNav } from "@/components/TopNav";
 import { STUDIO_URL } from "@/components/DeanStudioLink";
-import { groupsWithCategories, totalCount } from "@/lib/content";
+import { groupsWithCategories, itemsInCategory, totalCount } from "@/lib/content";
+import { packCount } from "@/lib/packs";
 import { IS_PREVIEW, OG_LANDSCAPE, OG_SQUARE, SITE_NAME, SITE_URL, STUDIO_NAME } from "@/lib/site";
 
 const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--nf-heading", display: "swap" });
@@ -68,11 +69,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     name: g.name,
     categories: g.categories.map((c) => ({ slug: c.slug, name: c.name, count: c.count, newSince: c.newSince })),
   }));
+  const packTotal = packCount();
+  const skillTotal = itemsInCategory("skills").length;
   return (
     <html lang="en" className={`${heading.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <div className="shell">
-          <TopNav groups={groups} />
+          <TopNav groups={groups} packCount={packTotal} skillCount={skillTotal} />
           <main className="page-main">
             <PixelTexture />
             {children}

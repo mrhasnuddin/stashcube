@@ -21,21 +21,31 @@ type NavGroup = {
   categories: NavCategory[];
 };
 
-export function TopNav({ groups }: { groups: NavGroup[] }) {
+type MenuKind = "skills" | "library" | null;
+
+export function TopNav({
+  groups,
+  packCount,
+  skillCount,
+}: {
+  groups: NavGroup[];
+  packCount: number;
+  skillCount: number;
+}) {
   const pathname = usePathname();
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<MenuKind>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const wrapRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onPointerDown = (e: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setMegaOpen(false);
+        setOpenMenu(null);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMegaOpen(false);
+        setOpenMenu(null);
         setMobileOpen(false);
       }
     };
@@ -48,9 +58,16 @@ export function TopNav({ groups }: { groups: NavGroup[] }) {
   }, []);
 
   const closeMenus = () => {
-    setMegaOpen(false);
+    setOpenMenu(null);
     setMobileOpen(false);
   };
+
+  const toggleMenu = (kind: Exclude<MenuKind, null>) => {
+    setOpenMenu((prev) => (prev === kind ? null : kind));
+  };
+
+  const skillsOpen = openMenu === "skills";
+  const libraryOpen = openMenu === "library";
 
   return (
     <header className="topbar" ref={wrapRef}>
@@ -67,10 +84,23 @@ export function TopNav({ groups }: { groups: NavGroup[] }) {
             <button
               type="button"
               className="topnav-link topnav-trigger"
-              aria-expanded={megaOpen}
+              aria-expanded={skillsOpen}
+              aria-controls="skills-dropdown"
+              data-open={skillsOpen}
+              onClick={() => toggleMenu("skills")}
+            >
+              <span>Skills</span>
+              <span className="topnav-caret" aria-hidden="true">
+                ▾
+              </span>
+            </button>
+            <button
+              type="button"
+              className="topnav-link topnav-trigger"
+              aria-expanded={libraryOpen}
               aria-controls="library-mega-menu"
-              data-open={megaOpen}
-              onClick={() => setMegaOpen((o) => !o)}
+              data-open={libraryOpen}
+              onClick={() => toggleMenu("library")}
             >
               <span>Library</span>
               <span className="topnav-caret" aria-hidden="true">
@@ -79,52 +109,20 @@ export function TopNav({ groups }: { groups: NavGroup[] }) {
             </button>
             <Link
               className="topnav-link"
-              href="/c/skills"
-              aria-current={pathname.startsWith("/c/skills") ? "page" : undefined}
-              onClick={closeMenus}
-            >
-              Skills
-            </Link>
-            <Link
-              className="topnav-link"
-              href="/packs"
-              aria-current={pathname === "/packs" ? "page" : undefined}
-              onClick={closeMenus}
-            >
-              Starter packs
-            </Link>
-            <Link
-              className="topnav-link"
-              href="/c/inspiration"
-              aria-current={pathname.startsWith("/c/inspiration") ? "page" : undefined}
-              onClick={closeMenus}
-            >
-              Web inspo
-            </Link>
-            <Link
-              className="topnav-link"
               href="/agents"
               aria-current={pathname === "/agents" ? "page" : undefined}
               onClick={closeMenus}
             >
-              MCP and agents
+              MCP
             </Link>
           </nav>
         </div>
 
         <div className="topnav-right">
           <SearchBox />
-          <Link
-            className="topnav-link"
-            href="/new"
-            aria-current={pathname === "/new" ? "page" : undefined}
-            onClick={closeMenus}
-          >
-            New
-          </Link>
-          <Link className="btn p topnav-cta" href="/c/ui" onClick={closeMenus}>
+          <Link className="btn p topnav-cta" href="/agents" onClick={closeMenus}>
             <span className="t">
-              Browse <PixelArrow />
+              Get MCP <PixelArrow />
             </span>
             <PixelCells kind="btn" />
           </Link>
@@ -141,7 +139,30 @@ export function TopNav({ groups }: { groups: NavGroup[] }) {
         </button>
       </div>
 
-      {megaOpen ? (
+      {skillsOpen ? (
+        <div id="skills-dropdown" className="mega-menu" role="region" aria-label="Agent skill routes">
+          <div className="mega-menu-inner skills-drop-panel">
+            <i className="c" aria-hidden="true" />
+            <i className="c" aria-hidden="true" />
+            <i className="c" aria-hidden="true" />
+            <i className="c" aria-hidden="true" />
+            <div className="skills-drop-grid">
+              <Link href="/packs" className="drop-route" onClick={closeMenus}>
+                <span className="label">Route A · Bundled</span>
+                <strong>Starter packs ({packCount})</strong>
+                <span>Ready-to-install skill packs grouped by job, each with its own subpage and CLI line.</span>
+              </Link>
+              <Link href="/c/skills" className="drop-route" onClick={closeMenus}>
+                <span className="label">Route B · Self-browse</span>
+                <strong>Browse all skills ({skillCount})</strong>
+                <span>Filter individual agent skills by domain, copy one install line, or inspect each resource.</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {libraryOpen ? (
         <div id="library-mega-menu" className="mega-menu" role="region" aria-label="Library categories">
           <div className="mega-menu-inner">
             <i className="c" aria-hidden="true" />
@@ -181,20 +202,17 @@ export function TopNav({ groups }: { groups: NavGroup[] }) {
             <SearchBox />
           </div>
           <div className="mobile-drawer-primary">
-            <Link href="/c/skills" className="mobile-nav-item" onClick={closeMenus}>
-              Skills
-            </Link>
             <Link href="/packs" className="mobile-nav-item" onClick={closeMenus}>
-              Starter packs
+              Starter packs ({packCount})
+            </Link>
+            <Link href="/c/skills" className="mobile-nav-item" onClick={closeMenus}>
+              Browse skills ({skillCount})
             </Link>
             <Link href="/c/inspiration" className="mobile-nav-item" onClick={closeMenus}>
               Web inspo
             </Link>
             <Link href="/agents" className="mobile-nav-item" onClick={closeMenus}>
-              MCP and agents
-            </Link>
-            <Link href="/new" className="mobile-nav-item" onClick={closeMenus}>
-              Recently added
+              Get MCP
             </Link>
           </div>
           <div className="mobile-drawer-groups">

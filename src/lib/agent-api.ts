@@ -57,16 +57,21 @@ export function serializeItem(item: ItemView) {
 export function serializePack(pack: PackView) {
   return {
     slug: pack.slug,
+    category: pack.category,
     title: pack.title,
     audience: pack.audience,
     summary: pack.summary,
     featured: pack.featured,
-    stashcubeUrl: absUrl(`/packs#${pack.slug}`),
+    skillCount: pack.skillCount,
+    ...(pack.repo ? { repo: pack.repo } : {}),
+    ...(pack.credit ? { credit: pack.credit } : {}),
+    stashcubeUrl: absUrl(`/packs/${pack.slug}`),
     apiUrl: absUrl(`/api/packs/${pack.slug}`),
     cliCommand: pack.cliCommand,
     commandsBlock: pack.commandsBlock,
     agentPrompt: pack.agentPrompt,
     skills: pack.skills.map(serializeItem),
+    inlineSkills: pack.inlineSkills,
     alternatives: pack.alternatives.map(serializeItem),
     tools: pack.tools.map(serializeItem),
     inspirations: pack.inspirations.map(serializeItem),
@@ -134,9 +139,10 @@ export function getFacets() {
     },
     packs: allPacks().map((p) => ({
       slug: p.slug,
+      category: p.category,
       title: p.title,
       audience: p.audience,
-      skillCount: p.skills.length,
+      skillCount: p.skillCount,
       hasCli: p.cliCommand !== null,
     })),
   };
@@ -153,11 +159,12 @@ function tokenize(q?: string): string[] {
 function packSummaryItem(p: PackView) {
   return {
     slug: p.slug,
+    category: p.category,
     title: p.title,
     audience: p.audience,
     summary: p.summary,
     cliCommand: p.cliCommand,
-    stashcubeUrl: absUrl(`/packs#${p.slug}`),
+    stashcubeUrl: absUrl(`/packs/${p.slug}`),
     apiUrl: absUrl(`/api/packs/${p.slug}`),
   };
 }
@@ -180,6 +187,7 @@ export function matchPacks(matchedItems: ItemView[], queryTokens: string[], indu
         pack.summary,
         pack.audience,
         ...packItems.flatMap((i) => [i.title, ...i.tags]),
+        ...pack.inlineSkills.flatMap((s) => [s.name, s.description]),
       ]
         .join(" ")
         .toLowerCase();
@@ -509,7 +517,7 @@ export function renderLlmsTxt(): string {
     `## Starter packs`,
     ``,
     ...packs.map(
-      (p) => `- [${p.title}](${absUrl(`/api/packs/${p.slug}`)}): ${p.summary} (${p.skills.length} skills, ${p.alternatives.length} alternatives)`,
+      (p) => `- [${p.title}](${absUrl(`/api/packs/${p.slug}`)}): ${p.summary} (${p.skillCount} skills, ${p.alternatives.length} alternatives)`,
     ),
     ``,
     `## Categories`,
@@ -551,9 +559,12 @@ export function renderLlmsFullTxt(): string {
       `### ${p.title} (\`${p.slug}\`)`,
       `- Audience: ${p.audience}`,
       `- Summary: ${p.summary}`,
-      `- Page: ${absUrl(`/packs#${p.slug}`)}`,
+      `- Page: ${absUrl(`/packs/${p.slug}`)}`,
       ...(p.cliCommand ? [`- CLI: \`${p.cliCommand}\``] : []),
-      `- Core skills: ${p.skills.map((s) => `[${s.title}](${absUrl(`/item/${s.slug}`)})`).join(", ")}`,
+      `- Core skills: ${[
+        ...p.skills.map((s) => `[${s.title}](${absUrl(`/item/${s.slug}`)})`),
+        ...p.inlineSkills.map((s) => `[${s.name}](${s.url})`),
+      ].join(", ")}`,
       ...(p.alternatives.length
         ? [`- Alternatives: ${p.alternatives.map((a) => `[${a.title}](${absUrl(`/item/${a.slug}`)})`).join(", ")}`]
         : []),
@@ -697,7 +708,7 @@ export function renderSkillMd(): string {
     `| --- | --- | --- | --- | --- |`,
     ...packs.map(
       (p) =>
-        `| \`${p.slug}\` | ${p.title} | ${p.audience} | ${p.skills.map((s) => `\`${s.slug}\``).join(", ")} | ${p.alternatives.length ? p.alternatives.map((a) => `\`${a.slug}\``).join(", ") : "-"} |`,
+        `| \`${p.slug}\` | ${p.title} | ${p.audience} | ${[...p.skills.map((s) => s.slug), ...p.inlineSkills.map((s) => s.name)].map((n) => `\`${n}\``).join(", ")} | ${p.alternatives.length ? p.alternatives.map((a) => `\`${a.slug}\``).join(", ") : "-"} |`,
     ),
     ``,
     `Fetch any pack via \`GET ${base}/api/packs/<slug>\` to read \`cliCommand\`, \`commandsBlock\`, \`agentPrompt\`, \`alternatives\`, \`tools\` and \`inspirations\`.`,

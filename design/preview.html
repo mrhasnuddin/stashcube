@@ -3,81 +3,559 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stashcube design system</title>
-<link rel="icon" href="../brand/favicon.svg">
+<title>Stashcube design system · 2-flow preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Crect x='1' y='1' width='13' height='13' fill='%2395D914'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="design-tokens.css">
 <style>
-
 *{box-sizing:border-box;margin:0}
 :root{
   --px-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'><path d='M2 0h2v4H2zM0 1h1v1H0zM1 2h1v1H1zM0 3h1v1H0z'/></svg>");
+  --section-gap:5.5rem;
 }
-/* stepped pixel corners; --n is set per element */
-.btn,.btn.s::before,.search,.search::before,.search kbd,.tag,.tag::before{clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)))}
-/* background texture: three weak layers, each in its own place */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(var(--texture-dot-color) var(--texture-dot-size),transparent calc(var(--texture-dot-size) + 0.6px));background-size:var(--texture-dot-gap) var(--texture-dot-gap);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 92% 0%,#000,transparent 72%);mask-image:radial-gradient(ellipse 60% 55% at 92% 0%,#000,transparent 72%)}
-.tex{position:absolute;pointer-events:none;z-index:-1}
-.tex-pixels{top:0;right:0;width:min(480px,60%);height:340px;opacity:var(--texture-pixel-opacity)}
-html[data-tex="off"] .tex,html[data-tex="off"] body::before{display:none}
-body{background:var(--color-background);color:var(--color-foreground);font:var(--primitive-fontWeight-regular) var(--primitive-fontSize-base)/var(--primitive-lineHeight-normal) var(--font-body);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--font-heading);font-weight:var(--font-heading-weight);letter-spacing:var(--primitive-tracking-tight);line-height:var(--primitive-lineHeight-tight)}
-.label{font:var(--primitive-fontWeight-medium) 0.6875rem/1.2 var(--font-mono);letter-spacing:0.04em;text-transform:uppercase;color:var(--color-muted-foreground)}
-.app{position:relative;z-index:1;display:grid;grid-template-columns:var(--layout-sidebar-width) 1fr;min-height:100vh}
+
+/* stepped pixel corners */
+.btn,.btn.s::before,.search,.search::before,.search kbd,.tag,.tag::before{
+  clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));
+}
+
+/* subtle always-on background dot-matrix texture */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--texture-dot-color) var(--texture-dot-size),transparent calc(var(--texture-dot-size) + 0.6px));
+  background-size:var(--texture-dot-gap) var(--texture-dot-gap);
+  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 92% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(ellipse 60% 55% at 92% 0%,#000,transparent 72%);
+}
+
+body{
+  background:var(--color-background);
+  color:var(--color-foreground);
+  font:var(--primitive-fontWeight-regular) var(--primitive-fontSize-base)/var(--primitive-lineHeight-normal) var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:var(--font-heading);
+  font-weight:var(--font-heading-weight);
+  letter-spacing:var(--primitive-tracking-tight);
+  line-height:var(--primitive-lineHeight-tight);
+}
+.label{
+  font:var(--primitive-fontWeight-medium) 0.6875rem/1.2 var(--font-mono);
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--color-muted-foreground);
+}
 svg.px{display:block;shape-rendering:crispEdges;fill:currentColor}
+.shell{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;overflow-x:clip}
+main.page-main{
+  position:relative;isolation:isolate;flex:1;width:100%;max-width:var(--layout-content-max);
+  margin:0 auto;padding:0 var(--primitive-spacing-8) var(--primitive-spacing-24);min-width:0;
+}
+.ds-section{margin-bottom:var(--section-gap);scroll-margin-top:5rem}
+.ds-section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--primitive-spacing-4);margin-bottom:var(--primitive-spacing-6)}
+.ds-section-title{font-size:clamp(1.5rem,3vw,2rem);margin-top:var(--primitive-spacing-2)}
+.ds-section-sub{color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-sm);margin-top:var(--primitive-spacing-2);max-width:54ch}
+.ds-section-controls{display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem}
+.ds-divider{border:0;border-top:1px solid var(--color-border);margin:var(--section-gap) 0}
 
-/* ---------- sidebar ---------- */
-aside{border-right:1px solid var(--color-border);padding:var(--primitive-spacing-5) var(--primitive-spacing-3);position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;align-items:center;gap:var(--primitive-spacing-3);padding:0 var(--primitive-spacing-2) var(--primitive-spacing-6)}
-.wm{font:var(--font-heading-weight) 1.5rem/1 var(--font-heading);letter-spacing:-0.04em}
+/* corner marks: quiet at rest, lime on hover */
+.has-corners{position:relative}
+.has-corners>i.c{
+  position:absolute;width:var(--container-line-corner-size);height:var(--container-line-corner-size);
+  border:1px solid var(--container-line-color);background:var(--color-background);
+  pointer-events:none;z-index:2;
+  transition:background var(--primitive-duration-fast) steps(2,end),border-color var(--primitive-duration-fast) steps(2,end);
+}
+.has-corners>i.c:nth-of-type(1){top:-1px;left:-1px}
+.has-corners>i.c:nth-of-type(2){top:-1px;right:-1px}
+.has-corners>i.c:nth-of-type(3){bottom:-1px;left:-1px}
+.has-corners>i.c:nth-of-type(4){bottom:-1px;right:-1px}
+.has-corners:hover>i.c,.has-corners:focus-within>i.c{background:var(--color-primary);border-color:var(--color-primary)}
+
+/* ---------- 1. Alyn-style calm top navigation ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(10,10,10,0.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--color-border);
+}
+.topbar-inner{
+  max-width:var(--layout-content-max);margin:0 auto;height:64px;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--primitive-spacing-5);
+  padding:0 var(--primitive-spacing-8);
+}
+.topnav-left{display:flex;align-items:center;gap:var(--primitive-spacing-8);min-width:0}
+.brand{display:inline-flex;align-items:center;gap:var(--primitive-spacing-3);text-decoration:none;color:inherit;flex:none}
+.wm{font:var(--font-heading-weight) 1.35rem/1 var(--font-heading);letter-spacing:-0.04em}
 .wm b{color:var(--color-primary);font-weight:inherit}
-.nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--sidebar-item-height);padding:0 calc(var(--sidebar-item-cell-size) * 4 + 12px) 0 var(--sidebar-item-padding-x);color:var(--sidebar-item-fg);font-size:var(--primitive-fontSize-sm);font-weight:500;text-decoration:none;overflow:hidden;margin-bottom:2px}
-.nav>span{position:relative;z-index:1}
-.nav .pxz{position:absolute;right:0;top:0;width:calc(var(--sidebar-item-cell-size) * 4);height:100%;display:grid;grid:repeat(4,1fr)/repeat(4,1fr)}
-.nav .pxz i{background:var(--sidebar-item-pixel-color);opacity:var(--s,0);transform:translateX(calc((1 - var(--s,0)) * 4px)) scale(var(--s,0));transition:transform var(--sidebar-item-exit-duration) var(--sidebar-item-exit-ease) calc(var(--dx) * var(--sidebar-item-stagger)),opacity var(--sidebar-item-exit-duration) linear calc(var(--dx) * var(--sidebar-item-stagger))}
-.nav:hover .pxz i,.nav:focus-visible .pxz i{--s:var(--h);transition:transform var(--sidebar-item-enter-duration) var(--sidebar-item-enter-ease) calc(var(--de) * var(--sidebar-item-stagger)),opacity var(--sidebar-item-enter-duration) ease-out calc(var(--de) * var(--sidebar-item-stagger))}
-.nav:active .pxz i,.nav[aria-current] .pxz i{--s:var(--a);transition:transform var(--sidebar-item-enter-duration) var(--sidebar-item-enter-ease) calc(var(--d) * var(--sidebar-item-stagger)),opacity var(--sidebar-item-enter-duration) ease-out calc(var(--d) * var(--sidebar-item-stagger))}
-.nav:hover{color:var(--sidebar-item-hover-fg)}
-.nav[aria-current]{background:var(--sidebar-item-active-bg);color:var(--sidebar-item-active-fg)}
-.nav:focus-visible{outline:2px solid var(--color-ring);outline-offset:-2px}
-.badge{font:var(--primitive-fontWeight-medium) 9px/1 var(--font-mono);letter-spacing:0.04em;padding:3px 5px;background:var(--badge-new-bg);color:var(--badge-new-fg)}
-.badge.out{background:transparent;color:var(--color-muted-foreground);box-shadow:inset 0 0 0 1px var(--badge-outline-border)}
+.topnav-links{display:flex;align-items:center;gap:var(--primitive-spacing-2)}
+.topnav-item{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.45rem 0.75rem;background:transparent;border:0;
+  color:var(--color-muted-foreground);font:500 var(--primitive-fontSize-sm)/1 var(--font-body);
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:color var(--primitive-duration-fast) linear;
+}
+.topnav-item:hover,.topnav-item[aria-expanded="true"]{color:var(--color-foreground)}
+.topnav-item[aria-expanded="true"]{color:var(--color-primary)}
+.topnav-caret{font-size:0.65rem;transition:transform var(--primitive-duration-fast) steps(2,end)}
+.topnav-item[aria-expanded="true"] .topnav-caret{transform:rotate(180deg)}
 
-/* ---------- layout ---------- */
-main{position:relative;isolation:isolate;padding:var(--spacing-page-gutter) var(--primitive-spacing-8) var(--primitive-spacing-24);min-width:0}
-.crumb{display:flex;gap:var(--primitive-spacing-2);align-items:center;padding-bottom:var(--primitive-spacing-4);border-bottom:1px solid var(--color-border);margin-bottom:var(--primitive-spacing-10)}
-.crumb .cur{background:var(--color-foreground);color:var(--color-background);padding:3px 6px}
-section{margin-bottom:var(--spacing-section)}
-section>.label{display:block;margin-bottom:var(--primitive-spacing-4)}
-.hero h1{font-size:var(--primitive-fontSize-5xl)}
-.hero p{color:var(--color-muted-foreground);max-width:46ch;margin-top:var(--primitive-spacing-4);font-size:var(--primitive-fontSize-lg)}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--primitive-spacing-3)}
-.sw div{height:72px;padding:var(--primitive-spacing-2);display:flex;flex-direction:column;justify-content:flex-end;font:var(--primitive-fontSize-xs)/1.3 var(--font-mono);border:1px solid var(--color-border)}
+.topnav-right{display:flex;align-items:center;gap:var(--primitive-spacing-3)}
+.topnav-right .search{--search-height:2.25rem;width:220px}
+.topnav-cta{--button-height:2.25rem;--button-padding-x:1rem;--button-font-size:0.8125rem}
+.btn.topnav-mobile-btn{display:none;--button-height:2.1rem;--button-padding-x:0.85rem;--button-font-size:0.75rem}
+
+/* dropdowns */
+.nav-dropdown{
+  position:absolute;left:0;right:0;top:100%;padding:var(--primitive-spacing-3) var(--primitive-spacing-8) 0;
+  display:none;
+}
+.nav-dropdown[data-open="true"]{display:block}
+.nav-dropdown-card{
+  position:relative;max-width:var(--layout-content-max);margin:0 auto;
+  background:var(--color-surface);border:1px solid var(--color-border-strong);
+  padding:var(--primitive-spacing-6);box-shadow:0 24px 48px rgba(0,0,0,0.65);
+}
+.nav-dropdown-card>i.c{border-color:var(--color-primary)}
+.skills-drop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--primitive-spacing-4)}
+.drop-route{
+  display:flex;flex-direction:column;gap:0.35rem;padding:var(--primitive-spacing-4);
+  background:var(--color-background);border:1px solid var(--color-border);
+  text-decoration:none;color:inherit;transition:border-color var(--primitive-duration-fast) steps(2,end);
+}
+.drop-route:hover{border-color:var(--color-primary)}
+.drop-route strong{font:700 var(--primitive-fontSize-base)/1.2 var(--font-heading);color:var(--color-foreground)}
+.drop-route:hover strong{color:var(--color-primary)}
+.drop-route span{font-size:var(--primitive-fontSize-xs);color:var(--color-muted-foreground)}
+
+.mega-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--primitive-spacing-6)}
+.mega-col-head{display:flex;align-items:center;gap:0.45rem;color:var(--color-foreground);margin-bottom:var(--primitive-spacing-3)}
+.mega-col-head::before{content:"";width:5px;height:5px;background:var(--color-primary);flex:none}
+.mega-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.mega-link{
+  display:flex;align-items:center;justify-content:space-between;gap:0.5rem;
+  padding:0.4rem 0.5rem;margin-left:-0.5rem;text-decoration:none;
+  color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-sm);
+  transition:background var(--primitive-duration-fast) linear,color var(--primitive-duration-fast) linear;
+}
+.mega-link:hover{background:var(--color-surface-raised);color:var(--color-foreground)}
+.mega-count{font:400 0.6875rem/1 var(--font-mono);color:var(--color-subtle-foreground)}
+
+/* mobile drawer */
+.mobile-drawer{
+  display:none;border-top:1px solid var(--color-border);background:var(--color-background);
+  padding:var(--primitive-spacing-4);max-height:calc(100vh - 64px);overflow:auto;
+  flex-direction:column;gap:var(--primitive-spacing-4);
+}
+.mobile-drawer[data-open="true"]{display:flex}
+.mobile-drawer .search{width:100%}
+.mobile-drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem}
+.mobile-drawer-link{
+  padding:0.65rem 0.75rem;background:var(--color-surface);border:1px solid var(--color-border);
+  color:var(--color-foreground);text-decoration:none;font:500 var(--primitive-fontSize-sm)/1.2 var(--font-body);
+}
+
+/* ---------- 2. Preserved production hero + interactive HeroShader ---------- */
+.hero-center{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:4.25rem 0 2.75rem;margin-bottom:var(--primitive-spacing-8);
+}
+.hero-center > :not(.hero-shader){position:relative;z-index:1}
+.hero-shader{
+  position:absolute;top:0;bottom:-1.5rem;left:50%;width:100vw;height:calc(100% + 1.5rem);
+  transform:translateX(-50%);pointer-events:none;z-index:0;display:block;
+}
+.hero-pill{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.5rem;
+  padding:0.4rem 0.9rem;border-radius:9999px;background:var(--color-surface);
+  border:1px solid var(--color-border-strong);color:var(--color-foreground);line-height:1.4;
+}
+.hero-dot{width:6px;height:6px;background:var(--color-primary);flex:none}
+.hero-center h1{
+  font-size:clamp(2.15rem,6vw,3.75rem);text-wrap:balance;
+  max-width:17ch;margin-top:var(--primitive-spacing-5);
+}
+.hero-sub{
+  color:var(--color-muted-foreground);font-size:clamp(0.95rem,2vw,1.125rem);
+  max-width:52ch;margin-top:var(--primitive-spacing-4);
+}
+
+.hero-term-wrap{width:min(100%,620px);margin-top:var(--primitive-spacing-8)}
+.hero-term{background:var(--color-surface);border:1px solid var(--color-border-strong);text-align:left}
+.hero-term>i.c{border-color:var(--color-primary)}
+.hero-term-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--primitive-spacing-3);padding:0 var(--primitive-spacing-3);border-bottom:1px solid var(--color-border);
+}
+.hero-term-tabs{display:flex;align-items:center;gap:var(--primitive-spacing-4)}
+.hero-term-tabs button{
+  padding:0.75rem 0.1rem;background:transparent;border:0;border-bottom:2px solid transparent;
+  cursor:pointer;color:var(--color-muted-foreground);
+  font:600 0.6875rem/1 var(--font-mono);letter-spacing:0.05em;
+  transition:color var(--primitive-duration-fast) linear,border-color var(--primitive-duration-fast) linear;
+}
+.hero-term-tabs button:hover{color:var(--color-foreground)}
+.hero-term-tabs button[aria-selected="true"]{color:var(--color-foreground);border-bottom-color:var(--color-primary)}
+.hero-term-runners{display:flex;align-items:center;gap:2px;padding:0.35rem 0}
+.runner-pill{
+  padding:3px 7px;background:transparent;border:1px solid transparent;cursor:pointer;
+  color:var(--color-muted-foreground);font:500 0.6875rem/1.2 var(--font-mono);
+  transition:color var(--primitive-duration-fast) linear,border-color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) linear;
+}
+.runner-pill:hover{color:var(--color-foreground)}
+.runner-pill[aria-pressed="true"]{color:var(--color-primary);border-color:rgba(149,217,20,0.35);background:rgba(149,217,20,0.08)}
+.hero-term-row{
+  display:flex;align-items:center;gap:var(--primitive-spacing-3);
+  padding:var(--primitive-spacing-3) var(--primitive-spacing-3) var(--primitive-spacing-3) var(--primitive-spacing-4);
+  background:var(--color-background);
+}
+.hero-term-prompt{font:600 var(--primitive-fontSize-sm)/1 var(--font-mono);color:var(--color-primary);flex:none}
+.cmd-code{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:var(--primitive-fontWeight-regular) var(--primitive-fontSize-xs)/1.4 var(--font-mono);color:var(--color-foreground);
+}
+.hero-term-row .btn{--button-height:2rem;--button-padding-x:0.85rem;--button-font-size:0.75rem;flex:none}
+.hero-term-foot{margin-top:var(--primitive-spacing-3);line-height:1.5}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--primitive-spacing-3);margin-top:var(--primitive-spacing-6)}
+.hero-lanes{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--primitive-spacing-5);
+  margin-top:var(--primitive-spacing-6);padding-top:var(--primitive-spacing-4);border-top:1px solid var(--color-border);
+}
+.hero-lanes a{
+  font:500 var(--primitive-fontSize-xs)/1.4 var(--font-mono);color:var(--color-muted-foreground);
+  text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;
+  transition:color var(--primitive-duration-fast) linear,border-color var(--primitive-duration-fast) linear;
+}
+.hero-lanes a:hover{color:var(--color-foreground);border-bottom-color:var(--color-primary)}
+
+/* ---------- 2-FLOW FORK CARDS ---------- */
+.flow-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--primitive-spacing-6);margin-bottom:var(--section-gap);
+}
+.flow-card{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  padding:1.75rem;display:flex;flex-direction:column;gap:var(--primitive-spacing-5);min-width:0;
+  transition:border-color var(--primitive-duration-fast) steps(2,end);
+}
+.flow-card:hover{border-color:var(--color-border-strong)}
+.flow-card-head{display:flex;flex-direction:column;gap:0.45rem}
+.flow-kicker{display:inline-flex;align-items:center;gap:0.5rem;color:var(--color-primary)}
+.flow-kicker::before{content:"";width:6px;height:6px;background:var(--color-primary);flex:none}
+.flow-card-head h2{font-size:var(--primitive-fontSize-2xl)}
+.flow-card-head p{color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-sm);line-height:1.55;max-width:44ch}
+.flow-routes{display:flex;flex-direction:column;gap:0.65rem;margin-top:auto}
+.flow-route{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--primitive-spacing-4);
+  padding:0.9rem 1rem;background:var(--color-background);border:1px solid var(--color-border);
+  text-decoration:none;color:inherit;text-align:left;cursor:pointer;
+  transition:border-color var(--primitive-duration-fast) steps(2,end),transform var(--primitive-duration-fast) steps(2,end);
+}
+.flow-route:hover{border-color:var(--color-primary);transform:translate(-2px,-2px)}
+.flow-route-copy{min-width:0}
+.flow-route-copy strong{display:block;font:700 var(--primitive-fontSize-base)/1.2 var(--font-heading);color:var(--color-foreground)}
+.flow-route:hover .flow-route-copy strong{color:var(--color-primary)}
+.flow-route-copy span{display:block;margin-top:0.2rem;font-size:var(--primitive-fontSize-xs);color:var(--color-muted-foreground)}
+.flow-route-meta{display:inline-flex;align-items:center;gap:0.6rem;flex:none;font:500 0.6875rem/1 var(--font-mono);color:var(--color-muted-foreground)}
+.flow-route:hover .flow-route-meta{color:var(--color-primary)}
+
+/* ---------- Segmented switch + underline filter bar ---------- */
+.seg-switch{
+  display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--color-surface);border:1px solid var(--color-border-strong);padding:3px;gap:2px;
+}
+.seg-switch button{
+  padding:0.5rem 0.9rem;background:transparent;border:0;cursor:pointer;
+  color:var(--color-muted-foreground);font:500 0.75rem/1 var(--font-mono);white-space:nowrap;
+  transition:background var(--primitive-duration-fast) steps(2,end),color var(--primitive-duration-fast) linear;
+}
+.seg-switch button:hover{color:var(--color-foreground)}
+.seg-switch button[aria-selected="true"]{background:var(--color-primary);color:var(--color-primary-foreground);font-weight:600}
+
+.underline-tabs{
+  display:flex;flex-wrap:wrap;gap:var(--primitive-spacing-5);
+  border-bottom:1px solid var(--color-border);margin-bottom:var(--primitive-spacing-6);
+}
+.underline-tabs button{
+  padding:0.6rem 0;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+  cursor:pointer;color:var(--color-muted-foreground);font:500 var(--primitive-fontSize-sm)/1.2 var(--font-body);
+  transition:color var(--primitive-duration-fast) linear,border-color var(--primitive-duration-fast) linear;
+}
+.underline-tabs button:hover{color:var(--color-foreground)}
+.underline-tabs button[aria-selected="true"]{color:var(--color-foreground);border-bottom-color:var(--color-primary)}
+
+.tab-panel[hidden]{display:none}
+
+/* ---------- 3. Flow 1 Route A: Alyn-inspired 3-col Bundle Grid ---------- */
+.ds-bundle-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--primitive-spacing-6);
+}
+.ds-bundle-card{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  display:flex;flex-direction:column;min-width:0;max-width:100%;
+  transition:border-color var(--primitive-duration-fast) steps(2,end),transform var(--primitive-duration-fast) steps(2,end);
+}
+.ds-bundle-card:hover{border-color:var(--color-primary);transform:translate(-2px,-2px)}
+.ds-bundle-cover{
+  position:relative;aspect-ratio:16/10;margin:10px 10px 0;
+  border:1px solid var(--color-border);background:var(--color-background);
+  overflow:hidden;cursor:pointer;padding:0;text-align:left;display:block;width:calc(100% - 20px);
+}
+.ds-bundle-cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ds-bundle-cover-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,0.08) 0%,rgba(10,10,10,0.45) 55%,rgba(10,10,10,0.92) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;
+}
+.ds-bundle-count{
+  font:500 0.625rem/1 var(--font-mono);letter-spacing:0.06em;text-transform:uppercase;
+  color:rgba(245,245,245,0.78);margin-bottom:0.35rem;
+}
+.ds-bundle-cover-title{
+  font:700 1.25rem/1.12 var(--font-heading);letter-spacing:-0.02em;color:var(--color-foreground);
+}
+.ds-bundle-body{
+  padding:1rem 1.1rem 0.9rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;min-width:0;
+}
+.ds-bundle-title-btn{
+  background:transparent;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;
+  font:700 1.0625rem/1.2 var(--font-heading);letter-spacing:-0.02em;
+  transition:color var(--primitive-duration-fast) linear;
+}
+.ds-bundle-card:hover .ds-bundle-title-btn,.ds-bundle-title-btn:hover{color:var(--color-primary)}
+.ds-bundle-desc{
+  font-size:0.8125rem;line-height:1.5;color:var(--color-muted-foreground);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ds-bundle-foot{
+  padding:0 1.1rem 1.1rem;display:flex;align-items:center;gap:0.45rem;min-width:0;
+}
+.ds-bundle-cmd{
+  flex:1;min-width:0;display:flex;align-items:center;gap:0.4rem;height:2rem;
+  background:var(--color-background);border:1px solid var(--color-border);padding:0 0.65rem;
+}
+.ds-bundle-cmd span{font:600 0.6875rem/1 var(--font-mono);color:var(--color-primary);flex:none}
+.ds-bundle-foot .btn{--button-height:2rem;--button-padding-x:0.75rem;--button-font-size:0.75rem;flex:none}
+.ds-open-btn{
+  width:2rem;height:2rem;flex:none;display:grid;place-items:center;
+  background:var(--color-background);border:1px solid var(--color-border-strong);
+  color:var(--color-muted-foreground);cursor:pointer;font:500 0.875rem/1 var(--font-mono);
+  transition:border-color var(--primitive-duration-fast) steps(2,end),color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) steps(2,end);
+}
+.ds-open-btn:hover{border-color:var(--color-primary);color:var(--color-primary);background:rgba(149,217,20,0.08)}
+
+/* ---------- 4. Interactive Pack Subpage Preview (/packs/[slug]) ---------- */
+.pack-sub-chrome{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;
+  margin-bottom:var(--primitive-spacing-5);padding-bottom:var(--primitive-spacing-4);
+  border-bottom:1px solid var(--color-border);
+}
+.pack-sub-chrome-left{display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem}
+.pack-route-badge{
+  padding:4px 9px;background:var(--color-surface);border:1px solid var(--color-border);
+  font:500 0.6875rem/1.2 var(--font-mono);color:var(--color-primary);
+}
+.pack-switcher-pills{display:flex;flex-wrap:wrap;gap:0.35rem}
+.pack-switch-pill{
+  padding:0.32rem 0.65rem;border-radius:9999px;background:var(--color-surface);border:1px solid var(--color-border);
+  font:500 0.6875rem/1 var(--font-mono);color:var(--color-muted-foreground);cursor:pointer;
+  transition:border-color var(--primitive-duration-fast) linear,color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) linear;
+}
+.pack-switch-pill:hover{border-color:var(--color-border-strong);color:var(--color-foreground)}
+.pack-switch-pill[aria-pressed="true"]{background:rgba(149,217,20,0.12);border-color:var(--color-primary);color:var(--color-primary)}
+
+.pack-hero-card{
+  background:var(--color-surface);border:1px solid var(--color-border-strong);
+  padding:1.5rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:center;
+  margin-bottom:var(--primitive-spacing-8);
+}
+.pack-hero-card>i.c{border-color:var(--color-primary)}
+.pack-hero-meta{display:flex;flex-direction:column;gap:0.55rem;min-width:0}
+.pack-hero-swatch-row{display:flex;align-items:center;gap:0.65rem}
+.pack-accent-strip{display:inline-flex;gap:3px}
+.pack-accent-strip i{width:10px;height:10px;border:1px solid rgba(255,255,255,0.2);display:block}
+.pack-hero-meta h3{font-size:clamp(1.45rem,2.6vw,2rem)}
+.pack-hero-meta p{color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-sm);line-height:1.55;max-width:48ch}
+
+.pack-hero-install{
+  background:var(--color-background);border:1px solid var(--color-border);
+  padding:0.9rem;display:flex;flex-direction:column;gap:0.65rem;min-width:0;
+}
+.pack-install-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem}
+.pack-tabs{display:inline-flex;border:1px solid var(--color-border-strong)}
+.pack-tabs button{
+  padding:4px 9px;background:none;border:0;cursor:pointer;color:var(--color-muted-foreground);
+  font:500 0.6875rem/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:0.04em;
+}
+.pack-tabs button + button{border-left:1px solid var(--color-border-strong)}
+.pack-tabs button[aria-selected="true"]{background:var(--color-primary);color:var(--color-primary-foreground)}
+.ds-cmd-bar{
+  display:flex;align-items:center;gap:var(--primitive-spacing-2);
+  background:var(--color-surface);border:1px solid var(--color-border-strong);
+  padding:0.4rem 0.45rem 0.4rem 0.75rem;min-width:0;
+}
+.ds-cmd-bar .btn{--button-height:1.95rem;--button-padding-x:0.8rem;--button-font-size:0.75rem;flex:none}
+
+.pack-sub-grid-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.75rem;
+  margin-bottom:var(--primitive-spacing-4);
+}
+.pack-sub-grid-head h4{font-size:var(--primitive-fontSize-xl)}
+
+.pack-companions{
+  display:flex;flex-direction:column;gap:var(--primitive-spacing-5);
+  margin-top:var(--primitive-spacing-8);padding-top:var(--primitive-spacing-6);
+  border-top:1px solid var(--color-border);
+}
+.pack-alt-strip{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
+.pack-alt-pill{
+  padding:0.35rem 0.75rem;border-radius:9999px;background:var(--color-surface);border:1px solid var(--color-border);
+  font:500 0.6875rem/1.1 var(--font-mono);color:var(--color-foreground);
+}
+.pack-companion-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--primitive-spacing-5)}
+.pack-companion-box{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  padding:1.1rem;display:flex;flex-direction:column;gap:0.7rem;min-width:0;
+}
+.pack-pill-list{display:flex;flex-wrap:wrap;gap:0.45rem}
+.pack-pill-list span{
+  padding:0.32rem 0.65rem;background:var(--color-background);border:1px solid var(--color-border);
+  font:500 0.6875rem/1.2 var(--font-mono);color:var(--color-muted-foreground);
+}
+
+/* ---------- 5. Unified Alyn-inspired Skill Card Component ---------- */
+.ds-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--primitive-spacing-5)}
+.ds-skill-grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ds-skill-card{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  display:flex;flex-direction:column;min-width:0;max-width:100%;
+  transition:border-color var(--primitive-duration-fast) steps(2,end),transform var(--primitive-duration-fast) steps(2,end);
+}
+.ds-skill-card:hover{border-color:var(--color-primary);transform:translate(-2px,-2px)}
+.ds-skill-thumb{
+  position:relative;aspect-ratio:16/10;margin:10px 10px 0;
+  border:1px solid var(--color-border);background:var(--color-background);
+  overflow:hidden;display:grid;place-items:center;
+}
+.ds-skill-thumb-fallback{
+  position:relative;z-index:1;text-align:center;padding:0.75rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.35rem;
+}
+.ds-skill-thumb-fallback strong{font:700 0.95rem/1.15 var(--font-heading);color:var(--color-foreground)}
+.ds-skill-thumb-fallback span{font:500 0.625rem/1.2 var(--font-mono);color:var(--color-primary);text-transform:uppercase;letter-spacing:0.04em}
+.ds-skill-thumb img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:var(--color-background);
+}
+.ds-skill-badge{
+  position:absolute;top:8px;right:8px;z-index:3;
+  padding:3px 7px;background:rgba(10,10,10,0.88);
+  border:1px solid var(--color-border-strong);font:600 10px/1 var(--font-mono);color:var(--color-foreground);
+}
+.ds-skill-badge[data-type="CLI"]{border-color:rgba(149,217,20,0.45);color:var(--color-primary)}
+.ds-skill-body{padding:0.9rem 1rem 0.85rem;display:flex;flex-direction:column;gap:0.42rem;flex:1;min-width:0}
+.ds-skill-author{display:flex;align-items:center;gap:0.45rem;min-width:0}
+.ds-author-monogram{
+  width:18px;height:18px;flex:none;display:grid;place-items:center;
+  background:var(--color-background);border:1px solid var(--color-border-strong);
+  font:600 0.5625rem/1 var(--font-mono);color:var(--color-primary);text-transform:uppercase;
+}
+.ds-author-handle{
+  font:500 0.6875rem/1.2 var(--font-mono);color:var(--color-muted-foreground);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.ds-skill-title{font:700 1.05rem/1.2 var(--font-heading);letter-spacing:-0.02em;color:var(--color-foreground)}
+.ds-skill-card:hover .ds-skill-title{color:var(--color-primary)}
+.ds-skill-desc{
+  font-size:0.8125rem;line-height:1.5;color:var(--color-muted-foreground);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ds-skill-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:0.5rem;
+  padding:0.65rem 1rem;border-top:1px solid var(--color-border);background:var(--color-background);min-width:0;
+}
+.ds-skill-copy{
+  display:inline-flex;align-items:center;gap:0.35rem;background:transparent;border:0;padding:0;
+  cursor:pointer;font:500 0.6875rem/1.2 var(--font-mono);color:var(--color-muted-foreground);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:color var(--primitive-duration-fast) linear;
+}
+.ds-skill-copy:hover{color:var(--color-primary)}
+.ds-skill-copy[data-copied="true"]{color:var(--color-primary)}
+.ds-skill-cat{
+  flex:none;padding:3px 7px;background:var(--color-surface-raised);border:1px solid var(--color-border);
+  font:500 10px/1.1 var(--font-mono);color:var(--color-muted-foreground);white-space:nowrap;
+}
+
+/* ---------- 6. Flow 2 Inspo & Category Cards ---------- */
+.ds-inspo-filters{display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:var(--primitive-spacing-6)}
+.ds-pill{
+  padding:0.35rem 0.75rem;border-radius:9999px;background:var(--color-surface);
+  border:1px solid var(--color-border);color:var(--color-muted-foreground);
+  font:500 0.6875rem/1 var(--font-mono);cursor:pointer;
+  transition:border-color var(--primitive-duration-fast) linear,color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) linear;
+}
+.ds-pill:hover{border-color:var(--color-border-strong);color:var(--color-foreground)}
+.ds-pill[aria-pressed="true"]{background:rgba(149,217,20,0.12);border-color:var(--color-primary);color:var(--color-primary)}
+
+.ds-inspo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--primitive-spacing-6)}
+.ds-inspo-card{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;min-width:0;
+  transition:border-color var(--primitive-duration-fast) steps(2,end),transform var(--primitive-duration-fast) steps(2,end);
+}
+.ds-inspo-card:hover{border-color:var(--color-primary);transform:translate(-2px,-2px)}
+.ds-inspo-shot{position:relative;aspect-ratio:16/10;border-bottom:1px solid var(--color-border);overflow:hidden}
+.ds-inspo-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ds-inspo-foot{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.9rem 1rem}
+.ds-inspo-meta{min-width:0}
+.ds-inspo-meta strong{display:block;font:600 var(--primitive-fontSize-sm)/1.2 var(--font-body);color:var(--color-foreground)}
+.ds-inspo-card:hover .ds-inspo-meta strong{color:var(--color-primary)}
+.ds-inspo-meta small{display:block;margin-top:2px;font:400 0.6875rem/1.2 var(--font-mono);color:var(--color-muted-foreground)}
+.ds-swatches{display:inline-flex;align-items:center;gap:4px;flex:none}
+.ds-swatch-dot{width:10px;height:10px;border:1px solid rgba(255,255,255,0.22)}
+.ds-theme-chip{margin-left:4px;font:500 0.625rem/1 var(--font-mono);color:var(--color-muted-foreground);text-transform:uppercase}
+
+.ds-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--primitive-spacing-5)}
+.ds-cat-card{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;min-width:0;
+  transition:border-color var(--primitive-duration-fast) steps(2,end),transform var(--primitive-duration-fast) steps(2,end);
+}
+.ds-cat-card:hover{border-color:var(--color-primary);transform:translate(-2px,-2px)}
+.ds-cat-body{padding:1.25rem;flex:1;display:flex;flex-direction:column;gap:0.45rem}
+.ds-cat-body h3{font-size:var(--primitive-fontSize-xl)}
+.ds-cat-card:hover .ds-cat-body h3{color:var(--color-primary)}
+.ds-cat-body p{color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-xs);line-height:1.5}
+.ds-cat-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.75rem 1.25rem;border-top:1px solid var(--color-border);
+  font:400 0.6875rem/1 var(--font-mono);color:var(--color-muted-foreground);
+}
+
+/* ---------- 7. Preserved Foundations ---------- */
 .row{display:flex;flex-wrap:wrap;gap:var(--primitive-spacing-3);align-items:center}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:var(--primitive-spacing-3)}
+.sw div{height:72px;padding:var(--primitive-spacing-2);display:flex;flex-direction:column;justify-content:flex-end;font:var(--primitive-fontSize-xs)/1.3 var(--font-mono);border:1px solid var(--color-border)}
 .type>div{display:flex;align-items:baseline;gap:var(--primitive-spacing-6);padding:var(--primitive-spacing-3) 0;border-bottom:1px solid var(--color-border)}
 .type>div .label{width:110px;flex:none}
+.legend{display:flex;gap:var(--primitive-spacing-8);flex-wrap:wrap}
+.legend figure{display:flex;align-items:center;gap:var(--primitive-spacing-3);margin:0}
+.legend figcaption{font:500 0.6875rem/1.2 var(--font-mono);letter-spacing:0.04em;text-transform:uppercase;color:var(--color-muted-foreground)}
 
-/* ---------- buttons: stepped pixel corners ---------- */
-.btn{--n:var(--button-notch);position:relative;display:inline-flex;align-items:center;gap:var(--primitive-spacing-2);height:var(--button-height);padding:0 var(--button-padding-x);border:0;background:var(--button-bg);color:var(--button-fg);font:600 var(--button-font-size)/1 var(--font-body);cursor:pointer;isolation:isolate;transition:transform var(--primitive-duration-fast) steps(2,end)}
+/* buttons & interactive CTA states */
+.btn{--n:var(--button-notch);position:relative;display:inline-flex;align-items:center;gap:var(--primitive-spacing-2);height:var(--button-height);padding:0 var(--button-padding-x);border:0;background:var(--button-bg);color:var(--button-fg);font:600 var(--button-font-size)/1 var(--font-body);cursor:pointer;isolation:isolate;text-decoration:none;transition:transform var(--primitive-duration-fast) steps(2,end)}
 .btn>.t{position:relative;z-index:2;display:inline-flex;align-items:center;gap:var(--primitive-spacing-2)}
 .btn .pxz{position:absolute;z-index:1;right:0;top:0;width:var(--button-height);height:100%;display:grid;grid:repeat(4,1fr)/repeat(4,1fr);pointer-events:none}
 .btn .pxz i{background:var(--button-pixel-color);opacity:var(--s,0);transform:translateX(calc((1 - var(--s,0)) * 4px)) scale(var(--s,0));transition:transform var(--button-exit-duration) var(--button-exit-ease) calc(var(--dx) * var(--button-stagger)),opacity var(--button-exit-duration) linear calc(var(--dx) * var(--button-stagger))}
 .btn:hover .pxz i,.btn:focus-visible .pxz i{--s:var(--h);transition:transform var(--button-enter-duration) var(--button-enter-ease) calc(var(--de) * var(--button-stagger)),opacity var(--button-enter-duration) ease-out calc(var(--de) * var(--button-stagger))}
 .btn:active .pxz i{--s:var(--a);transition:transform var(--button-enter-duration) var(--button-enter-ease) calc(var(--d) * var(--button-stagger)),opacity var(--button-enter-duration) ease-out calc(var(--d) * var(--button-stagger))}
-/* idle loops: whichever shape was picked, it starts moving 1.5s after the hover begins and stops on leave or press */
-.nav[data-pv="chevron"]:hover:not([aria-current]):not(:active) i[data-h]{animation:px-nudge var(--sidebar-item-blink-duration) ease-in-out infinite;animation-delay:calc(var(--sidebar-item-idle-delay) + var(--de) * 110ms)}
-.nav[data-pv="stair"]:hover:not([aria-current]):not(:active) i[data-h]{animation:px-pulse var(--sidebar-item-blink-duration) ease-in-out infinite;animation-delay:calc(var(--sidebar-item-idle-delay) + var(--de) * 130ms)}
-.nav[data-pv="bars"]:hover:not([aria-current]):not(:active) i[data-b]{animation:bar-blink var(--sidebar-item-blink-duration) ease-in-out infinite;animation-delay:calc(var(--sidebar-item-idle-delay) + var(--b) * 160ms)}
 .btn[data-pv="chevron"]:hover:not(:active) i[data-h]{animation:px-nudge var(--button-blink-duration) ease-in-out infinite;animation-delay:calc(var(--button-idle-delay) + var(--de) * 110ms)}
 .btn[data-pv="stair"]:hover:not(:active) i[data-h]{animation:px-pulse var(--button-blink-duration) ease-in-out infinite;animation-delay:calc(var(--button-idle-delay) + var(--de) * 130ms)}
 .btn[data-pv="bars"]:hover:not(:active) i[data-b]{animation:bar-blink var(--button-blink-duration) ease-in-out infinite;animation-delay:calc(var(--button-idle-delay) + var(--b) * 160ms)}
 @keyframes px-nudge{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(4px) scale(1)}}
 @keyframes px-pulse{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(0) scale(.35)}}
 @keyframes bar-blink{0%,100%{transform:scale(1)}50%{transform:scale(.25)}}
-.legend{display:flex;gap:var(--primitive-spacing-8);flex-wrap:wrap}
-.legend figure{display:flex;align-items:center;gap:var(--primitive-spacing-3);margin:0}
-.legend figcaption{font:500 0.6875rem/1.2 var(--font-mono);letter-spacing:0.04em;text-transform:uppercase;color:var(--color-muted-foreground)}
 .btn.s .pxz,.btn.g .pxz,.btn[data-state="busy"] .pxz,.btn[data-state="done"] .pxz{display:none}
 .btn:active{transform:translate(2px,2px)}
 .btn[aria-busy="true"],.btn[data-state="busy"]{cursor:progress}
@@ -99,7 +577,7 @@ section>.label{display:block;margin-bottom:var(--primitive-spacing-4)}
 .btn.g:hover{background:var(--button-ghost-hover-bg);color:var(--color-foreground)}
 .btn[disabled]{opacity:.35;pointer-events:none}
 
-/* ---------- search ---------- */
+/* search & pixel tags */
 .search{--n:var(--search-notch);position:relative;display:flex;align-items:center;gap:var(--primitive-spacing-3);height:var(--search-height);width:min(100%,420px);padding:0 var(--search-padding-x);background:var(--search-edge);color:var(--search-icon);isolation:isolate;transition:background var(--primitive-duration-fast) steps(2,end)}
 .search::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--search-fill);--n:calc(var(--search-notch) - 1px)}
 .search:focus-within{background:var(--search-edge-focus);color:var(--search-edge-focus)}
@@ -107,211 +585,1570 @@ section>.label{display:block;margin-bottom:var(--primitive-spacing-4)}
 .search input::placeholder{color:var(--search-placeholder)}
 .search kbd{font:500 10px/1 var(--font-mono);color:var(--color-muted-foreground);background:var(--search-key-bg);padding:5px 7px;--n:2px}
 .search:focus-within kbd{background:var(--color-primary);color:var(--color-primary-foreground)}
-
-/* ---------- tags ---------- */
 .tag{--n:var(--tag-notch);position:relative;display:inline-flex;align-items:center;gap:var(--primitive-spacing-2);padding:var(--tag-padding-y) var(--tag-padding-x);background:var(--tag-edge);color:var(--tag-fg);font:500 0.6875rem/1.6 var(--font-mono);letter-spacing:0.02em;border:0;cursor:pointer;isolation:isolate}
 .tag::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--tag-fill);--n:calc(var(--tag-notch) - 1px);transition:background var(--primitive-duration-fast) steps(2,end)}
 .tag i{width:4px;height:4px;background:var(--tag-dot-color)}
 .tag:hover,.tag[aria-pressed="true"]{color:var(--tag-hover-fg)}
 .tag:hover::before,.tag[aria-pressed="true"]::before{background:var(--tag-hover-bg)}
 .tag:hover i,.tag[aria-pressed="true"] i{background:var(--tag-hover-fg)}
-.tag:focus-visible{outline:2px solid var(--color-ring);outline-offset:2px;clip-path:none}
 
-/* ---------- tiles ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--spacing-grid-gap);padding-top:var(--primitive-spacing-5)}
-.cell{position:relative;z-index:0}
-.cell:hover,.cell:focus-within{z-index:3}
-.cell::before{content:"";position:absolute;inset:0;z-index:0;background:var(--tile-shadow-color);-webkit-mask:conic-gradient(black 25%,transparent 0 50%,black 0 75%,transparent 0) 0 0/calc(var(--tile-shadow-cell) * 2) calc(var(--tile-shadow-cell) * 2);mask:conic-gradient(black 25%,transparent 0 50%,black 0 75%,transparent 0) 0 0/calc(var(--tile-shadow-cell) * 2) calc(var(--tile-shadow-cell) * 2);opacity:0;transition:transform var(--primitive-duration-fast) steps(2,end),opacity 0s steps(1,end)}
-.cell:hover::before,.cell:focus-within::before{opacity:1;transform:translate(var(--tile-shadow-offset),var(--tile-shadow-offset))}
-.pop{position:absolute;right:var(--primitive-spacing-5);top:0;width:32px;height:32px;z-index:0;transform:translateY(0);transition:transform var(--primitive-duration-normal) steps(3,end);pointer-events:none}
-.pop .a{fill:var(--tile-pop-face-top)}.pop .b{fill:var(--tile-pop-face-left)}.pop .c{fill:var(--tile-pop-face-right)}
-.cell:hover .pop,.cell:focus-within .pop{transform:translateY(-22px)}
-.tile{position:relative;z-index:1;background:var(--tile-bg);border:1px solid var(--tile-border);border-radius:var(--tile-radius);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform var(--primitive-duration-fast) steps(2,end),border-color var(--primitive-duration-fast) steps(2,end)}
-.tile i.c{position:absolute;width:var(--container-line-corner-size);height:var(--container-line-corner-size);border:1px solid var(--container-line-color);background:var(--color-background);transition:background var(--primitive-duration-fast) steps(2,end),border-color var(--primitive-duration-fast) steps(2,end)}
-.tile i.c:nth-of-type(1){top:-1px;left:-1px}.tile i.c:nth-of-type(2){top:-1px;right:-1px}.tile i.c:nth-of-type(3){bottom:-1px;left:-1px}.tile i.c:nth-of-type(4){bottom:-1px;right:-1px}
-.tile:hover,.tile:focus-visible{border-color:var(--tile-hover-border);transform:translate(var(--tile-hover-translate-x),var(--tile-hover-translate-y));outline:0}
-.tile:hover i.c,.tile:focus-visible i.c{background:var(--color-primary);border-color:var(--color-primary)}
-.thumb{position:relative;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1px solid var(--tile-border)}
-.thumb::after{content:"";position:absolute;inset:0;background:conic-gradient(var(--tile-dither-color) 25%,transparent 0 50%,var(--tile-dither-color) 0 75%,transparent 0) 0 0/calc(var(--tile-dither-cell) * 2) calc(var(--tile-dither-cell) * 2);opacity:.12;transform:translateY(100%);transition:transform var(--primitive-duration-slow) steps(6,end)}
-.tile:hover .thumb::after,.tile:focus-visible .thumb::after{transform:translateY(0)}
-.cap{display:flex;justify-content:space-between;align-items:center;padding:var(--tile-label-padding);font-size:var(--primitive-fontSize-sm);font-weight:500}
-.cap small{display:block;margin-top:2px;color:var(--color-muted-foreground);font:400 0.6875rem/1.2 var(--font-mono)}
-.cap .arr{color:var(--color-muted-foreground);transition:transform var(--primitive-duration-fast) steps(2,end),color var(--primitive-duration-fast) steps(2,end)}
-.tile:hover .arr,.tile:focus-visible .arr{color:var(--color-primary);transform:translateX(4px)}
-
-@media (max-width:820px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--color-border)}main{padding:var(--primitive-spacing-6) var(--primitive-spacing-4)}.hero h1{font-size:var(--primitive-fontSize-4xl)}}
+/* breakpoints */
+@media (max-width:1040px){
+  .topbar-inner{padding:0 var(--primitive-spacing-5)}
+  .topnav-left{gap:var(--primitive-spacing-5)}
+  .topnav-right .search{width:170px}
+  .mega-grid,.ds-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ds-bundle-grid,.ds-skill-grid,.ds-skill-grid[data-cols="4"],.ds-inspo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pack-hero-card{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .topbar-inner{padding:0 var(--primitive-spacing-4)}
+  .topnav-links,.topnav-right{display:none}
+  .btn.topnav-mobile-btn{display:inline-flex}
+  main.page-main{padding:0 var(--primitive-spacing-4) var(--primitive-spacing-16)}
+  .flow-grid,.pack-companion-cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  :root{--section-gap:4rem}
+  .hero-center{padding:3rem 0 2.25rem}
+  .ds-section-controls{width:100%}
+  .seg-switch{width:100%}
+  .seg-switch button{flex:1 1 auto;font-size:0.625rem;padding:0.55rem 0.5rem;text-align:center}
+  .ds-bundle-grid,.ds-skill-grid,.ds-skill-grid[data-cols="4"],.ds-inspo-grid,.ds-cat-grid{grid-template-columns:minmax(0,1fr)}
+  .flow-card,.pack-hero-card{padding:1.25rem}
+  .underline-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:1.15rem}
+  .underline-tabs::-webkit-scrollbar{display:none}
+  .underline-tabs button{flex:none}
+  .ds-inspo-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ds-inspo-filters::-webkit-scrollbar{display:none}
+  .ds-pill{flex:none}
+  .type>div{flex-direction:column;gap:0.35rem}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-
-/* ---------- sidebar groups: parent label, guide line, indented children ---------- */
-.grp{margin-top:var(--primitive-spacing-8)}
-.grp-head{display:flex;align-items:center;gap:var(--primitive-spacing-2);padding:0 var(--primitive-spacing-4) var(--primitive-spacing-2)}
-.grp-head::before{content:"";width:6px;height:6px;flex:none;background:var(--color-primary)}
-.grp-head::after{content:"";flex:1;height:1px;background:var(--color-border)}
-.grp-head .label{color:var(--color-foreground);font-weight:500}
-.grp-list{margin-left:19px;border-left:1px solid var(--color-border)}
-.grp-list .nav{font-weight:400}
-.nav>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav.root{font-weight:500;color:var(--color-foreground)}
-
-/* ---------- scrollbars: slim square thumb, lime on hover ---------- */
-::-webkit-scrollbar{width:var(--scrollbar-size);height:var(--scrollbar-size);background:transparent}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{min-height:48px;border:var(--scrollbar-inset) solid transparent;border-radius:0;background:var(--scrollbar-thumb);background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-thumb-hover);background-clip:padding-box}
-::-webkit-scrollbar-thumb:active{background:var(--scrollbar-thumb-active);background-clip:padding-box}
-::-webkit-scrollbar-corner{background:transparent}
-@supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) transparent}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside>
-  <div class="brand"><span id="tile"></span><span class="wm">stash<b>cube</b></span></div>
-  <a class="nav root" href="#" aria-current="page"><span>Home</span><b class="pxz"></b></a>
-  <div class="grp"><div class="grp-head"><span class="label">Build</span></div><div class="grp-list">
-    <a class="nav" href="#"><span>UI Libraries</span><span class="badge">NEW</span><b class="pxz"></b></a>
-    <a class="nav" href="#"><span>Components</span><b class="pxz"></b></a>
-    <a class="nav" href="#"><span>Icons</span><b class="pxz"></b></a>
-    <a class="nav" href="#"><span>Fonts</span><b class="pxz"></b></a></div></div>
-  <div class="grp"><div class="grp-head"><span class="label">Create</span></div><div class="grp-list">
-    <a class="nav" href="#"><span>3D Tools</span><b class="pxz"></b></a>
-    <a class="nav" href="#"><span>Shaders and Gradients</span><b class="pxz"></b></a>
-    <a class="nav" href="#"><span>Mockups</span><span class="badge out">FAV</span><b class="pxz"></b></a></div></div>
-  <div class="grp"><div class="grp-head"><span class="label">AI</span></div><div class="grp-list">
-    <a class="nav" href="#"><span>Skills.md</span><span class="badge">NEW</span><b class="pxz"></b></a>
-    <a class="nav" href="#"><span>MCP and Agents</span><b class="pxz"></b></a></div></div>
-</aside>
-<main>
-  <canvas class="tex tex-pixels" aria-hidden="true"></canvas>
-  <div class="crumb label"><span>Build</span><span>&gt;</span><span class="cur">UI Libraries</span><button class="tag" id="texToggle" aria-pressed="true" style="margin-left:auto"><i></i>Texture: on</button></div>
+<div class="shell">
 
-  <section class="hero">
-    <span class="label">Design system / dark</span>
-    <h1 style="margin-top:var(--primitive-spacing-4)">Every good link,<br><span style="color:var(--color-primary)">stashed.</span></h1>
-    <p>A public library of UI libraries, 3D tools, icons and inspiration. The pixels live in the details.</p>
-    <div class="row" style="margin-top:var(--primitive-spacing-8)">
-      <button class="btn p"><span class="t">Browse the stash <svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M4 0h1v1H4zM5 1h1v1H5zM0 2h7v1H0zM5 3h1v1H5zM4 4h1v1H4z"/></svg></span><b class="pxz" aria-hidden="true"></b></button>
-      <button class="btn s"><span class="t">Collections</span></button>
-      <button class="btn g"><span class="t">About</span></button>
-      <button class="btn p" disabled><span class="t">Disabled</span><b class="pxz" aria-hidden="true"></b></button>
+  <!-- 1. CALM ALYN-STYLE TOPBAR (#texToggle removed) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topnav-left">
+        <a class="brand" href="#top"><span id="tile"></span><span class="wm">stash<b>cube</b></span></a>
+        <nav class="topnav-links" aria-label="Primary">
+          <button type="button" class="topnav-item" id="btnSkillsMenu" aria-expanded="false" aria-controls="dropSkills">
+            <span>Skills</span><span class="topnav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <button type="button" class="topnav-item" id="btnLibraryMenu" aria-expanded="false" aria-controls="dropLibrary">
+            <span>Library</span><span class="topnav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <a class="topnav-item" href="#foundations">MCP</a>
+        </nav>
+      </div>
+
+      <div class="topnav-right">
+        <label class="search">
+          <svg class="px" viewBox="0 0 9 9" width="16" height="16" aria-hidden="true"><path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg>
+          <input placeholder="Search stash" aria-label="Search stash"><kbd>/</kbd>
+        </label>
+        <a class="btn p topnav-cta" href="#foundations">
+          <span class="t">Get MCP <svg class="px" viewBox="0 0 7 5" width="12" height="9" aria-hidden="true"><path d="M4 0h1v1H4zM5 1h1v1H5zM0 2h7v1H0zM5 3h1v1H5zM4 4h1v1H4z"/></svg></span>
+          <b class="pxz" aria-hidden="true"></b>
+        </a>
+      </div>
+
+      <button type="button" class="btn s topnav-mobile-btn" id="btnMobileMenu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="t">Menu</span>
+      </button>
     </div>
-  </section>
 
-  <section><span class="label">CTA: process state lives inside the button, primary and secondary (click the first of each row)</span>
-    <div class="row">
-      <button class="btn p" data-cta data-state="idle"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span><b class="pxz" aria-hidden="true"></b></button>
-      <button class="btn p" aria-busy="true" data-state="busy"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span><b class="pxz" aria-hidden="true"></b></button>
-      <button class="btn p"  data-state="done"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span><b class="pxz" aria-hidden="true"></b></button>
+    <!-- Skills 2-route dropdown -->
+    <div class="nav-dropdown" id="dropSkills" data-open="false">
+      <div class="nav-dropdown-card has-corners">
+        <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+        <div class="skills-drop-grid">
+          <a href="#preview-flow-1" class="drop-route" data-jump-flow="flow1-packs">
+            <span class="label">Route A · Bundled</span>
+            <strong>Starter packs (8)</strong>
+            <span>Ready-to-install skill packs grouped by job, each with its own subpage and one CLI command.</span>
+          </a>
+          <a href="#preview-flow-1" class="drop-route" data-jump-flow="flow1-skills">
+            <span class="label">Route B · Self-browse</span>
+            <strong>Browse all skills (57)</strong>
+            <span>Filter individual agent skills by domain, copy one install line, or inspect each SKILL.md.</span>
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="row" style="margin-top:var(--primitive-spacing-3)">
-      <button class="btn s" data-cta data-state="idle"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span></button>
-      <button class="btn s" aria-busy="true" data-state="busy"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span></button>
-      <button class="btn s"  data-state="done"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span></button>
-    </div></section>
 
-  <section><span class="label">Hover pattern: 3 variants, a random one on every new hover (never the same twice in a row)</span>
-    <div class="legend" id="legend"></div></section>
-
-  <section><span class="label">Controls: search and tags</span>
-    <div class="row" style="gap:var(--primitive-spacing-5)">
-      <label class="search"><svg class="px" viewBox="0 0 9 9" width="18" height="18" aria-hidden="true"><path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg><input placeholder="Search the stash" aria-label="Search the stash"><kbd>/</kbd></label>
+    <!-- Library mega-menu for Flow 2 -->
+    <div class="nav-dropdown" id="dropLibrary" data-open="false">
+      <div class="nav-dropdown-card has-corners">
+        <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+        <div class="mega-grid">
+          <div class="mega-col">
+            <span class="label mega-col-head">Inspiration</span>
+            <ul>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-inspo"><span>Website Inspiration</span><span class="mega-count">63</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-inspo"><span>Galleries</span><span class="mega-count">36</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-inspo"><span>Logos</span><span class="mega-count">4</span></a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <span class="label mega-col-head">Build</span>
+            <ul>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>UI Components</span><span class="mega-count">45</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>Icons &amp; Illustrations</span><span class="mega-count">18</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>Fonts</span><span class="mega-count">9</span></a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <span class="label mega-col-head">Create</span>
+            <ul>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>3D Tools</span><span class="mega-count">14</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>Colors &amp; Shaders</span><span class="mega-count">16</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>Motion</span><span class="mega-count">31</span></a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <span class="label mega-col-head">Agents &amp; Learn</span>
+            <ul>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>MCP &amp; Agents</span><span class="mega-count">21</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>Tools &amp; Utilities</span><span class="mega-count">28</span></a></li>
+              <li><a class="mega-link" href="#preview-flow-2" data-jump-flow="flow2-tools"><span>Learning</span><span class="mega-count">12</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="row" style="margin-top:var(--primitive-spacing-4)">
-      <button class="tag"><i></i>react</button><button class="tag"><i></i>tailwind</button><button class="tag" aria-pressed="true"><i></i>free</button><button class="tag"><i></i>open-source</button><button class="tag"><i></i>three.js</button>
-    </div></section>
 
-  <section><span class="label">Tiles: hover one</span>
-    <div class="grid" id="grid"></div></section>
+    <!-- Mobile drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" data-open="false">
+      <label class="search">
+        <svg class="px" viewBox="0 0 9 9" width="16" height="16" aria-hidden="true"><path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg>
+        <input placeholder="Search stash" aria-label="Search stash mobile"><kbd>/</kbd>
+      </label>
+      <div class="mobile-drawer-links">
+        <a href="#preview-flow-1" class="mobile-drawer-link" data-jump-flow="flow1-packs">Starter packs (8)</a>
+        <a href="#preview-flow-1" class="mobile-drawer-link" data-jump-flow="flow1-skills">Browse skills (57)</a>
+        <a href="#preview-flow-2" class="mobile-drawer-link" data-jump-flow="flow2-inspo">Web inspiration (63)</a>
+        <a href="#preview-flow-2" class="mobile-drawer-link" data-jump-flow="flow2-tools">Tools &amp; UI (214)</a>
+      </div>
+    </div>
+  </header>
 
-  <section><span class="label">Color</span>
-    <div class="sw">
-      <div style="background:var(--color-background)">background<br>#0A0A0A</div>
-      <div style="background:var(--color-surface)">surface<br>#121212</div>
-      <div style="background:var(--color-surface-raised)">raised<br>#1C1C1C</div>
-      <div style="background:var(--color-border)">border<br>#2A2A2A</div>
-      <div style="background:var(--color-muted-foreground);color:var(--color-background)">muted-fg<br>#8C8C8C</div>
-      <div style="background:var(--color-foreground);color:var(--color-background)">foreground<br>#F5F5F5</div>
-      <div style="background:var(--color-primary);color:var(--color-primary-foreground)">primary<br>#95D914</div>
-      <div style="background:var(--color-primary-hover);color:var(--color-primary-foreground)">hover<br>#A8E71F</div>
-      <div style="background:var(--color-primary-active);color:var(--color-primary-foreground)">active<br>#6C9E0E</div>
-      <div style="background:var(--color-highlight);color:var(--color-primary-foreground)">highlight<br>#C2F25A</div>
-    </div></section>
+  <main class="page-main" id="top">
+    <!-- 2. PRESERVED HERO + INTERACTIVE HEROSHADER BACKGROUND -->
+    <section class="hero-center">
+      <canvas class="hero-shader" id="heroShaderPreview" aria-hidden="true"></canvas>
+      <span class="hero-pill label"><i class="hero-dot"></i>277 curated tools, skills &amp; web inspos · Hero &amp; shader unchanged</span>
+      <h1>Tools, skills &amp; inspo for <span style="color:var(--color-primary)">AI-native builders.</span></h1>
+      <p class="hero-sub">Install curated agent skill packs in one command, inspect real website references via MCP, or browse the stash.</p>
 
-  <section class="type"><span class="label">Type: Bricolage Grotesque, Figtree, Martian Mono</span>
-    <div><span class="label">5xl heading</span><h1 style="font-size:var(--primitive-fontSize-5xl)">Stashcube</h1></div>
-    <div><span class="label">3xl heading</span><h2 style="font-size:var(--primitive-fontSize-3xl)">UI Libraries</h2></div>
-    <div><span class="label">xl heading</span><h3 style="font-size:var(--primitive-fontSize-xl)">React Bits</h3></div>
-    <div><span class="label">base body</span><p>Animated, interactive and fully customizable React components.</p></div>
-    <div><span class="label">sm muted</span><p style="font-size:var(--primitive-fontSize-sm);color:var(--color-muted-foreground)">Open source, copy and paste, Tailwind.</p></div>
-    <div><span class="label">label mono</span><span class="label" style="color:var(--color-foreground)">Updated Oct 10, 2026</span></div>
-  </section>
-</main>
+      <div class="hero-term-wrap">
+        <div class="hero-term has-corners">
+          <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+          <div class="hero-term-bar">
+            <div class="hero-term-tabs" role="tablist" aria-label="Hero setup">
+              <button type="button" role="tab" aria-selected="true" data-hero-tab="skills">Skills</button>
+              <button type="button" role="tab" aria-selected="false" data-hero-tab="mcp">MCP</button>
+              <button type="button" role="tab" aria-selected="false" data-hero-tab="ai">Your AI</button>
+            </div>
+            <div class="hero-term-runners" id="heroRunners">
+              <button type="button" class="runner-pill" aria-pressed="true" data-hero-runner="npx">npx</button>
+              <button type="button" class="runner-pill" aria-pressed="false" data-hero-runner="pnpm">pnpm</button>
+              <button type="button" class="runner-pill" aria-pressed="false" data-hero-runner="bunx">bunx</button>
+              <button type="button" class="runner-pill" aria-pressed="false" data-hero-runner="curl">curl</button>
+            </div>
+          </div>
+          <div class="hero-term-row">
+            <span class="hero-term-prompt" id="heroPrompt">$</span>
+            <code class="cmd-code" id="heroCode">npx skills add nutlope/hallmark -g && npx skills add benjitaylor/skills --skill stageshow</code>
+            <button type="button" class="btn s" data-cta data-copy-target="heroCode" data-state="idle">
+              <span class="t cta-stack"><span class="cta-idle">Copy</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="12" height="9"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span>
+              <span class="sr" role="status"></span>
+            </button>
+          </div>
+        </div>
+        <p class="hero-term-foot label">Works with Claude Code, Cursor, Codex and Antigravity</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn p" href="#preview-flow-2" data-jump-flow="flow2-tools">
+          <span class="t">Browse library <svg class="px" viewBox="0 0 7 5" width="12" height="9" aria-hidden="true"><path d="M4 0h1v1H4zM5 1h1v1H5zM0 2h7v1H0zM5 3h1v1H5zM4 4h1v1H4z"/></svg></span>
+          <b class="pxz" aria-hidden="true"></b>
+        </a>
+        <a class="btn s" href="#preview-flow-1" data-jump-flow="flow1-packs"><span class="t">Starter packs (8)</span></a>
+        <a class="btn s" href="#foundations"><span class="t">Connect MCP</span></a>
+      </div>
+
+      <nav class="hero-lanes" aria-label="Popular lanes">
+        <a href="#preview-flow-2" data-jump-flow="flow2-tools">Frontend UI</a>
+        <a href="#preview-flow-2" data-jump-flow="flow2-inspo">Web Inspo</a>
+        <a href="#preview-flow-1" data-jump-flow="flow1-skills">Agent Skills</a>
+        <a href="#preview-flow-2" data-jump-flow="flow2-tools">Motion</a>
+        <a href="#preview-flow-2" data-jump-flow="flow2-tools">3D Tools</a>
+        <a href="#preview-flow-2" data-jump-flow="flow2-tools">Shaders</a>
+      </nav>
+    </section>
+
+    <!-- 2-FLOW FORK CARDS -->
+    <section class="flow-grid" aria-label="Choose your workflow">
+      <article class="flow-card has-corners">
+        <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+        <div class="flow-card-head">
+          <span class="label flow-kicker">Flow 01 · Use AI skills</span>
+          <h2>Equip your coding agent</h2>
+          <p>Grab a ready-made pack for your project type, or browse all 57 skills one by one.</p>
+        </div>
+        <div class="flow-routes">
+          <button type="button" class="flow-route" data-jump-flow="flow1-packs">
+            <span class="flow-route-copy">
+              <strong>Starter packs</strong>
+              <span>Bundled skills grouped by job, ready in one command</span>
+            </span>
+            <span class="flow-route-meta">8 packs &#8594;</span>
+          </button>
+          <button type="button" class="flow-route" data-jump-flow="flow1-skills">
+            <span class="flow-route-copy">
+              <strong>Self-browse skills</strong>
+              <span>Filter individual agent skills by domain and copy install lines</span>
+            </span>
+            <span class="flow-route-meta">57 skills &#8594;</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="flow-card has-corners">
+        <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+        <div class="flow-card-head">
+          <span class="label flow-kicker">Flow 02 · Inspiration &amp; tools</span>
+          <h2>Find references &amp; libraries</h2>
+          <p>Study real site designs by palette and mood, or pick UI, 3D, shader and motion tools.</p>
+        </div>
+        <div class="flow-routes">
+          <button type="button" class="flow-route" data-jump-flow="flow2-inspo">
+            <span class="flow-route-copy">
+              <strong>Web inspiration</strong>
+              <span>Real websites tagged by theme, layout, motion and hex palette</span>
+            </span>
+            <span class="flow-route-meta">63 sites &#8594;</span>
+          </button>
+          <button type="button" class="flow-route" data-jump-flow="flow2-tools">
+            <span class="flow-route-copy">
+              <strong>Tools &amp; UI libraries</strong>
+              <span>Components, icons, fonts, 3D engines, shaders and motion libs</span>
+            </span>
+            <span class="flow-route-meta">214 links &#8594;</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. FLOW 1 PREVIEW: ALYN-INSPIRED BUNDLE GRID + PACK SUBPAGE + UNIFIED SKILL CARDS -->
+    <section class="ds-section" id="preview-flow-1">
+      <div class="ds-section-head">
+        <div>
+          <span class="label">Flow 01 · Skills</span>
+          <h2 class="ds-section-title">Starter packs or self-browse</h2>
+          <p class="ds-section-sub">Click any starter pack card to preview its dedicated subpage (<code>/packs/[slug]</code>) with listed Alyn-style skill cards.</p>
+        </div>
+        <div class="ds-section-controls">
+          <button type="button" class="btn s" id="btnPreviewSubpage" style="--button-height:2.2rem;--button-padding-x:0.85rem;--button-font-size:0.75rem">
+            <span class="t">Preview pack subpage &#8599;</span>
+          </button>
+          <div class="seg-switch" role="tablist" aria-label="Skills view">
+            <button type="button" role="tab" aria-selected="true" data-flow1-tab="packs">Starter packs (8)</button>
+            <button type="button" role="tab" aria-selected="false" data-flow1-tab="skills">Self-browse skills (57)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab A: Alyn-inspired 3-col Bundle Grid -->
+      <div class="tab-panel" id="panel-flow1-packs">
+        <div class="ds-bundle-grid" id="dsBundleGrid"></div>
+      </div>
+
+      <!-- Pack Subpage Preview (/packs/[slug]) -->
+      <div class="tab-panel" id="panel-flow1-pack-detail" hidden></div>
+
+      <!-- Tab B: Self-Browse Skills using Unified Skill Card -->
+      <div class="tab-panel" id="panel-flow1-skills" hidden>
+        <div class="underline-tabs" role="tablist" aria-label="Skill categories">
+          <button type="button" aria-selected="true" data-skill-cat="all">All (8)</button>
+          <button type="button" aria-selected="false" data-skill-cat="frontend">Frontend &amp; UI</button>
+          <button type="button" aria-selected="false" data-skill-cat="motion">Motion &amp; Video</button>
+          <button type="button" aria-selected="false" data-skill-cat="3d">3D &amp; WebGPU</button>
+          <button type="button" aria-selected="false" data-skill-cat="backend">Workflow &amp; Systems</button>
+        </div>
+        <div class="ds-skill-grid" id="dsSkillGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. FLOW 2 PREVIEW: WEB INSPIRATION & TOOLS -->
+    <section class="ds-section" id="preview-flow-2">
+      <div class="ds-section-head">
+        <div>
+          <span class="label">Flow 02 · Reference &amp; Build</span>
+          <h2 class="ds-section-title">Web inspiration and tools</h2>
+          <p class="ds-section-sub">Clean visual tiles with palette dots on inspiration, and calm category cards for tools.</p>
+        </div>
+        <div class="seg-switch" role="tablist" aria-label="Library view">
+          <button type="button" role="tab" aria-selected="true" data-flow2-tab="inspo">Web inspiration (63)</button>
+          <button type="button" role="tab" aria-selected="false" data-flow2-tab="tools">Tools &amp; libraries (214)</button>
+        </div>
+      </div>
+
+      <!-- Tab A: Inspo Cards -->
+      <div class="tab-panel" id="panel-flow2-inspo">
+        <div class="ds-inspo-filters" role="group" aria-label="Filter web inspiration">
+          <button type="button" class="ds-pill" aria-pressed="true" data-inspo-filter="all">All</button>
+          <button type="button" class="ds-pill" aria-pressed="false" data-inspo-filter="dark">Dark</button>
+          <button type="button" class="ds-pill" aria-pressed="false" data-inspo-filter="light">Light</button>
+          <button type="button" class="ds-pill" aria-pressed="false" data-inspo-filter="kinetic-3d">Kinetic 3D</button>
+          <button type="button" class="ds-pill" aria-pressed="false" data-inspo-filter="minimal">Minimal</button>
+          <button type="button" class="ds-pill" aria-pressed="false" data-inspo-filter="technical">Technical</button>
+        </div>
+
+        <div class="ds-inspo-grid" id="dsInspoGrid">
+          <a href="#preview-flow-2" class="ds-inspo-card" data-theme="dark" data-style="kinetic-3d">
+            <div class="ds-inspo-shot" style="background:radial-gradient(circle at 30% 40%,#46458C,#171449 58%,#09081c)">
+              <img src="http://localhost:3000/thumbs/active-theory.webp" alt="Active Theory" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="ds-inspo-foot">
+              <div class="ds-inspo-meta"><strong>Active Theory</strong><small>activetheory.net</small></div>
+              <div class="ds-swatches"><span class="ds-swatch-dot" style="background:#171448"></span><span class="ds-swatch-dot" style="background:#4645A4"></span><span class="ds-swatch-dot" style="background:#7678A9"></span><span class="ds-theme-chip">Dark</span></div>
+            </div>
+          </a>
+
+          <a href="#preview-flow-2" class="ds-inspo-card" data-theme="dark" data-style="technical">
+            <div class="ds-inspo-shot" style="background:linear-gradient(155deg,#070707,#131313 55%,#2D2D2D)">
+              <img src="http://localhost:3000/thumbs/liveblocks.webp" alt="Liveblocks" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="ds-inspo-foot">
+              <div class="ds-inspo-meta"><strong>Liveblocks</strong><small>liveblocks.io</small></div>
+              <div class="ds-swatches"><span class="ds-swatch-dot" style="background:#070707"></span><span class="ds-swatch-dot" style="background:#2D2D2D"></span><span class="ds-swatch-dot" style="background:#626262"></span><span class="ds-theme-chip">Dark</span></div>
+            </div>
+          </a>
+
+          <a href="#preview-flow-2" class="ds-inspo-card" data-theme="light" data-style="minimal">
+            <div class="ds-inspo-shot" style="background:linear-gradient(135deg,#FFFFFF,#F3F3F3 60%,#151613 60.5%,#151613)">
+              <img src="http://localhost:3000/thumbs/shopify-design.webp" alt="Shopify Design" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="ds-inspo-foot">
+              <div class="ds-inspo-meta"><strong>Shopify Design</strong><small>shopify.design</small></div>
+              <div class="ds-swatches"><span class="ds-swatch-dot" style="background:#FFFFFF"></span><span class="ds-swatch-dot" style="background:#D7D7D9"></span><span class="ds-swatch-dot" style="background:#151613"></span><span class="ds-theme-chip">Light</span></div>
+            </div>
+          </a>
+
+          <a href="#preview-flow-2" class="ds-inspo-card" data-theme="light" data-style="technical">
+            <div class="ds-inspo-shot" style="background:linear-gradient(140deg,#2EEA9F,#5CF0A1 65%,#F1C6FE)">
+              <img src="http://localhost:3000/thumbs/greptile.webp" alt="Greptile" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="ds-inspo-foot">
+              <div class="ds-inspo-meta"><strong>Greptile</strong><small>greptile.com</small></div>
+              <div class="ds-swatches"><span class="ds-swatch-dot" style="background:#2EEA9F"></span><span class="ds-swatch-dot" style="background:#F1C6FE"></span><span class="ds-swatch-dot" style="background:#111111"></span><span class="ds-theme-chip">Light</span></div>
+            </div>
+          </a>
+
+          <a href="#preview-flow-2" class="ds-inspo-card" data-theme="dark" data-style="kinetic-3d">
+            <div class="ds-inspo-shot" style="background:radial-gradient(circle at 70% 35%,#BEBEC0,#2D2D31 50%,#18181B)">
+              <img src="http://localhost:3000/thumbs/lusion.webp" alt="Lusion" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="ds-inspo-foot">
+              <div class="ds-inspo-meta"><strong>Lusion</strong><small>lusion.co</small></div>
+              <div class="ds-swatches"><span class="ds-swatch-dot" style="background:#18181B"></span><span class="ds-swatch-dot" style="background:#BEBEC0"></span><span class="ds-swatch-dot" style="background:#D3D3D3"></span><span class="ds-theme-chip">Dark</span></div>
+            </div>
+          </a>
+
+          <a href="#preview-flow-2" class="ds-inspo-card" data-theme="light" data-style="minimal">
+            <div class="ds-inspo-shot" style="background:linear-gradient(145deg,#F0F4F2,#FFFFFF 60%,#D7E9E0)">
+              <img src="http://localhost:3000/thumbs/overseer.webp" alt="Overseer" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="ds-inspo-foot">
+              <div class="ds-inspo-meta"><strong>Overseer</strong><small>overseer.dev</small></div>
+              <div class="ds-swatches"><span class="ds-swatch-dot" style="background:#F0F4F2"></span><span class="ds-swatch-dot" style="background:#D7E9E0"></span><span class="ds-swatch-dot" style="background:#1C1C1C"></span><span class="ds-theme-chip">Light</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab B: Tool Categories -->
+      <div class="tab-panel" id="panel-flow2-tools" hidden>
+        <div class="ds-cat-grid">
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Build</span><h3>UI Components</h3><p>Component libraries, kits and single components to drop into a project.</p></div><div class="ds-cat-foot"><span>45 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Build</span><h3>Icons &amp; Illustrations</h3><p>Icon sets, animated icons, isometric packs and SVG shapes.</p></div><div class="ds-cat-foot"><span>18 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Create</span><h3>3D Tools</h3><p>WebGL, WebGPU, Three.js and AI 3D tools for the browser.</p></div><div class="ds-cat-foot"><span>14 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Create</span><h3>Colors &amp; Shaders</h3><p>Palette tools, gradient editors, GLSL/WebGPU shaders and dither effects.</p></div><div class="ds-cat-foot"><span>16 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Create</span><h3>Motion</h3><p>Animation libraries, video tools and motion prompt collections.</p></div><div class="ds-cat-foot"><span>31 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Build</span><h3>Fonts</h3><p>Open-source typefaces, font pairing tools and type specimens.</p></div><div class="ds-cat-foot"><span>9 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">AI</span><h3>MCP &amp; Agents</h3><p>MCP servers, agent tooling and workflows for coding assistants.</p></div><div class="ds-cat-foot"><span>21 links</span><span>&#8594;</span></div></a>
+          <a href="#preview-flow-2" class="ds-cat-card"><div class="ds-cat-body"><span class="label">Learn</span><h3>Tools &amp; Utilities</h3><p>Directories, developer utilities and browser helpers.</p></div><div class="ds-cat-foot"><span>28 links</span><span>&#8594;</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ds-divider">
+
+    <!-- 5. PRESERVED STASHCUBE FOUNDATIONS -->
+    <section class="ds-section" id="foundations">
+      <div class="ds-section-head">
+        <div>
+          <span class="label">Core foundations · Unchanged tokens</span>
+          <h2 class="ds-section-title">Buttons, hover patterns, palette &amp; type</h2>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--primitive-spacing-10)">
+        <div>
+          <span class="label" style="display:block;margin-bottom:var(--primitive-spacing-3)">Buttons &amp; Copy process state (click first button in each row)</span>
+          <div class="row">
+            <button class="btn p" data-cta data-state="idle"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span><b class="pxz" aria-hidden="true"></b></button>
+            <button class="btn s" data-cta data-state="idle"><span class="t cta-stack"><span class="cta-idle">Copy link</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span><span class="sr" role="status"></span></button>
+            <button class="btn g"><span class="t">Ghost</span></button>
+            <button class="btn p" disabled><span class="t">Disabled</span><b class="pxz" aria-hidden="true"></b></button>
+          </div>
+        </div>
+
+        <div>
+          <span class="label" style="display:block;margin-bottom:var(--primitive-spacing-3)">Hover pixel patterns &amp; tags</span>
+          <div class="legend" id="legend" style="margin-bottom:var(--primitive-spacing-4)"></div>
+          <div class="row">
+            <button class="tag"><i></i>react</button>
+            <button class="tag"><i></i>tailwind</button>
+            <button class="tag" aria-pressed="true"><i></i>free</button>
+            <button class="tag"><i></i>open-source</button>
+            <button class="tag"><i></i>three.js</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="label" style="display:block;margin-bottom:var(--primitive-spacing-3)">Color tokens</span>
+          <div class="sw">
+            <div style="background:var(--color-background)">background<br>#0A0A0A</div>
+            <div style="background:var(--color-surface)">surface<br>#121212</div>
+            <div style="background:var(--color-surface-raised)">raised<br>#1C1C1C</div>
+            <div style="background:var(--color-border)">border<br>#2A2A2A</div>
+            <div style="background:var(--color-muted-foreground);color:var(--color-background)">muted-fg<br>#8C8C8C</div>
+            <div style="background:var(--color-foreground);color:var(--color-background)">foreground<br>#F5F5F5</div>
+            <div style="background:var(--color-primary);color:var(--color-primary-foreground)">primary<br>#95D914</div>
+            <div style="background:var(--color-primary-hover);color:var(--color-primary-foreground)">hover<br>#A8E71F</div>
+            <div style="background:var(--color-primary-active);color:var(--color-primary-foreground)">active<br>#6C9E0E</div>
+            <div style="background:var(--color-highlight);color:var(--color-primary-foreground)">highlight<br>#C2F25A</div>
+          </div>
+        </div>
+
+        <div class="type">
+          <span class="label" style="display:block;margin-bottom:var(--primitive-spacing-3)">Typography: Bricolage Grotesque, Figtree, Martian Mono</span>
+          <div><span class="label">5xl heading</span><h1 style="font-size:var(--primitive-fontSize-5xl)">Stashcube</h1></div>
+          <div><span class="label">2xl heading</span><h2 style="font-size:var(--primitive-fontSize-2xl)">Starter packs</h2></div>
+          <div><span class="label">xl heading</span><h3 style="font-size:var(--primitive-fontSize-xl)">React Bits</h3></div>
+          <div><span class="label">base body</span><p>Animated, interactive and customizable React components.</p></div>
+          <div><span class="label">label mono</span><span class="label" style="color:var(--color-foreground)">Updated Dec 3, 2026</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
+
 <script>
-const ARROW='<svg class="px arr" viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M4 0h1v1H4zM5 1h1v1H5zM0 2h7v1H0zM5 3h1v1H5zM4 4h1v1H4z"/></svg>';
-const S=['01111','11000','11000','01110','00011','00011','11110'];
-function tile(size){let r='';
- for(let y=0;y<15;y++)for(let x=0;x<15;x++){const c=(x===0||x===14)&&(y===0||y===14);if(!c)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#95D914"/>`}
- S.forEach((row,y)=>[...row].forEach((b,x)=>{if(b==='1')r+=`<rect x="${x+5}" y="${y+4}" width="1" height="1" fill="#0A0A0A"/>`}));
- return `<svg viewBox="0 0 15 15" width="${size}" height="${size}" shape-rendering="crispEdges" role="img" aria-label="Stashcube">${r}</svg>`}
-function cube(){const top=(x,y)=>Math.abs(x+.5-8)/8+Math.abs(y+.5-4)/4<=1;let r='';
- for(let y=0;y<16;y++)for(let x=0;x<16;x++){const cx=x+.5,cy=y+.5;let k=null;
-  if(top(x,y))k='a';else if(x<8&&cy>=4+cx/2&&cy<=12+cx/2)k='b';else if(x>=8&&cy>=12-cx/2&&cy<=20-cx/2)k='c';
-  if(k)r+=`<rect class="${k}" x="${x}" y="${y}" width="1" height="1"/>`}
- return `<svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
-const AC=['0011','1011','0111','1011'];
-/* nav = hover shape on the full 4x4 grid; btn = hover shape confined to the two right columns (inside the button padding); d = per-cell delay step for the press morph */
-const VAR={
- /* e = order the cells enter in (rest -> hover); exit runs it in reverse; d = order of the press morph (hover shape -> dither block) */
- chevron:{nav:['0100','0010','0010','0100'],btn:['0010','0001','0001','0010'],e:(r,c)=>r,d:(r,c,hv,ac)=>(hv&&!ac)?0:c+1},
- stair:{nav:['0001','0010','0100','1000'],btn:['0000','0001','0011','0011'],e:(r,c)=>c,d:(r,c,hv,ac)=>(hv&&!ac)?0:Math.abs(r+c-3)+1},
- bars:{nav:['0000','0010','0011','0111'],btn:['0000','0001','0001','0011'],e:(r,c)=>c,d:(r,c,hv,ac)=>(hv&&!ac)?0:(3-r)+1}
+// Brand logo tile
+const S = ['01111','11000','11000','01110','00011','00011','11110'];
+function makeLogoTile(size) {
+  let r = '';
+  for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) {
+    const corner = (x === 0 || x === 14) && (y === 0 || y === 14);
+    if (!corner) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#95D914"/>`;
+  }
+  S.forEach((row, y) => [...row].forEach((b, x) => {
+    if (b === '1') r += `<rect x="${x + 5}" y="${y + 4}" width="1" height="1" fill="#0A0A0A"/>`;
+  }));
+  return `<svg viewBox="0 0 15 15" width="${size}" height="${size}" shape-rendering="crispEdges" role="img" aria-label="Stashcube">${r}</svg>`;
+}
+document.getElementById('tile').innerHTML = makeLogoTile(28);
+
+// Shared Bayer 8x8 matrix
+const BAYER_8 = (() => {
+  let m = [[0]];
+  for (let n = 1; n < 8; n *= 2) {
+    const t = [];
+    for (let y = 0; y < 2 * n; y++) {
+      t[y] = [];
+      for (let x = 0; x < 2 * n; x++) {
+        t[y][x] = 4 * m[y % n][x % n] + (y < n ? (x < n ? 0 : 2) : (x < n ? 3 : 1));
+      }
+    }
+    m = t;
+  }
+  return m;
+})();
+
+function copyText(text) {
+  if (!text || !navigator.clipboard) return;
+  navigator.clipboard.writeText(text).catch(() => {});
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function rewriteCmd(cmd, r) {
+  if (r === 'npx') return cmd;
+  return cmd.replace(/\bnpx\s+/g, r === 'pnpm' ? 'pnpm dlx ' : 'bunx ');
+}
+
+// Button pixel pattern helpers
+const AC = ['0011','1011','0111','1011'];
+const VAR = {
+  chevron: { nav: ['0100','0010','0010','0100'], btn: ['0010','0001','0001','0010'], e: (r) => r, d: (_r, c, hv, ac) => (hv && !ac) ? 0 : c + 1 },
+  stair: { nav: ['0001','0010','0100','1000'], btn: ['0000','0001','0011','0011'], e: (_r, c) => c, d: (r, c, hv, ac) => (hv && !ac) ? 0 : Math.abs(r + c - 3) + 1 },
+  bars: { nav: ['0000','0010','0011','0111'], btn: ['0000','0001','0001','0011'], e: (_r, c) => c, d: (r, _c, hv, ac) => (hv && !ac) ? 0 : (3 - r) + 1 }
 };
-function fillPx(z,HV,v,blink){const top={};if(blink)for(let c=0;c<4;c++)for(let r=0;r<4;r++)if(+HV[r][c]){top[c]=r;break}
- let h='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const hv=+HV[r][c],ac=+AC[r][c],e=v.e(r,c);h+='<i style="--h:'+hv+';--a:'+ac+';--d:'+v.d(r,c,hv,ac)+';--de:'+e+';--dx:'+(3-e)+(blink&&hv&&top[c]===r?';--b:'+c:'')+'"'+(hv?' data-h':'')+(blink&&hv&&top[c]===r?' data-b':'')+'></i>'}
- z.innerHTML=h}
-let lastPv=null;
-function pickPv(){const names=Object.keys(VAR).filter(n=>n!==lastPv);return lastPv=names[Math.floor(Math.random()*names.length)]}
-function armPx(el,kind){const z=el.querySelector('.pxz');if(!z)return;
- const set=n=>{el.dataset.pv=n;fillPx(z,VAR[n][kind],VAR[n],n==='bars')};
- set('chevron');
- const go=e=>{if(el.matches('[aria-current]')||el.dataset.state==='busy'||el.dataset.state==='done')return;if(e.type==='focus'&&!el.matches(':focus-visible'))return;set(pickPv())};
- el.addEventListener('mouseenter',go);el.addEventListener('focus',go)}
-document.querySelectorAll('.nav').forEach(el=>armPx(el,'nav'));
-document.querySelectorAll('.btn:has(.pxz)').forEach(el=>armPx(el,'btn'));
-document.getElementById('legend').innerHTML=Object.entries(VAR).map(([n,v])=>{let r='';v.nav.forEach((row,y)=>[...row].forEach((b,x)=>{if(b==='1')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}));return '<figure><svg class="px" viewBox="0 0 4 4" width="32" height="32" style="color:var(--color-primary)" aria-hidden="true">'+r+'</svg><figcaption>'+n+'</figcaption></figure>'}).join('');
-document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.nav[aria-current]').forEach(x=>x.removeAttribute('aria-current'));n.setAttribute('aria-current','page')}));
-document.getElementById('tile').innerHTML=tile(32);
-const items=[['React Bits','UI Libraries'],['Aceternity UI','UI Libraries'],['Cult UI','UI Libraries'],['Evil Charts','Components'],['Hugeicons','Icons'],['Isocons','Icons'],['Lumen','3D Tools'],['Cobe','3D Tools']];
-const cb=cube();
-document.getElementById('grid').innerHTML=items.map(([t,c],i)=>`<div class="cell"><span class="pop">${cb}</span><a class="tile" href="#"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><div class="thumb"><span class="label" style="color:var(--color-subtle-foreground)">thumbnail ${i+1}</span></div><div class="cap"><span>${t}<small>${c}</small></span>${ARROW}</div></a></div>`).join('');
-document.querySelectorAll('.cta-busy').forEach(el=>{el.innerHTML=[...el.dataset.text].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')});
-document.querySelectorAll('[data-cta]').forEach(b=>b.addEventListener('click',()=>{
- if(b.dataset.state!=='idle')return;
- const live=b.querySelector('[role=status]');
- b.dataset.state='busy';b.setAttribute('aria-busy','true');live.textContent='Copying';
- setTimeout(()=>{b.dataset.state='done';b.removeAttribute('aria-busy');live.textContent='Copied';
-  setTimeout(()=>{b.dataset.state='idle';live.textContent=''},1400)},2200);
-}));
-(function(){
- const css=getComputedStyle(document.documentElement);const v=n=>css.getPropertyValue(n).trim();const px=n=>parseFloat(v(n));
- const B8=(()=>{let m=[[0]];for(let n=1;n<8;n*=2){const t=[];for(let y=0;y<2*n;y++){t[y]=[];for(let x=0;x<2*n;x++){t[y][x]=4*m[y%n][x%n]+(y<n?(x<n?0:2):(x<n?3:1))}}m=t}return m})();
- const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const noise=(a,b,s)=>(Math.sin(a*.37+b*.21+s)+Math.sin(a*.11-b*.43+s*2.3)+Math.sin(a*.07+b*.05+s*5.1))/3;
- function setup(cv){const d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return{ctx,w,h}}
- /* Foerah-style: ordered (Bayer 8x8) dither of a noisy radial field that dissolves out of the top-right corner, in square cells */
- function pixels(cv){const{ctx,w,h}=setup(cv);if(!w)return;const cell=px('--texture-pixel-cell'),rnd=rng(7);
-  const shades=[[.78,v('--primitive-color-lime-500')],[.55,v('--primitive-color-lime-600')],[.3,v('--primitive-color-lime-700')],[0,v('--primitive-color-lime-800')]];
-  const spark=v('--primitive-color-lime-200');
-  for(let j=0;j<Math.ceil(h/cell);j++)for(let i=0;i<Math.ceil(w/cell);i++){
-   const x=i*cell,y=j*cell,dx=(w-x)/(w*.95),dy=y/h;
-   const f=1-Math.hypot(dx,dy*1.05)+noise(i,j,3)*.28;
-   if(f<=0||f<=(B8[j%8][i%8]+.5)/64)continue;
-   let c=shades.find(s=>f>=s[0])[1];if(f>.35&&rnd()<.025)c=spark;
-   ctx.fillStyle=c;ctx.fillRect(x,y,cell-1,cell-1)}}
- const draw=()=>{document.querySelectorAll('.tex-pixels').forEach(pixels)};
- draw();let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,120)});
- const tg=document.getElementById('texToggle');tg.addEventListener('click',()=>{const off=document.documentElement.dataset.tex==='off';document.documentElement.dataset.tex=off?'on':'off';tg.setAttribute('aria-pressed',off);tg.lastChild.textContent=off?'Texture: on':'Texture: off'})
+function fillPx(z, HV, v, blink) {
+  const top = {};
+  if (blink) for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) if (+HV[r][c]) { top[c] = r; break; }
+  let h = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const hv = +HV[r][c], ac = +AC[r][c], e = v.e(r, c);
+    h += `<i style="--h:${hv};--a:${ac};--d:${v.d(r, c, hv, ac)};--de:${e};--dx:${3 - e}${blink && hv && top[c] === r ? `;--b:${c}` : ''}"${hv ? ' data-h' : ''}${blink && hv && top[c] === r ? ' data-b' : ''}></i>`;
+  }
+  z.innerHTML = h;
+}
+let lastPv = null;
+function pickPv() {
+  const names = Object.keys(VAR).filter((n) => n !== lastPv);
+  return (lastPv = names[Math.floor(Math.random() * names.length)]);
+}
+function bindButtonHover(root) {
+  root.querySelectorAll('.btn:has(.pxz)').forEach((el) => {
+    const z = el.querySelector('.pxz');
+    if (el.dataset.boundPx) return;
+    el.dataset.boundPx = '1';
+    const set = (n) => { el.dataset.pv = n; fillPx(z, VAR[n].btn, VAR[n], n === 'bars'); };
+    set('chevron');
+    const go = (e) => {
+      if (el.dataset.state === 'busy' || el.dataset.state === 'done') return;
+      if (e.type === 'focus' && !el.matches(':focus-visible')) return;
+      set(pickPv());
+    };
+    el.addEventListener('mouseenter', go);
+    el.addEventListener('focus', go);
+  });
+}
+function bindCtas(root) {
+  root.querySelectorAll('.cta-busy').forEach((el) => {
+    if (el.childElementCount) return;
+    el.innerHTML = [...el.dataset.text].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+  });
+  root.querySelectorAll('[data-cta]').forEach((b) => {
+    if (b.dataset.boundCta) return;
+    b.dataset.boundCta = '1';
+    b.addEventListener('click', () => {
+      if (b.dataset.state !== 'idle') return;
+      const targetId = b.dataset.copyTarget;
+      const explicitCmd = b.dataset.copyText;
+      if (explicitCmd) copyText(explicitCmd);
+      else if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) copyText(el.textContent.trim());
+      }
+      const live = b.querySelector('[role=status]');
+      b.dataset.state = 'busy'; b.setAttribute('aria-busy', 'true'); live.textContent = 'Copying';
+      setTimeout(() => {
+        b.dataset.state = 'done'; b.removeAttribute('aria-busy'); live.textContent = 'Copied';
+        setTimeout(() => { b.dataset.state = 'idle'; live.textContent = ''; }, 1400);
+      }, 900);
+    });
+  });
+}
+
+document.getElementById('legend').innerHTML = Object.entries(VAR).map(([n, v]) => {
+  let r = '';
+  v.nav.forEach((row, y) => [...row].forEach((b, x) => { if (b === '1') r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }));
+  return `<figure><svg class="px" viewBox="0 0 4 4" width="32" height="32" style="color:var(--color-primary)" aria-hidden="true">${r}</svg><figcaption>${n}</figcaption></figure>`;
+}).join('');
+bindButtonHover(document);
+bindCtas(document);
+
+// Topbar dropdowns & mobile drawer
+const topbar = document.getElementById('topbar');
+const btnSkills = document.getElementById('btnSkillsMenu');
+const btnLibrary = document.getElementById('btnLibraryMenu');
+const btnMobile = document.getElementById('btnMobileMenu');
+const dropSkills = document.getElementById('dropSkills');
+const dropLibrary = document.getElementById('dropLibrary');
+const mobileDrawer = document.getElementById('mobileDrawer');
+
+function closeAllMenus() {
+  btnSkills.setAttribute('aria-expanded', 'false');
+  btnLibrary.setAttribute('aria-expanded', 'false');
+  btnMobile.setAttribute('aria-expanded', 'false');
+  dropSkills.dataset.open = 'false';
+  dropLibrary.dataset.open = 'false';
+  mobileDrawer.dataset.open = 'false';
+  btnMobile.querySelector('.t').textContent = 'Menu';
+}
+btnSkills.addEventListener('click', () => {
+  const open = dropSkills.dataset.open === 'true';
+  closeAllMenus();
+  if (!open) { dropSkills.dataset.open = 'true'; btnSkills.setAttribute('aria-expanded', 'true'); }
+});
+btnLibrary.addEventListener('click', () => {
+  const open = dropLibrary.dataset.open === 'true';
+  closeAllMenus();
+  if (!open) { dropLibrary.dataset.open = 'true'; btnLibrary.setAttribute('aria-expanded', 'true'); }
+});
+btnMobile.addEventListener('click', () => {
+  const open = mobileDrawer.dataset.open === 'true';
+  closeAllMenus();
+  if (!open) {
+    mobileDrawer.dataset.open = 'true';
+    btnMobile.setAttribute('aria-expanded', 'true');
+    btnMobile.querySelector('.t').textContent = 'Close';
+  }
+});
+document.addEventListener('mousedown', (e) => { if (!topbar.contains(e.target)) closeAllMenus(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllMenus(); });
+
+// Hero Terminal switcher
+const heroBaseSkill = 'npx skills add nutlope/hallmark -g && npx skills add benjitaylor/skills --skill stageshow';
+let heroTab = 'skills';
+let heroRunner = 'npx';
+function renderHeroTerminal() {
+  const prompt = document.getElementById('heroPrompt');
+  const code = document.getElementById('heroCode');
+  const runners = document.getElementById('heroRunners');
+  runners.style.display = heroTab === 'skills' ? 'flex' : 'none';
+  if (heroTab === 'skills') {
+    prompt.textContent = '$';
+    code.textContent = heroRunner === 'curl'
+      ? 'mkdir -p ~/.claude/skills/stashcube && curl -fsSL https://stashcube.dev/SKILL.md -o ~/.claude/skills/stashcube/SKILL.md'
+      : rewriteCmd(heroBaseSkill, heroRunner);
+  } else if (heroTab === 'mcp') {
+    prompt.textContent = '$';
+    code.textContent = 'claude mcp add --transport http stashcube https://stashcube.dev/mcp';
+  } else {
+    prompt.textContent = '>';
+    code.textContent = 'Read https://stashcube.dev/SKILL.md, find site references for my project, and pick the best starter pack.';
+  }
+}
+document.querySelectorAll('[data-hero-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    heroTab = btn.dataset.heroTab;
+    document.querySelectorAll('[data-hero-tab]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    renderHeroTerminal();
+  });
+});
+document.querySelectorAll('[data-hero-runner]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    heroRunner = btn.dataset.heroRunner;
+    document.querySelectorAll('[data-hero-runner]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    renderHeroTerminal();
+  });
+});
+
+// Real pack & skill data matching content/packs.json + content/items/*.json
+const SKILLS = {
+  'hallmark': {
+    slug: 'hallmark',
+    title: 'Hallmark',
+    author: 'nutlope',
+    badge: 'CLI',
+    catLabel: 'Anti-slop',
+    filterCat: 'frontend',
+    shortLabel: '48 themes · browser QA',
+    description: 'An anti-AI-slop design skill with forty-eight themes, layout rules and real browser checks for coding agents.',
+    cmd: 'npx skills add nutlope/hallmark -g'
+  },
+  'stageshow': {
+    slug: 'stageshow',
+    title: 'Stageshow',
+    author: 'benjitaylor',
+    badge: 'CLI',
+    catLabel: 'Frontend UI',
+    filterCat: 'frontend',
+    shortLabel: 'React bento & cursors',
+    description: 'Agent skills for building realistic faux product UI, feature cards, cursor demos, and bento grids in React.',
+    cmd: 'npx skills add benjitaylor/skills --skill stageshow'
+  },
+  'make-font': {
+    slug: 'make-font',
+    title: 'Make a Font',
+    author: 'arla6ka',
+    badge: 'CLI',
+    catLabel: 'Typography',
+    filterCat: 'frontend',
+    shortLabel: 'Open-licence webfonts',
+    description: 'Agent skill that measures reference fonts, fits and spaces open-licence bases, and delivers custom OFL fonts.',
+    cmd: 'npx skills@latest add arla6ka/design.how --skill make-font'
+  },
+  'motion-design-skill': {
+    slug: 'motion-design-skill',
+    title: 'Motion Design Skill',
+    author: 'LottieFiles',
+    badge: 'CLI',
+    catLabel: 'Motion',
+    filterCat: 'motion',
+    shortLabel: 'Easing & timing curves',
+    description: 'Universal motion design principles teaching timing, easing, choreography, and animation rules across CSS, Motion, GSAP and Lottie.',
+    cmd: 'npx skills add LottieFiles/motion-design-skill'
+  },
+  'interface-bts': {
+    slug: 'interface-bts',
+    title: 'Interface BTS',
+    author: 'nomanjack',
+    badge: 'CLI',
+    catLabel: 'Motion',
+    filterCat: 'motion',
+    shortLabel: 'Spec posters & timings',
+    description: 'A Claude skill that pauses real components at key moments to generate spec posters with curves, measurements and timings.',
+    cmd: 'npx skills add nomanjack/interface-bts'
+  },
+  'kubai-icons': {
+    slug: 'kubai-icons',
+    title: 'Kubai Icons',
+    author: 'kubai087',
+    badge: 'NPM',
+    catLabel: 'Icons',
+    filterCat: 'motion',
+    shortLabel: '2,800+ animated icons',
+    description: 'An agent skill that draws animated icons in one consistent style for Claude Code and Codex, with 2,800+ open-source React and Vue icons.',
+    cmd: 'npm i kubai-icons-react'
+  },
+  'favstash-creator-skills': {
+    slug: 'favstash-creator-skills',
+    title: 'FavStash Creator Skills',
+    author: 'alisadiq-ai',
+    badge: 'CLI',
+    catLabel: 'Video',
+    filterCat: 'motion',
+    shortLabel: 'Short-form video editing',
+    description: 'AI skills for coding agents to research, script, edit and publish short-form product and launch videos.',
+    cmd: 'npx skills add https://github.com/alisadiq-ai/favstash-ai-video-editing-skills'
+  },
+  'playthru': {
+    slug: 'playthru',
+    title: 'playthru',
+    author: 'diip3sh',
+    badge: 'CLI',
+    catLabel: 'Demo video',
+    filterCat: 'motion',
+    shortLabel: '5 KB cursor product demos',
+    description: 'Run animated product demos on your real UI with a gliding cursor and camera zoom, in 5 KB.',
+    cmd: 'npx skills add diip3sh/playthrou'
+  },
+  'video-shotcraft': {
+    slug: 'video-shotcraft',
+    title: 'video-shotcraft',
+    author: 'Vincentwei1021',
+    badge: 'CLI',
+    catLabel: 'Video',
+    filterCat: 'motion',
+    shortLabel: '124 Remotion shot recipes',
+    description: 'AI video skill that builds cinematic product promo videos with Remotion, 124 shot recipe cards and beat sync.',
+    cmd: 'npx skills add Vincentwei1021/video-shotcraft'
+  },
+  'diagram-design': {
+    slug: 'diagram-design',
+    title: 'diagram-design',
+    author: 'cathrynlavery',
+    badge: 'CLI',
+    catLabel: 'Diagrams',
+    filterCat: 'frontend',
+    shortLabel: '52 editorial SVG diagrams',
+    description: 'Editorial diagram design for coding agents: 52 diagram types as self-contained HTML and SVG with no Mermaid slop.',
+    cmd: 'npx skills add cathrynlavery/diagram-design'
+  },
+  'archify': {
+    slug: 'archify',
+    title: 'Archify',
+    author: 'tt-a1i',
+    badge: 'CLI',
+    catLabel: 'Diagrams',
+    filterCat: 'backend',
+    shortLabel: 'Codebase explainers',
+    description: 'An AI agent skill that turns ideas, plans and codebases into interactive diagrams and explainer pages.',
+    cmd: 'npx skills add tt-a1i/archify -g'
+  },
+  'anatomy': {
+    slug: 'anatomy',
+    title: 'Anatomy',
+    author: 'wheresryan22',
+    badge: 'CLI',
+    catLabel: 'Isometrics',
+    filterCat: 'frontend',
+    shortLabel: 'Interactive isometric SVG',
+    description: 'An agent skill that draws detailed, interactive isometric SVG figures of machines and systems.',
+    cmd: 'npx skills add wheresryan22/anatomy -g'
+  },
+  'vgpu': {
+    slug: 'vgpu',
+    title: 'vgpu',
+    author: 'vercel-labs',
+    badge: 'CLI',
+    catLabel: '3D & WebGPU',
+    filterCat: '3d',
+    shortLabel: 'WebGPU + WGSL',
+    description: 'Modular cross-runtime WebGPU library by Vercel Labs with an installable skill, MCP server and headless rendering.',
+    cmd: 'npx skills add vercel-labs/vgpu'
+  },
+  'img2threejs': {
+    slug: 'img2threejs',
+    title: 'img2threejs',
+    author: 'img2threejs',
+    badge: 'CLI',
+    catLabel: '3D & WebGPU',
+    filterCat: '3d',
+    shortLabel: 'Image to Three.js model',
+    description: 'Turns a reference image into a procedural, animation-ready Three.js model, written cleanly in code.',
+    cmd: 'npx --yes img2threejs@latest install --host claude'
+  },
+  'blender-skills': {
+    slug: 'blender-skills',
+    title: 'Blender Agent Skills',
+    author: 'EL4CTEO',
+    badge: 'PLUGIN',
+    catLabel: '3D & WebGPU',
+    filterCat: '3d',
+    shortLabel: '28 Blender 5.3 workflows',
+    description: '28 professional Blender workflows packaged as Agent Skills covering modeling, UVs, PBR, rigging and QA.',
+    cmd: '/plugin install blender-agent-skills@blender-agent-skills'
+  },
+  'superpowers': {
+    slug: 'superpowers',
+    title: 'Superpowers',
+    author: 'obra',
+    badge: 'PLUGIN',
+    catLabel: 'Workflow',
+    filterCat: 'backend',
+    shortLabel: 'Agent dev workflow',
+    description: 'A skills framework and software development method for planning, TDD and systematic debugging.',
+    cmd: '/plugin install superpowers@claude-plugins-official'
+  },
+  'ponytail': {
+    slug: 'ponytail',
+    title: 'Ponytail',
+    author: 'DietrichGebert',
+    badge: 'PLUGIN',
+    catLabel: 'Workflow',
+    filterCat: 'backend',
+    shortLabel: 'Minimal diff discipline',
+    description: 'A plugin that makes an AI agent write less code, reusing helpers the project already has.',
+    cmd: '/plugin install ponytail@ponytail'
+  },
+  'security-audit-skill': {
+    slug: 'security-audit-skill',
+    title: 'Security Audit Skill',
+    author: 'cloudflare',
+    badge: 'CLI',
+    catLabel: 'Security',
+    filterCat: 'backend',
+    shortLabel: 'Multi-phase audit',
+    description: 'A skill that has coding agents run a multi-phase security audit and verify each finding.',
+    cmd: 'npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit'
+  },
+  'omni-graph': {
+    slug: 'omni-graph',
+    title: 'Omni-graph',
+    author: 'Rekabytes-Enterprise',
+    badge: 'CLI',
+    catLabel: 'Memory',
+    filterCat: 'backend',
+    shortLabel: 'Local SQLite graph memory',
+    description: 'Local graph memory for coding agents: store decisions, lessons and constraints in SQLite across sessions.',
+    cmd: 'npx --yes --package=https://github.com/Rekabytes-Enterprise/omni-graph/releases/latest/download/omni-graph.tgz omni-graph install'
+  }
+};
+
+const PACKS = [
+  {
+    slug: 'frontend-craft',
+    title: 'Frontend and anti-slop',
+    audience: 'Founders and frontend devs',
+    summary: 'Themes, product mockups and custom type for landing pages and web apps.',
+    ramp: ['#1B2706', '#4A6D0A', '#95D914'],
+    seed: 11,
+    skills: ['hallmark', 'stageshow', 'make-font'],
+    alternatives: ['anti-slop', 'genjutsu', 'unslop'],
+    tools: ['Aceternity UI', 'React Bits', 'Cult UI', 'Best Free Fonts'],
+    inspirations: ['Shopify Design', 'Liveblocks', 'Greptile', 'Slopscan'],
+    cliCommand: 'npx skills add nutlope/hallmark -g && npx skills add benjitaylor/skills --skill stageshow && npx skills@latest add arla6ka/design.how --skill make-font'
+  },
+  {
+    slug: 'ui-motion-polish',
+    title: 'UI motion and polish',
+    audience: 'Design engineers',
+    summary: 'Easing rules, motion spec posters and animated icons for UI work.',
+    ramp: ['#062129', '#0F5C6E', '#38BDF8'],
+    seed: 23,
+    skills: ['motion-design-skill', 'interface-bts', 'kubai-icons'],
+    alternatives: ['transitions-dev'],
+    tools: ['Motion', 'Amicro', 'Its Hover', 'PP Neue Montreal'],
+    inspirations: ['Fantik Studio', 'Dgrees', 'Skarlo', 'Kargul Studio'],
+    cliCommand: 'npx skills add LottieFiles/motion-design-skill && npx skills add nomanjack/interface-bts && npm i kubai-icons-react'
+  },
+  {
+    slug: 'video-launch-films',
+    title: 'Launch films and product video',
+    audience: 'Creators and founders',
+    summary: 'Scripts, product recordings and Remotion recipes for coded launch videos.',
+    ramp: ['#261409', '#7C3515', '#F59E0B'],
+    seed: 37,
+    skills: ['favstash-creator-skills', 'playthru', 'video-shotcraft'],
+    alternatives: ['hyperframes', 'motion-video-skill'],
+    tools: ['Remotion', 'Hyperframes', 'FFmpeg', 'Raea'],
+    inspirations: ['Electra Filmworks', 'KPR Story', 'M Studio Paris', 'Resn'],
+    cliCommand: 'npx skills add https://github.com/alisadiq-ai/favstash-ai-video-editing-skills && npx skills add diip3sh/playthrou && npx skills add Vincentwei1021/video-shotcraft'
+  },
+  {
+    slug: 'diagrams-isometrics',
+    title: 'Diagrams and isometrics',
+    audience: 'Technical writers and builders',
+    summary: 'SVG diagrams, codebase explainers and isometric machine art.',
+    ramp: ['#0B1A33', '#1E4D8C', '#60A5FA'],
+    seed: 49,
+    skills: ['diagram-design', 'archify', 'anatomy'],
+    alternatives: ['fun-isometric'],
+    tools: ['Isocons', 'SVG Shapes', 'Bklit UI', 'Reicon'],
+    inspirations: ['Bequant', 'Overseer', 'Heron AI', 'Sunmetalon'],
+    cliCommand: 'npx skills add cathrynlavery/diagram-design && npx skills add tt-a1i/archify -g && npx skills add wheresryan22/anatomy -g'
+  },
+  {
+    slug: '3d-creative-web',
+    title: '3D, WebGPU and creative coding',
+    audience: 'Creative developers',
+    summary: 'WebGPU shaders, Three.js models from reference images and Blender workflows.',
+    ramp: ['#1D0F33', '#5B2B99', '#A78BFA'],
+    seed: 61,
+    skills: ['vgpu', 'img2threejs', 'blender-skills'],
+    alternatives: ['pixelfx', 'text-to-cad'],
+    tools: ['OGL', 'Paper Shaders', 'Shaders', 'PixelFX'],
+    inspirations: ['Active Theory', 'Lusion', 'Ameen Abdullah', 'Noomo Agency'],
+    cliCommand: 'npx skills add vercel-labs/vgpu && npx --yes img2threejs@latest install --host claude'
+  },
+  {
+    slug: 'engineering-core',
+    title: 'Engineering and agent workflow',
+    audience: 'Developers',
+    summary: 'Planning workflows, smaller diffs, security checks and local session memory.',
+    ramp: ['#082419', '#166544', '#34D399'],
+    seed: 73,
+    skills: ['superpowers', 'ponytail', 'security-audit-skill', 'omni-graph'],
+    alternatives: ['agent-skills'],
+    tools: ['Context7', 'axe-core', 'AI Templates', 'GStack'],
+    inspirations: ['Greptile', 'Liveblocks', 'Overseer', 'Space'],
+    cliCommand: 'npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit && npx --yes --package=https://github.com/Rekabytes-Enterprise/omni-graph/releases/latest/download/omni-graph.tgz omni-graph install'
+  }
+];
+
+function drawDitherCanvas(cv, ramp, seed) {
+  const w = cv.clientWidth || 360;
+  const h = cv.clientHeight || 225;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const cell = 6;
+  const cols = Math.ceil(w / cell);
+  const rows = Math.ceil(h / cell);
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const u = i / Math.max(1, cols - 1);
+      const v = j / Math.max(1, rows - 1);
+      const wave = 0.14 * Math.sin(i * 0.31 + seed) * Math.cos(j * 0.27 - seed * 0.5);
+      const grad = (1 - u * 0.65) * 0.55 + (1 - v) * 0.45 + wave;
+      const threshold = (BAYER_8[j % 8][i % 8] + 0.5) / 64;
+      if (grad <= threshold * 0.92) continue;
+      let fill = ramp[0];
+      if (grad > 0.42) fill = ramp[1];
+      if (grad > 0.72) fill = ramp[2];
+      ctx.fillStyle = fill;
+      ctx.fillRect(i * cell, j * cell, cell - 1, cell - 1);
+    }
+  }
+}
+
+function renderSkillCard(skill) {
+  const initials = skill.author.slice(0, 2);
+  const safeThumb = `http://localhost:3000/thumbs/${esc(skill.slug)}.webp`;
+  return `
+    <article class="ds-skill-card has-corners" data-cat="${esc(skill.filterCat)}">
+      <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+      <div class="ds-skill-thumb">
+        <div class="ds-skill-thumb-fallback">
+          <span>${esc(skill.catLabel)}</span>
+          <strong>${esc(skill.shortLabel)}</strong>
+        </div>
+        <img src="${safeThumb}" alt="${esc(skill.title)}" loading="lazy" onerror="this.style.display='none'">
+        <span class="ds-skill-badge" data-type="${esc(skill.badge)}">${esc(skill.badge)}</span>
+      </div>
+      <div class="ds-skill-body">
+        <div class="ds-skill-author">
+          <span class="ds-author-monogram" aria-hidden="true">${esc(initials)}</span>
+          <span class="ds-author-handle">${esc(skill.author)}</span>
+        </div>
+        <h3 class="ds-skill-title">${esc(skill.title)}</h3>
+        <p class="ds-skill-desc">${esc(skill.description)}</p>
+      </div>
+      <div class="ds-skill-foot">
+        <button type="button" class="ds-skill-copy" data-skill-copy="${esc(skill.cmd)}" title="${esc(skill.cmd)}">
+          <span>$</span><span>Copy CLI</span>
+        </button>
+        <span class="ds-skill-cat">${esc(skill.catLabel)}</span>
+      </div>
+    </article>
+  `;
+}
+
+function bindSkillCopyButtons(root) {
+  root.querySelectorAll('[data-skill-copy]').forEach((btn) => {
+    if (btn.dataset.boundSkillCopy) return;
+    btn.dataset.boundSkillCopy = '1';
+    btn.addEventListener('click', () => {
+      copyText(btn.dataset.skillCopy);
+      btn.dataset.copied = 'true';
+      const label = btn.querySelectorAll('span')[1];
+      if (label) label.textContent = 'Copied!';
+      setTimeout(() => {
+        delete btn.dataset.copied;
+        if (label) label.textContent = 'Copy CLI';
+      }, 1400);
+    });
+  });
+}
+
+// Render Flow 1 Route A: Alyn-inspired 3-col Bundle Grid
+const dsBundleGrid = document.getElementById('dsBundleGrid');
+dsBundleGrid.innerHTML = PACKS.map((p) => `
+  <article class="ds-bundle-card has-corners" data-bundle-slug="${esc(p.slug)}">
+    <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+    <button type="button" class="ds-bundle-cover" data-open-pack="${esc(p.slug)}" aria-label="Open ${esc(p.title)} starter pack">
+      <canvas class="bundle-dither-cv" data-ramp="${esc(p.ramp.join(','))}" data-seed="${p.seed}" aria-hidden="true"></canvas>
+      <div class="ds-bundle-cover-scrim">
+        <span class="ds-bundle-count">${p.skills.length} SKILLS</span>
+        <span class="ds-bundle-cover-title">${esc(p.title)}</span>
+      </div>
+    </button>
+    <div class="ds-bundle-body">
+      <button type="button" class="ds-bundle-title-btn" data-open-pack="${esc(p.slug)}">${esc(p.title)}</button>
+      <p class="ds-bundle-desc">${esc(p.summary)}</p>
+    </div>
+    <div class="ds-bundle-foot">
+      <div class="ds-bundle-cmd" title="${esc(p.cliCommand)}">
+        <span>$</span>
+        <code class="cmd-code">${esc(p.cliCommand)}</code>
+      </div>
+      <button type="button" class="btn s" data-cta data-copy-text="${esc(p.cliCommand)}" data-state="idle">
+        <span class="t cta-stack"><span class="cta-idle">Copy</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="12" height="9"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span>
+        <span class="sr" role="status"></span>
+      </button>
+      <button type="button" class="ds-open-btn" data-open-pack="${esc(p.slug)}" aria-label="Open ${esc(p.title)} subpage" title="Open pack subpage">&#8599;</button>
+    </div>
+  </article>
+`).join('');
+bindCtas(dsBundleGrid);
+
+function drawAllBundleCanvases() {
+  document.querySelectorAll('.bundle-dither-cv').forEach((cv) => {
+    const ramp = (cv.dataset.ramp || '#1B2706,#4A6D0A,#95D914').split(',');
+    const seed = parseFloat(cv.dataset.seed || '7');
+    drawDitherCanvas(cv, ramp, seed);
+  });
+}
+drawAllBundleCanvases();
+
+// Render Flow 1 Route B: Self-Browse Grid (8 featured skills across categories)
+const SELF_BROWSE_SLUGS = ['hallmark', 'stageshow', 'make-font', 'motion-design-skill', 'video-shotcraft', 'vgpu', 'diagram-design', 'ponytail'];
+const dsSkillGrid = document.getElementById('dsSkillGrid');
+dsSkillGrid.innerHTML = SELF_BROWSE_SLUGS.map((slug) => renderSkillCard(SKILLS[slug])).join('');
+bindSkillCopyButtons(dsSkillGrid);
+
+// Render Pack Subpage Preview (/packs/[slug])
+const panelPacks = document.getElementById('panel-flow1-packs');
+const panelPackDetail = document.getElementById('panel-flow1-pack-detail');
+const panelSkills = document.getElementById('panel-flow1-skills');
+let activePackDetailSlug = null;
+
+function openPackSubpage(slug, scrollToSection) {
+  const pack = PACKS.find((p) => p.slug === slug) || PACKS[0];
+  activePackDetailSlug = pack.slug;
+  document.querySelectorAll('[data-flow1-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.flow1Tab === 'packs')));
+  panelPacks.hidden = true;
+  panelSkills.hidden = true;
+  panelPackDetail.hidden = false;
+
+  const packSkills = pack.skills.map((s) => SKILLS[s]).filter(Boolean);
+  const cols = packSkills.length === 4 ? 4 : 3;
+  const switcherPills = PACKS.map((p) => `
+    <button type="button" class="pack-switch-pill" aria-pressed="${String(p.slug === pack.slug)}" data-switch-pack="${esc(p.slug)}">${esc(p.title)}</button>
+  `).join('');
+
+  const altMarkup = pack.alternatives.length ? `
+    <div>
+      <span class="label" style="display:block;margin-bottom:0.55rem">Related alternatives · Alternatives your agent can compare</span>
+      <div class="pack-alt-strip">
+        ${pack.alternatives.map((a) => `<span class="pack-alt-pill">${esc(a)}</span>`).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  panelPackDetail.innerHTML = `
+    <div class="pack-sub-chrome">
+      <div class="pack-sub-chrome-left">
+        <button type="button" class="btn s" id="btnBackToPacks" style="--button-height:2rem;--button-padding-x:0.8rem;--button-font-size:0.75rem">
+          <span class="t">&#8592; All starter packs</span>
+        </button>
+        <span class="pack-route-badge">/packs/${esc(pack.slug)}</span>
+      </div>
+      <div class="pack-switcher-pills" aria-label="Switch starter pack">
+        ${switcherPills}
+      </div>
+    </div>
+
+    <div class="pack-hero-card has-corners">
+      <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+      <div class="pack-hero-meta">
+        <div class="pack-hero-swatch-row">
+          <span class="pack-accent-strip" aria-hidden="true">
+            ${pack.ramp.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}
+          </span>
+          <span class="label">${esc(pack.audience)} · ${packSkills.length} skills</span>
+        </div>
+        <h3>${esc(pack.title)}</h3>
+        <p>${esc(pack.summary)}</p>
+      </div>
+      <div class="pack-hero-install">
+        <div class="pack-install-head">
+          <div class="pack-tabs" role="tablist" aria-label="Install mode">
+            <button type="button" role="tab" aria-selected="true" data-sub-mode="cli">CLI</button>
+            <button type="button" role="tab" aria-selected="false" data-sub-mode="prompt">Agent Prompt</button>
+          </div>
+          <div class="hero-term-runners" id="subRunners">
+            <button type="button" class="runner-pill" aria-pressed="true" data-sub-runner="npx">npx</button>
+            <button type="button" class="runner-pill" aria-pressed="false" data-sub-runner="pnpm">pnpm</button>
+            <button type="button" class="runner-pill" aria-pressed="false" data-sub-runner="bunx">bunx</button>
+          </div>
+        </div>
+        <div class="ds-cmd-bar">
+          <span class="hero-term-prompt" id="subPrompt">$</span>
+          <code class="cmd-code" id="subCode">${esc(pack.cliCommand)}</code>
+          <button type="button" class="btn s" data-cta data-copy-target="subCode" data-state="idle">
+            <span class="t cta-stack"><span class="cta-idle">Copy</span><span class="cta-busy" data-text="Copying" aria-hidden="true"></span><span class="cta-done" aria-hidden="true"><svg class="px" viewBox="0 0 7 5" width="12" height="9"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM3 3h1v1H3zM1 3h1v1H1zM2 4h1v1H2z"/></svg>Copied</span></span>
+            <span class="sr" role="status"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pack-sub-grid-head">
+      <h4>${packSkills.length} skills in this pack.</h4>
+      <span class="label">One command installs all ${packSkills.length} skills</span>
+    </div>
+
+    <div class="ds-skill-grid" data-cols="${cols}">
+      ${packSkills.map(renderSkillCard).join('')}
+    </div>
+
+    <div class="pack-companions">
+      ${altMarkup}
+      <div class="pack-companion-cols">
+        <div class="pack-companion-box">
+          <span class="label">Companion tools</span>
+          <div class="pack-pill-list">
+            ${pack.tools.map((t) => `<span>${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+        <div class="pack-companion-box">
+          <span class="label">Web inspiration</span>
+          <div class="pack-pill-list">
+            ${pack.inspirations.map((ins) => `<span>${esc(ins)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  bindCtas(panelPackDetail);
+  bindSkillCopyButtons(panelPackDetail);
+
+  document.getElementById('btnBackToPacks').addEventListener('click', () => {
+    setFlow1Tab('packs');
+  });
+  panelPackDetail.querySelectorAll('[data-switch-pack]').forEach((btn) => {
+    btn.addEventListener('click', () => openPackSubpage(btn.dataset.switchPack, false));
+  });
+
+  let subMode = 'cli';
+  let subRunner = 'npx';
+  const subCode = document.getElementById('subCode');
+  const subPrompt = document.getElementById('subPrompt');
+  const subRunners = document.getElementById('subRunners');
+  const syncSubCmd = () => {
+    subRunners.style.display = subMode === 'cli' ? 'flex' : 'none';
+    subPrompt.textContent = subMode === 'cli' ? '$' : '>';
+    subCode.textContent = subMode === 'cli'
+      ? rewriteCmd(pack.cliCommand, subRunner)
+      : `Set up the Stashcube "${pack.title}" starter pack (${pack.skills.join(', ')}) for this repository.`;
+  };
+  panelPackDetail.querySelectorAll('[data-sub-mode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      subMode = b.dataset.subMode;
+      panelPackDetail.querySelectorAll('[data-sub-mode]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      syncSubCmd();
+    });
+  });
+  panelPackDetail.querySelectorAll('[data-sub-runner]').forEach((b) => {
+    b.addEventListener('click', () => {
+      subRunner = b.dataset.subRunner;
+      panelPackDetail.querySelectorAll('[data-sub-runner]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      syncSubCmd();
+    });
+  });
+
+  if (scrollToSection) {
+    document.getElementById('preview-flow-1').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+document.querySelectorAll('[data-open-pack]').forEach((el) => {
+  el.addEventListener('click', () => openPackSubpage(el.dataset.openPack, false));
+});
+document.getElementById('btnPreviewSubpage').addEventListener('click', () => {
+  openPackSubpage(activePackDetailSlug || 'frontend-craft', false);
+});
+
+// Flow 1 & Flow 2 segmented switches + fork navigation
+function setFlow1Tab(tab) {
+  activePackDetailSlug = null;
+  document.querySelectorAll('[data-flow1-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.flow1Tab === tab)));
+  panelPacks.hidden = tab !== 'packs';
+  panelPackDetail.hidden = true;
+  panelSkills.hidden = tab !== 'skills';
+  if (tab === 'packs') requestAnimationFrame(drawAllBundleCanvases);
+}
+function setFlow2Tab(tab) {
+  document.querySelectorAll('[data-flow2-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.flow2Tab === tab)));
+  document.getElementById('panel-flow2-inspo').hidden = tab !== 'inspo';
+  document.getElementById('panel-flow2-tools').hidden = tab !== 'tools';
+}
+document.querySelectorAll('[data-flow1-tab]').forEach((b) => b.addEventListener('click', () => setFlow1Tab(b.dataset.flow1Tab)));
+document.querySelectorAll('[data-flow2-tab]').forEach((b) => b.addEventListener('click', () => setFlow2Tab(b.dataset.flow2Tab)));
+
+document.querySelectorAll('[data-jump-flow]').forEach((el) => {
+  el.addEventListener('click', () => {
+    const target = el.dataset.jumpFlow;
+    closeAllMenus();
+    if (target === 'flow1-packs') { setFlow1Tab('packs'); document.getElementById('preview-flow-1').scrollIntoView({ behavior: 'smooth' }); }
+    if (target === 'flow1-skills') { setFlow1Tab('skills'); document.getElementById('preview-flow-1').scrollIntoView({ behavior: 'smooth' }); }
+    if (target === 'flow2-inspo') { setFlow2Tab('inspo'); document.getElementById('preview-flow-2').scrollIntoView({ behavior: 'smooth' }); }
+    if (target === 'flow2-tools') { setFlow2Tab('tools'); document.getElementById('preview-flow-2').scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Skill underline filter + Inspo filter pills + Foundation tags
+document.querySelectorAll('[data-skill-cat]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.skillCat;
+    document.querySelectorAll('[data-skill-cat]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    document.querySelectorAll('#dsSkillGrid .ds-skill-card').forEach((c) => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+    });
+  });
+});
+document.querySelectorAll('[data-inspo-filter]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.inspoFilter;
+    document.querySelectorAll('[data-inspo-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('#dsInspoGrid .ds-inspo-card').forEach((c) => {
+      const show = f === 'all' || c.dataset.theme === f || c.dataset.style === f;
+      c.style.display = show ? 'flex' : 'none';
+    });
+  });
+});
+document.querySelectorAll('#foundations .tag').forEach((t) => {
+  t.addEventListener('click', () => t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')));
+});
+
+// Interactive HeroShader (WebGL Bayer 8x8 dither + 2D fallback matching HeroShader.tsx)
+(function initHeroShader() {
+  const canvas = document.getElementById('heroShaderPreview');
+  if (!canvas) return;
+  const css = getComputedStyle(document.documentElement);
+  const v = (name) => css.getPropertyValue(name).trim();
+  const cellSize = Math.max(4, parseFloat(v('--texture-pixel-cell')) || 8);
+  const hex2rgb = (hex) => {
+    const c = hex.replace('#', '');
+    return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255];
+  };
+  const palette = {
+    c900Hex: v('--primitive-color-lime-900') || '#1B2706',
+    c800Hex: v('--primitive-color-lime-800') || '#33480A',
+    c700Hex: v('--primitive-color-lime-700') || '#4A6D0A',
+    c600Hex: v('--primitive-color-lime-600') || '#6C9E0E',
+    c500Hex: v('--primitive-color-lime-500') || '#95D914',
+    c200Hex: v('--primitive-color-lime-200') || '#C2F25A'
+  };
+  const c900 = hex2rgb(palette.c900Hex);
+  const c800 = hex2rgb(palette.c800Hex);
+  const c700 = hex2rgb(palette.c700Hex);
+  const c600 = hex2rgb(palette.c600Hex);
+  const c500 = hex2rgb(palette.c500Hex);
+  const c200 = hex2rgb(palette.c200Hex);
+
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
+  let glState = null;
+  let ctx2d = null;
+
+  if (gl) {
+    const vertSrc = 'attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.0,1.0);}';
+    const fragSrc = `
+      precision mediump float;
+      uniform vec2 u_resolution;
+      uniform vec2 u_cssSize;
+      uniform float u_dpr;
+      uniform float u_time;
+      uniform float u_cell;
+      uniform sampler2D u_bayer;
+      uniform vec3 u_trail[8];
+      uniform vec3 u_ripple;
+      uniform vec3 u_c900;
+      uniform vec3 u_c800;
+      uniform vec3 u_c700;
+      uniform vec3 u_c600;
+      uniform vec3 u_c500;
+      uniform vec3 u_c200;
+      float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float vnoise(vec2 p){
+        vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);
+        return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),u.x),mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0,1.0)),u.x),u.y);
+      }
+      float fbm(vec2 p){
+        float v=0.0;float amp=0.55;
+        v+=amp*vnoise(p);p=p*2.03+vec2(17.1,31.7);amp*=0.5;
+        v+=amp*vnoise(p);p=p*2.07+vec2(43.3,11.9);amp*=0.5;
+        v+=amp*vnoise(p);return v;
+      }
+      void main(){
+        vec2 px=vec2(gl_FragCoord.x,u_resolution.y-gl_FragCoord.y)/u_dpr;
+        vec2 cell=floor(px/u_cell);vec2 inCell=fract(px/u_cell);
+        float gap=1.0/u_cell;
+        float cellMask=step(inCell.x,1.0-gap)*step(inCell.y,1.0-gap);
+        if(cellMask<0.5){gl_FragColor=vec4(0.0);return;}
+        vec2 cellPos=(cell+0.5)*u_cell;
+        vec2 uv=cellPos/max(u_cssSize,vec2(1.0));
+        float t=u_time*0.22;vec2 np=cellPos*0.0055;
+        vec2 warp=vec2(fbm(np+vec2(t*0.6,-t*0.35)),fbm(np+vec2(-t*0.45,t*0.5)+vec2(5.2,1.3)));
+        float flow=fbm(np*1.15+warp*1.35+vec2(t*0.3,t*0.15));
+        float wave=0.5+0.5*sin((cellPos.x*0.008-cellPos.y*0.006)+t*2.2+flow*4.0);
+        float organic=mix(flow,wave,0.32);
+        float cornerTR=smoothstep(0.92,0.04,length(vec2((1.0-uv.x)*1.1,uv.y*1.35)));
+        float cornerTL=smoothstep(0.76,0.06,length(vec2(uv.x*1.3,(uv.y-0.14)*1.45)))*0.55;
+        float cornerBR=smoothstep(0.72,0.12,length(vec2((1.0-uv.x)*1.35,(0.9-uv.y)*1.65)))*0.26;
+        float ambient=max(cornerTR,max(cornerTL,cornerBR))*(0.28+0.62*organic)+max(0.0,organic-0.56)*0.28;
+        float wellDist=length((uv-vec2(0.5,0.48))*vec2(1.25,1.45));
+        ambient*=mix(0.14,1.0,smoothstep(0.22,0.68,wellDist));
+        float wake=0.0;
+        for(int i=0;i<8;i++){
+          vec3 pt=u_trail[i];
+          if(pt.z>0.002){
+            float fi=float(i)/7.0;
+            float radius=mix(155.0,52.0,fi);
+            float falloff=pow(smoothstep(radius,0.0,length(cellPos-pt.xy)),1.55);
+            float sw=falloff*pt.z*mix(1.0,0.24,fi);
+            wake=max(wake,sw)+min(wake,sw)*0.32;
+          }
+        }
+        wake=clamp(wake*(0.74+0.38*organic),0.0,0.88);
+        float ripple=0.0;
+        if(u_ripple.z>0.001&&u_ripple.z<0.999){
+          float p=u_ripple.z;
+          float rr=mix(14.0,320.0,1.0-pow(1.0-p,2.2));
+          float rw=mix(52.0,26.0,p);
+          ripple=smoothstep(rw,0.0,abs(length(cellPos-u_ripple.xy)-rr))*(1.0-p)*0.55;
+        }
+        float interactive=(wake*0.78+ripple)*mix(0.48,1.0,smoothstep(0.20,0.56,wellDist));
+        float edgeMask=smoothstep(1.0,0.72,uv.y)*smoothstep(0.0,0.05,uv.x)*smoothstep(1.0,0.95,uv.x);
+        float field=(ambient*0.78+interactive)*edgeMask;
+        float threshold=(texture2D(u_bayer,(mod(cell,8.0)+0.5)/8.0).r*63.0+0.5)/64.0;
+        if(field<=0.02||field<=threshold){gl_FragColor=vec4(0.0);return;}
+        vec3 col=u_c900;
+        if(field>0.20)col=u_c800;
+        if(field>0.36)col=u_c700;
+        if(field>0.52)col=u_c600;
+        if(field>0.68)col=u_c500;
+        float spStep=floor(u_time*3.5);
+        if(wellDist>0.28&&field>0.42&&hash21(cell+vec2(spStep*0.37,spStep*0.71))<mix(0.014,0.036,clamp(interactive,0.0,1.0))){col=u_c200;}
+        float alpha=mix(0.36,0.58,clamp(interactive*1.05,0.0,1.0))*mix(0.68,1.0,smoothstep(0.18,0.52,wellDist))*edgeMask;
+        gl_FragColor=vec4(col*alpha,alpha);
+      }
+    `;
+    const comp = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    };
+    const vs = comp(gl.VERTEX_SHADER, vertSrc);
+    const fs = comp(gl.FRAGMENT_SHADER, fragSrc);
+    if (vs && fs) {
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+        const aPos = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        const bytes = new Uint8Array(64);
+        for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bytes[y * 8 + x] = Math.round((BAYER_8[y][x] / 63) * 255);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 8, 8, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+
+        gl.useProgram(prog);
+        gl.uniform3fv(gl.getUniformLocation(prog, 'u_c900'), c900);
+        gl.uniform3fv(gl.getUniformLocation(prog, 'u_c800'), c800);
+        gl.uniform3fv(gl.getUniformLocation(prog, 'u_c700'), c700);
+        gl.uniform3fv(gl.getUniformLocation(prog, 'u_c600'), c600);
+        gl.uniform3fv(gl.getUniformLocation(prog, 'u_c500'), c500);
+        gl.uniform3fv(gl.getUniformLocation(prog, 'u_c200'), c200);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+        glState = {
+          prog, tex,
+          uRes: gl.getUniformLocation(prog, 'u_resolution'),
+          uCss: gl.getUniformLocation(prog, 'u_cssSize'),
+          uDpr: gl.getUniformLocation(prog, 'u_dpr'),
+          uTime: gl.getUniformLocation(prog, 'u_time'),
+          uCell: gl.getUniformLocation(prog, 'u_cell'),
+          uBayer: gl.getUniformLocation(prog, 'u_bayer'),
+          uTrail: gl.getUniformLocation(prog, 'u_trail'),
+          uRipple: gl.getUniformLocation(prog, 'u_ripple')
+        };
+      }
+    }
+  }
+  if (!glState) ctx2d = canvas.getContext('2d');
+
+  let cssW = 0, cssH = 0, dpr = 1, elapsed = 0, lastTime = 0, rafId = 0;
+  let pointerActive = false, targetX = 0, targetY = 0, headX = 0, headY = 0, headEnergy = 0;
+  let lastTrailX = 0, lastTrailY = 0;
+  const trail = new Float32Array(24);
+  const ripple = { x: 0, y: 0, progress: 1, active: false };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncSize() {
+    cssW = canvas.clientWidth; cssH = canvas.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!cssW || !cssH) return;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+  }
+
+  function drawHero(staticFrame) {
+    if (!cssW || !cssH) return;
+    if (gl && glState) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(glState.prog);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, glState.tex);
+      gl.uniform1i(glState.uBayer, 0);
+      gl.uniform2f(glState.uRes, canvas.width, canvas.height);
+      gl.uniform2f(glState.uCss, cssW, cssH);
+      gl.uniform1f(glState.uDpr, dpr);
+      gl.uniform1f(glState.uTime, staticFrame ? 0 : elapsed);
+      gl.uniform1f(glState.uCell, cellSize);
+      gl.uniform3fv(glState.uTrail, staticFrame ? new Float32Array(24) : trail);
+      gl.uniform3f(glState.uRipple, ripple.x, ripple.y, staticFrame ? 1 : (ripple.active ? ripple.progress : 1));
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    } else if (ctx2d) {
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx2d.clearRect(0, 0, cssW, cssH);
+      const cols = Math.ceil(cssW / cellSize), rows = Math.ceil(cssH / cellSize);
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const u = (i + 0.5) * cellSize / cssW, v = (j + 0.5) * cellSize / cssH;
+        const cornerTR = Math.max(0, 1 - Math.hypot((1 - u) * 1.1, v * 1.35) / 0.9);
+        const wellDist = Math.hypot((u - 0.5) * 1.25, (v - 0.48) * 1.45);
+        const well = 0.14 + 0.86 * Math.min(1, Math.max(0, (wellDist - 0.22) / 0.46));
+        const edgeY = v > 0.72 ? Math.max(0, (1 - v) / 0.28) : 1;
+        const f = cornerTR * well * edgeY;
+        if (f <= 0.03 || f <= (BAYER_8[j % 8][i % 8] + 0.5) / 64) continue;
+        ctx2d.globalAlpha = 0.42;
+        ctx2d.fillStyle = f > 0.68 ? palette.c500Hex : f > 0.48 ? palette.c600Hex : f > 0.28 ? palette.c700Hex : palette.c800Hex;
+        ctx2d.fillRect(i * cellSize, j * cellSize, cellSize - 1, cellSize - 1);
+      }
+      ctx2d.globalAlpha = 1;
+    }
+  }
+
+  function tick(now) {
+    const dt = lastTime ? Math.min(0.05, Math.max(0, (now - lastTime) / 1000)) : 0.016;
+    lastTime = now;
+    elapsed += dt;
+    if (pointerActive) {
+      const lerp = 1 - Math.exp(-12 * dt);
+      headX += (targetX - headX) * lerp; headY += (targetY - headY) * lerp;
+      headEnergy = Math.min(1, headEnergy + dt * 5.5);
+      if (Math.hypot(headX - lastTrailX, headY - lastTrailY) > 12) {
+        for (let i = 7; i > 0; i--) { trail[i*3] = trail[(i-1)*3]; trail[i*3+1] = trail[(i-1)*3+1]; trail[i*3+2] = trail[(i-1)*3+2]; }
+        lastTrailX = headX; lastTrailY = headY;
+      }
+      trail[0] = headX; trail[1] = headY; trail[2] = headEnergy;
+    } else {
+      headEnergy = Math.max(0, headEnergy - dt * 1.6);
+    }
+    const decay = dt / 0.78;
+    for (let i = pointerActive ? 1 : 0; i < 8; i++) trail[i*3+2] = Math.max(0, trail[i*3+2] - decay);
+    if (ripple.active) {
+      ripple.progress += dt / 0.65;
+      if (ripple.progress >= 1) { ripple.progress = 1; ripple.active = false; }
+    }
+    drawHero(false);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    if (reduceMotion) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    if (x < -40 || y < -40 || x > rect.width + 40 || y > rect.height + 40) { pointerActive = false; return; }
+    targetX = x; targetY = y;
+    if (!pointerActive) { headX = x; headY = y; lastTrailX = x; lastTrailY = y; trail[0] = x; trail[1] = y; }
+    pointerActive = true;
+  }, { passive: true });
+  window.addEventListener('pointerdown', (e) => {
+    if (reduceMotion) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) { ripple.x = x; ripple.y = y; ripple.progress = 0; ripple.active = true; }
+  }, { passive: true });
+
+  let tm;
+  window.addEventListener('resize', () => {
+    syncSize();
+    drawHero(reduceMotion);
+    clearTimeout(tm);
+    tm = setTimeout(drawAllBundleCanvases, 100);
+  });
+
+  syncSize();
+  if (reduceMotion) drawHero(true);
+  else { lastTime = performance.now(); rafId = requestAnimationFrame(tick); }
 })();
 </script>
 </body>

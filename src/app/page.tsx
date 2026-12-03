@@ -5,11 +5,11 @@ import { HeroTerminal } from "@/components/HeroTerminal";
 import { HomeSkillsCatalog } from "@/components/HomeSkillsCatalog";
 import { CategoryTile, ItemTile } from "@/components/ItemTile";
 import { PackCard } from "@/components/PackCard";
-import { PopularSkillsCarousel } from "@/components/PopularSkillsCarousel";
+import { PackCategoryTabs } from "@/components/PackCategoryTabs";
 import { PixelCells } from "@/components/PixelCells";
 import { PixelArrow } from "@/components/pixel";
-import { getCategory, getItem, groupsWithCategories, itemsInCategory, latestItems, totalCount } from "@/lib/content";
-import { featuredPacks, packCount } from "@/lib/packs";
+import { getCategory, groupsWithCategories, itemsInCategory, latestItems, totalCount } from "@/lib/content";
+import { featuredPacks, packCategories, packCount } from "@/lib/packs";
 import { SITE_NAME, SITE_URL, STUDIO_NAME, safeJsonLd } from "@/lib/site";
 
 const HERO_LANES = [
@@ -21,44 +21,25 @@ const HERO_LANES = [
   { href: "/c/colors-effects", label: "Shaders" },
 ];
 
-const POPULAR_SKILL_SLUGS = [
-  "hallmark",
-  "stageshow",
-  "genjutsu",
-  "motion-design-skill",
-  "unslop",
-  "vgpu",
-  "superpowers",
-  "make-font",
-  "diagram-design",
-  "video-shotcraft",
-  "reanimate",
-  "ponytail",
-];
+const HOME_PACKS_PER_CATEGORY = 9;
 
 export default function Home() {
   const groups = groupsWithCategories();
   const categoryCount = groups.reduce((n, g) => n + g.categories.length, 0);
   const latest = latestItems(8);
   const featured = featuredPacks();
-  const inspoPreview = itemsInCategory("inspiration").slice(0, 4);
+  const packCats = packCategories();
+  const inspoItems = itemsInCategory("inspiration");
+  const inspoPreview = inspoItems.slice(0, 4);
 
   const allSkills = itemsInCategory("skills");
   const skillsCategory = getCategory("skills");
   const subcategories = skillsCategory?.subcategories ?? [];
-  const subNameBySlug = Object.fromEntries(subcategories.map((s) => [s.slug, s.name]));
-
-  const curatedPopular = POPULAR_SKILL_SLUGS.map((slug) => getItem(slug)).filter(
-    (item): item is NonNullable<typeof item> => Boolean(item),
-  );
-  const popularSeen = new Set(curatedPopular.map((i) => i.slug));
-  const popularSkills =
-    curatedPopular.length >= 12
-      ? curatedPopular.slice(0, 12)
-      : [...curatedPopular, ...allSkills.filter((s) => !popularSeen.has(s.slug))].slice(0, 12);
 
   const itemTotal = totalCount();
   const totalPacks = packCount();
+  const toolsAndRefsTotal = itemTotal - allSkills.length;
+
   const faqItems = [
     {
       q: "What is Stashcube?",
@@ -70,7 +51,7 @@ export default function Home() {
     },
     {
       q: "How do I connect Stashcube MCP to my coding agent?",
-      a: `Point any MCP client at ${SITE_URL}/mcp — a stateless Streamable HTTP endpoint that needs no API key or account — to search inspirations, inspect .webp screenshots, and fetch starter packs.`,
+      a: `Point any MCP client at ${SITE_URL}/mcp (a stateless Streamable HTTP endpoint that needs no API key or account) to search inspirations, inspect .webp screenshots, and fetch starter packs.`,
     },
     {
       q: "Is Stashcube free to use for humans and AI agents?",
@@ -119,9 +100,9 @@ export default function Home() {
               "@type": "ListItem",
               position: idx + 1,
               name: p.title,
-              url: `${SITE_URL}/packs#${p.slug}`,
+              url: `${SITE_URL}/packs/${p.slug}`,
             })),
-            ...popularSkills.map((s, idx) => ({
+            ...allSkills.slice(0, 12).map((s, idx) => ({
               "@type": "ListItem",
               position: featured.length + idx + 1,
               name: s.title,
@@ -152,7 +133,7 @@ export default function Home() {
         <HeroShader />
         <span className="hero-pill label">
           <i className="hero-dot" aria-hidden="true" />
-          {totalCount()} curated tools, skills &amp; web inspos across {categoryCount} categories
+          {itemTotal} curated tools, skills &amp; web inspos across {categoryCount} categories
         </span>
         <h1>
           Tools, skills &amp; inspo for <span style={{ color: "var(--color-primary)" }}>AI-native builders.</span>
@@ -174,7 +155,7 @@ export default function Home() {
             <PixelCells kind="btn" />
           </Link>
           <Link className="btn s" href="/packs">
-            <span className="t">Starter packs ({packCount()})</span>
+            <span className="t">Starter packs ({totalPacks})</span>
           </Link>
           <Link className="btn s" href="/agents">
             <span className="t">Connect MCP</span>
@@ -190,18 +171,86 @@ export default function Home() {
         </nav>
       </section>
 
-      <PopularSkillsCarousel items={popularSkills} totalSkills={allSkills.length} subNameBySlug={subNameBySlug} />
+      <section className="flow-grid" aria-label="Choose your workflow">
+        <article className="flow-card">
+          <i className="c" aria-hidden="true" />
+          <i className="c" aria-hidden="true" />
+          <i className="c" aria-hidden="true" />
+          <i className="c" aria-hidden="true" />
+          <div className="flow-card-head">
+            <span className="label flow-kicker">Flow 01 · Use AI skills</span>
+            <h2>Equip your coding agent</h2>
+            <p>Grab a ready-made pack for your project type, or browse all {allSkills.length} skills one by one.</p>
+          </div>
+          <div className="flow-routes">
+            <Link href="/packs" className="flow-route">
+              <span className="flow-route-copy">
+                <strong>Starter packs</strong>
+                <span>Bundled skills grouped by job, ready in one command</span>
+              </span>
+              <span className="flow-route-meta">{totalPacks} packs →</span>
+            </Link>
+            <a href="#skills-catalogue" className="flow-route">
+              <span className="flow-route-copy">
+                <strong>Self-browse skills</strong>
+                <span>Filter individual agent skills by domain and copy install lines</span>
+              </span>
+              <span className="flow-route-meta">{allSkills.length} skills →</span>
+            </a>
+          </div>
+        </article>
+
+        <article className="flow-card">
+          <i className="c" aria-hidden="true" />
+          <i className="c" aria-hidden="true" />
+          <i className="c" aria-hidden="true" />
+          <i className="c" aria-hidden="true" />
+          <div className="flow-card-head">
+            <span className="label flow-kicker">Flow 02 · Inspiration &amp; tools</span>
+            <h2>Find references &amp; libraries</h2>
+            <p>Study real site designs by palette and mood, or pick UI, 3D, shader and motion tools.</p>
+          </div>
+          <div className="flow-routes">
+            <Link href="/c/inspiration" className="flow-route">
+              <span className="flow-route-copy">
+                <strong>Web inspiration</strong>
+                <span>Real websites tagged by theme, layout, motion and hex palette</span>
+              </span>
+              <span className="flow-route-meta">{inspoItems.length} sites →</span>
+            </Link>
+            <a href="#browse-categories" className="flow-route">
+              <span className="flow-route-copy">
+                <strong>Tools &amp; UI libraries</strong>
+                <span>Components, icons, fonts, 3D engines, shaders and motion libs</span>
+              </span>
+              <span className="flow-route-meta">{toolsAndRefsTotal} links →</span>
+            </a>
+          </div>
+        </article>
+      </section>
 
       <section>
         <div className="section-head">
-          <span className="label">Starter packs · Start in 10 seconds</span>
-          <Link href="/packs">See all {packCount()} packs →</Link>
+          <span className="label">Skill packs · Start in 10 seconds</span>
+          <Link href="/packs">See all {totalPacks} packs →</Link>
         </div>
-        <div className="pack-grid pack-grid-3">
-          {featured.map((pack) => (
-            <PackCard key={pack.slug} pack={pack} headingLevel="h3" />
+        <PackCategoryTabs tabs={packCats.map((c) => ({ slug: c.slug, title: c.title, count: c.packs.length }))}>
+          {packCats.map((c) => (
+            <div key={c.slug}>
+              <p className="pack-cat-summary">{c.summary}</p>
+              <div className="bundle-grid">
+                {c.packs.slice(0, HOME_PACKS_PER_CATEGORY).map((pack) => (
+                  <PackCard key={pack.slug} pack={pack} headingLevel="h3" />
+                ))}
+              </div>
+              {c.packs.length > HOME_PACKS_PER_CATEGORY ? (
+                <Link className="pack-cat-more" href={`/packs#${c.slug}`}>
+                  See all {c.packs.length} {c.title} packs →
+                </Link>
+              ) : null}
+            </div>
           ))}
-        </div>
+        </PackCategoryTabs>
       </section>
 
       <HomeSkillsCatalog skills={allSkills} subcategories={subcategories} />
@@ -209,7 +258,7 @@ export default function Home() {
       <section>
         <div className="section-head">
           <span className="label">Web inspiration · Visual references for humans &amp; MCP</span>
-          <Link href="/c/inspiration">See all {itemsInCategory("inspiration").length} sites →</Link>
+          <Link href="/c/inspiration">See all {inspoItems.length} sites →</Link>
         </div>
         <div className="grid">
           {inspoPreview.map((i, n) => (
@@ -218,11 +267,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section id="browse-categories">
         <span className="label">Browse by category</span>
         <div className="grid cat-grid">
           {groups.flatMap((g) =>
-            g.categories.map((c) => <CategoryTile key={c.slug} slug={c.slug} name={c.name} group={g.name} description={c.description} count={c.count} />),
+            g.categories.map((c) => (
+              <CategoryTile
+                key={c.slug}
+                slug={c.slug}
+                name={c.name}
+                group={g.name}
+                description={c.description}
+                count={c.count}
+              />
+            )),
           )}
         </div>
       </section>

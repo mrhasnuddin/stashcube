@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PackCard } from "@/components/PackCard";
+import { PackInstall } from "@/components/PackInstall";
 import { PageHeader } from "@/components/PageHeader";
-import { allPacks, packCount } from "@/lib/packs";
+import { allPacks, packCategories, packCount } from "@/lib/packs";
 import { pageMeta, safeJsonLd, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Starter packs",
   description:
-    "Bundles of agent skills, companion tools and website references. Pick a runner, copy one line, or hand the prompt to your agent.",
+    "Agent skill packs for web design and build, motion graphics, and documents and slides. Pick a runner, copy one line, or open any pack.",
   path: "/packs",
 });
 
 export default function PacksPage() {
   const packs = allPacks();
+  const categories = packCategories();
   const jsonLd = safeJsonLd({
     "@context": "https://schema.org",
     "@graph": [
@@ -26,7 +29,7 @@ export default function PacksPage() {
       {
         "@type": "CollectionPage",
         name: "Starter packs",
-        description: `${packCount()} curated agent skill bundles on Stashcube.`,
+        description: `${packCount()} curated agent skill packs in ${categories.length} categories on Stashcube.`,
         url: `${SITE_URL}/packs`,
         mainEntity: {
           "@type": "ItemList",
@@ -36,7 +39,7 @@ export default function PacksPage() {
             position: idx + 1,
             name: p.title,
             description: p.summary,
-            url: `${SITE_URL}/packs#${p.slug}`,
+            url: `${SITE_URL}/packs/${p.slug}`,
           })),
         },
       },
@@ -51,22 +54,37 @@ export default function PacksPage() {
         <span className="label">Starter packs</span>
         <h1>Starter packs</h1>
         <p>
-          {packCount()} curated agent skill bundles. Pick a runner, copy one line, or pass the full agent prompt.
+          {packCount()} agent skill packs in {categories.length} categories. Install a whole category, one pack, or
+          open any pack to inspect its skills.
         </p>
       </div>
-      <nav className="filter-nav capsule-style" aria-label="Jump to pack">
-        {packs.map((p) => (
-          <a key={p.slug} href={`#${p.slug}`} className="filter-capsule">
-            <span className="capsule-name">{p.title}</span>
-            <span className="capsule-count">{p.skills.length}</span>
-          </a>
+      <nav className="filter-nav capsule-style" aria-label="Jump to a pack category">
+        {categories.map((c) => (
+          <Link key={c.slug} href={`#${c.slug}`} className="filter-capsule">
+            <span className="capsule-name">{c.title}</span>
+            <span className="capsule-count">{c.packs.length}</span>
+          </Link>
         ))}
       </nav>
-      <div className="pack-grid">
-        {packs.map((pack) => (
-          <PackCard key={pack.slug} pack={pack} headingLevel="h2" />
-        ))}
-      </div>
+      {categories.map((c) => (
+        <section key={c.slug} id={c.slug} className="pack-cat" aria-labelledby={`${c.slug}-heading`}>
+          <div className="pack-cat-head">
+            <div>
+              <span className="label">
+                {c.packs.length} packs · {c.skillCount} skills
+              </span>
+              <h2 id={`${c.slug}-heading`}>{c.title}</h2>
+              <p>{c.summary}</p>
+            </div>
+            <PackInstall cliCommand={c.cliCommand} commandsBlock={c.commandsBlock} agentPrompt={c.agentPrompt} />
+          </div>
+          <div className="bundle-grid">
+            {c.packs.map((pack) => (
+              <PackCard key={pack.slug} pack={pack} headingLevel="h3" />
+            ))}
+          </div>
+        </section>
+      ))}
     </>
   );
 }

@@ -3,43 +3,11 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ItemView, Subcategory } from "@/lib/content";
-import { LazyThumb } from "./LazyThumb";
-import { NewBadge } from "./NewBadge";
+import { SkillCard } from "./SkillCard";
 import { SkillCardSkeleton } from "./Skeletons";
-import { PixelPlaceholder } from "./pixel";
 
 const INITIAL_LIMIT = 12;
 const CATALOG_BATCH = 16;
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-}
-
-async function copyCommand(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch {
-      ok = false;
-    }
-    ta.remove();
-    return ok;
-  }
-}
 
 export function HomeSkillsCatalog({
   skills,
@@ -51,15 +19,7 @@ export function HomeSkillsCatalog({
   const [activeSub, setActiveSub] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
-  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
 
   const subNameBySlug = useMemo(() => {
     const map = new Map<string, string>();
@@ -136,18 +96,10 @@ export function HomeSkillsCatalog({
     return () => observer.disconnect();
   }, [hasMore, filterKey, filtered.length]);
 
-  const handleCopy = async (slug: string, cmd: string) => {
-    const ok = await copyCommand(cmd);
-    if (!ok) return;
-    setCopiedSlug(slug);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopiedSlug(null), 1400);
-  };
-
   return (
     <section id="skills-catalogue" className="home-catalog">
       <div className="section-head">
-        <span className="label">Skills catalogue · {skills.length} curated agent skills</span>
+        <span className="label">Self-browse skills · {skills.length} curated agent skills</span>
         <Link href="/c/skills">Open full directory →</Link>
       </div>
 
@@ -201,70 +153,8 @@ export function HomeSkillsCatalog({
         <div className="catalog-grid">
           {shown.map((item) => {
             const subSlug = item.subs[0] ?? item.subcategory ?? "";
-            const subName = subNameBySlug.get(subSlug) ?? "Agent Skill";
-            const cmd = item.install?.[0];
-            const isCopied = copiedSlug === item.slug;
-
-            return (
-              <article key={item.slug} className="skill-card">
-                <i className="c" aria-hidden="true" />
-                <i className="c" aria-hidden="true" />
-                <i className="c" aria-hidden="true" />
-                <i className="c" aria-hidden="true" />
-
-                <Link href={`/item/${item.slug}`} className="skill-card-link">
-                  <div className="skill-card-thumb">
-                    {item.thumbnail ? (
-                      <LazyThumb
-                        src={item.thumbnail}
-                        fill
-                        sizes="(max-width: 820px) 100vw, 300px"
-                        className="thumb-img"
-                      />
-                    ) : (
-                      <PixelPlaceholder seed={item.slug} />
-                    )}
-                    {item.newSince ? (
-                      <span className="thumb-badges">
-                        <NewBadge since={item.newSince} />
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <div className="skill-card-body">
-                    <div className="skill-card-top">
-                      <strong className="skill-card-title">{item.title}</strong>
-                      <span className="skill-card-sub">{subName}</span>
-                    </div>
-                    <p className="skill-card-desc">{item.description}</p>
-                  </div>
-                </Link>
-
-                <div className="skill-card-foot">
-                  {cmd ? (
-                    <>
-                      <code className="skill-card-cmd" title={cmd}>
-                        {cmd}
-                      </code>
-                      <button
-                        type="button"
-                        className={isCopied ? "skill-copy-btn is-copied" : "skill-copy-btn"}
-                        onClick={() => handleCopy(item.slug, cmd)}
-                      >
-                        {isCopied ? "Copied" : "Copy"}
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <span className="skill-card-host">{hostOf(item.url)}</span>
-                      <Link href={`/item/${item.slug}`} className="skill-card-more">
-                        Details →
-                      </Link>
-                    </>
-                  )}
-                </div>
-              </article>
-            );
+            const subName = subNameBySlug.get(subSlug) ?? item.categoryName ?? "Agent skill";
+            return <SkillCard key={item.slug} item={item} subLabel={subName} />;
           })}
         </div>
       ) : (

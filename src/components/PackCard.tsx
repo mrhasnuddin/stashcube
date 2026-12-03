@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { PackView } from "@/lib/packs";
-import { LazyThumb } from "./LazyThumb";
-import { PackInstall } from "./PackInstall";
+import { CopyButton } from "./CopyButton";
+import { PackCoverCanvas } from "./PackCoverCanvas";
 
 export function PackCard({
   pack,
@@ -11,52 +11,50 @@ export function PackCard({
   headingLevel?: "h2" | "h3";
 }) {
   const Heading = headingLevel;
+  const copyPayload = pack.cliCommand ?? pack.agentPrompt;
+  const previewText = copyPayload.replace(/\s+/g, " ").trim();
+  const promptGlyph = pack.cliCommand ? "$" : ">";
 
   return (
-    <article className="pack-card" id={pack.slug}>
+    <article className="bundle-card" id={pack.slug}>
       <i className="c" aria-hidden="true" />
       <i className="c" aria-hidden="true" />
       <i className="c" aria-hidden="true" />
       <i className="c" aria-hidden="true" />
 
-      <header className="pack-head">
-        <div className="pack-meta">
-          <span className="label">{pack.audience}</span>
-          <span className="pack-count">
-            {pack.skills.length} {pack.skills.length === 1 ? "skill" : "skills"}
+      <Link href={`/packs/${pack.slug}`} className="bundle-cover">
+        <PackCoverCanvas slug={pack.slug} category={pack.category} />
+        <div className="bundle-cover-scrim">
+          <span className="bundle-count">
+            {pack.skillCount} {pack.skillCount === 1 ? "SKILL" : "SKILLS"}
+            {pack.credit ? ` · ${pack.credit.name.toUpperCase()}` : ""}
           </span>
+          <span className="bundle-cover-title">{pack.title}</span>
         </div>
-        <Heading className="pack-title">{pack.title}</Heading>
-        <p className="pack-summary">{pack.summary}</p>
-      </header>
+      </Link>
 
-      <div className="pack-manifest">
-        <span className="label pack-manifest-label">Included in install</span>
-        <ul className="pack-skill-list">
-          {pack.skills.map((skill) => (
-            <li key={skill.slug}>
-              <Link href={`/item/${skill.slug}`} className="pack-skill-row">
-                {skill.thumbnail ? (
-                  <span className="pack-skill-thumb">
-                    <LazyThumb src={skill.thumbnail} width={40} height={26} />
-                  </span>
-                ) : (
-                  <span className="pack-skill-thumb pack-skill-thumb-empty" aria-hidden="true" />
-                )}
-                <span className="pack-skill-copy">
-                  <strong>{skill.title}</strong>
-                  <span>{skill.description}</span>
-                </span>
-                <span className="pack-skill-arr" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="bundle-body">
+        <Heading className="bundle-title">
+          <Link href={`/packs/${pack.slug}`}>{pack.title}</Link>
+        </Heading>
+        <p className="bundle-desc">{pack.summary}</p>
       </div>
 
-      <PackInstall cliCommand={pack.cliCommand} commandsBlock={pack.commandsBlock} agentPrompt={pack.agentPrompt} />
+      <div className="bundle-foot">
+        <div className="bundle-cmd" title={copyPayload}>
+          <span aria-hidden="true">{promptGlyph}</span>
+          <code className="cmd-code">{previewText}</code>
+        </div>
+        <CopyButton text={copyPayload} label="Copy" />
+        <Link
+          href={`/packs/${pack.slug}`}
+          className="bundle-open-btn"
+          aria-label={`Open ${pack.title} starter pack`}
+          title={`Open ${pack.title}`}
+        >
+          ↗
+        </Link>
+      </div>
     </article>
   );
 }

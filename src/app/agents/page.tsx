@@ -114,7 +114,7 @@ const EXAMPLE_PROMPTS = [
   {
     title: "Set up a starter pack",
     prompt:
-      "Fetch Stashcube's frontend-craft pack, compare its core skills and alternatives, and install the ones that fit this repo.",
+      "Fetch Stashcube's seo pack, check what each skill does, and install the ones that fit this repo.",
   },
 ];
 

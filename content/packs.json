@@ -1,90 +1,796 @@
 [
   {
-    "slug": "frontend-craft",
-    "title": "Frontend and anti-slop",
-    "audience": "Founders and frontend devs",
-    "summary": "Themes, product mockups and custom type for landing pages and web apps.",
+    "slug": "seo",
+    "category": "web-design-build",
     "featured": true,
-    "skills": ["hallmark", "stageshow", "make-font"],
-    "alternatives": ["anti-slop", "genjutsu", "unslop"],
-    "tools": ["aceternity-ui", "react-bits", "cult-ui", "best-free-fonts"],
-    "inspirations": ["shopify-design", "liveblocks", "greptile", "slopscan"]
+    "title": "SEO",
+    "audience": "Site owners and marketers",
+    "summary": "Technical audits, schema and programmatic pages to rank in Google.",
+    "install": [
+      "npx skills add AgriciDaniel/claude-seo --skill seo --skill seo-audit --skill seo-technical --skill seo-schema",
+      "npx skills add coreyhaines31/marketingskills --skill programmatic-seo"
+    ],
+    "skills": [
+      {
+        "name": "seo",
+        "description": "Full SEO analysis that routes each site to the right specialist checks.",
+        "url": "https://github.com/AgriciDaniel/claude-seo"
+      },
+      {
+        "name": "seo-audit",
+        "description": "Site-wide audit that ends in a prioritised fix list.",
+        "url": "https://github.com/AgriciDaniel/claude-seo"
+      },
+      {
+        "name": "seo-technical",
+        "description": "Crawlability, indexing, Core Web Vitals and JavaScript rendering checks.",
+        "url": "https://github.com/AgriciDaniel/claude-seo"
+      },
+      {
+        "name": "seo-schema",
+        "description": "Detects, validates and writes Schema.org JSON-LD.",
+        "url": "https://github.com/AgriciDaniel/claude-seo"
+      },
+      {
+        "name": "programmatic-seo",
+        "description": "Plans and builds templated pages at scale without thin content.",
+        "url": "https://github.com/coreyhaines31/marketingskills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
   },
   {
-    "slug": "ui-motion-polish",
-    "title": "UI motion and polish",
-    "audience": "Design engineers",
-    "summary": "Easing rules, motion spec posters and animated icons for UI work.",
+    "slug": "ai-search-agent-ready",
+    "category": "web-design-build",
+    "title": "AI search and agent-ready",
+    "audience": "Site owners and marketers",
+    "summary": "Get cited by ChatGPT, Perplexity and AI Overviews, and make your site readable for agents.",
+    "install": [
+      "npx skills add coreyhaines31/marketingskills --skill ai-seo",
+      "npx skills add zubair-trabzada/geo-seo-claude --skill geo --skill geo-citability --skill geo-llmstxt",
+      "npx skills add AgriciDaniel/claude-seo --skill seo-agentic"
+    ],
+    "skills": [
+      {
+        "name": "ai-seo",
+        "description": "Shapes content so AI assistants cite and recommend it.",
+        "url": "https://github.com/coreyhaines31/marketingskills"
+      },
+      {
+        "name": "geo",
+        "description": "AI-search audit covering crawler access, citability and platform readiness.",
+        "url": "https://github.com/zubair-trabzada/geo-seo-claude"
+      },
+      {
+        "name": "geo-citability",
+        "description": "Scores how quotable each passage is for AI answers, with rewrites.",
+        "url": "https://github.com/zubair-trabzada/geo-seo-claude"
+      },
+      {
+        "name": "geo-llmstxt",
+        "description": "Checks or generates an llms.txt that maps your site for AI systems.",
+        "url": "https://github.com/zubair-trabzada/geo-seo-claude"
+      },
+      {
+        "name": "seo-agentic",
+        "description": "Audits agent readiness: robots rules for AI agents, llms.txt, Markdown delivery and discovery files.",
+        "url": "https://github.com/AgriciDaniel/claude-seo"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "tiktok-video-skills",
+    "category": "motion-graphics",
     "featured": true,
-    "skills": ["motion-design-skill", "interface-bts", "kubai-icons"],
-    "alternatives": ["transitions-dev"],
-    "tools": ["motion", "amicro", "its-hover", "pp-neue-montreal"],
-    "inspirations": ["fantik-studio", "dgrees", "skarlo", "kargul-studio"]
+    "title": "TikTok, Reels and Shorts",
+    "audience": "TikTok, Reels and Shorts creators",
+    "summary": "Vertical 9:16 hooks, word-timed captions, countdowns and lower thirds for short-form video.",
+    "repo": "https://github.com/iart-ai/tiktok-video-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/tiktok-video-skills"
+    ],
+    "skills": [
+      {
+        "name": "short-form-video",
+        "description": "Hook, retention and loop structure for vertical 9:16 video.",
+        "url": "https://github.com/iart-ai/tiktok-video-skills"
+      },
+      {
+        "name": "caption-animation",
+        "description": "Karaoke-style captions timed word by word from a transcript or voiceover.",
+        "url": "https://github.com/iart-ai/tiktok-video-skills"
+      },
+      {
+        "name": "countdown-video",
+        "description": "Countdown timers with flip or roll digits that never drift.",
+        "url": "https://github.com/iart-ai/tiktok-video-skills"
+      },
+      {
+        "name": "lower-thirds",
+        "description": "Branded name and role lower thirds, templated for a whole roster.",
+        "url": "https://github.com/iart-ai/tiktok-video-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
   },
   {
-    "slug": "video-launch-films",
-    "title": "Launch films and product video",
-    "audience": "Creators and founders",
-    "summary": "Scripts, product recordings and Remotion recipes for coded launch videos.",
+    "slug": "text-message-video-skills",
+    "category": "motion-graphics",
+    "title": "Text message stories",
+    "audience": "Text-message story creators",
+    "summary": "Animated chat threads rendered from a script or a CSV.",
+    "repo": "https://github.com/iart-ai/text-message-video-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/text-message-video-skills"
+    ],
+    "skills": [
+      {
+        "name": "text-message-animation",
+        "description": "Animated chat conversations built from a script or a CSV.",
+        "url": "https://github.com/iart-ai/text-message-video-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "youtube-video-skills",
+    "category": "motion-graphics",
+    "title": "YouTube and podcasts",
+    "audience": "Podcasters and YouTubers",
+    "summary": "Audiograms from podcast clips, plus intro stings and end-screen outros.",
+    "repo": "https://github.com/iart-ai/youtube-video-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/youtube-video-skills"
+    ],
+    "skills": [
+      {
+        "name": "audiogram",
+        "description": "Captioned waveform videos from a podcast clip or a quote.",
+        "url": "https://github.com/iart-ai/youtube-video-skills"
+      },
+      {
+        "name": "youtube-intro-outro",
+        "description": "Short intro stings and 20-second outros that keep YouTube's clickable end-screen zones clear.",
+        "url": "https://github.com/iart-ai/youtube-video-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "ecommerce-video-skills",
+    "category": "motion-graphics",
+    "title": "E-commerce video",
+    "audience": "E-commerce sellers",
+    "summary": "Product demos, sale promos and photo slideshows for online stores.",
+    "repo": "https://github.com/iart-ai/ecommerce-video-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/ecommerce-video-skills"
+    ],
+    "skills": [
+      {
+        "name": "product-demo-video",
+        "description": "Animated product demos from screenshots, with device frames, cursor moves and zooms.",
+        "url": "https://github.com/iart-ai/ecommerce-video-skills"
+      },
+      {
+        "name": "promo-video",
+        "description": "6 to 15 second sale spots with a price reveal, promo code, countdown and call to action.",
+        "url": "https://github.com/iart-ai/ecommerce-video-skills"
+      },
+      {
+        "name": "photo-slideshow",
+        "description": "Turns a folder of photos into a video with Ken Burns moves and transitions on the beat.",
+        "url": "https://github.com/iart-ai/ecommerce-video-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "ad-video-skills",
+    "category": "motion-graphics",
+    "title": "Ads and launches",
+    "audience": "Brand advertisers and marketers",
+    "summary": "Ad variants from one template, launch films and testimonial clips.",
+    "repo": "https://github.com/iart-ai/ad-video-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/ad-video-skills"
+    ],
+    "skills": [
+      {
+        "name": "ad-creative-video",
+        "description": "One template plus a CSV gives you many ad variants for A/B tests.",
+        "url": "https://github.com/iart-ai/ad-video-skills"
+      },
+      {
+        "name": "launch-video",
+        "description": "High-energy product launch films cut to the music.",
+        "url": "https://github.com/iart-ai/ad-video-skills"
+      },
+      {
+        "name": "testimonial-video",
+        "description": "Animated quotes and reviews with star ratings.",
+        "url": "https://github.com/iart-ai/ad-video-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "data-animation-skills",
+    "category": "motion-graphics",
+    "title": "Data and charts",
+    "audience": "Analysts and PMs",
+    "summary": "Animated charts, infographics and slide decks turned into narrated video.",
+    "repo": "https://github.com/iart-ai/data-animation-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/data-animation-skills"
+    ],
+    "skills": [
+      {
+        "name": "chart-animation",
+        "description": "Bar races, line reveals and count-ups, batch-rendered from CSV files.",
+        "url": "https://github.com/iart-ai/data-animation-skills"
+      },
+      {
+        "name": "animated-infographic",
+        "description": "Designed infographics revealed piece by piece in a staggered cascade.",
+        "url": "https://github.com/iart-ai/data-animation-skills"
+      },
+      {
+        "name": "presentation-video",
+        "description": "Rebuilds a slide deck as a narrated video that advances on its own.",
+        "url": "https://github.com/iart-ai/data-animation-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "explainer-video-skills",
+    "category": "motion-graphics",
+    "title": "Explainer videos",
+    "audience": "Educators and content creators",
+    "summary": "Narrated explainers, Wrapped-style recaps, whiteboard and isometric scenes.",
+    "repo": "https://github.com/iart-ai/explainer-video-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/explainer-video-skills"
+    ],
+    "skills": [
+      {
+        "name": "explainer-video",
+        "description": "A narrated 30 to 90 second explainer built around one message.",
+        "url": "https://github.com/iart-ai/explainer-video-skills"
+      },
+      {
+        "name": "wrapped-video",
+        "description": "Personalised year-in-review videos in 9:16, generated from a data table.",
+        "url": "https://github.com/iart-ai/explainer-video-skills"
+      },
+      {
+        "name": "diagram-animation",
+        "description": "Diagrams and charts that build up step by step.",
+        "url": "https://github.com/iart-ai/explainer-video-skills"
+      },
+      {
+        "name": "whiteboard-animation",
+        "description": "Hand-drawn whiteboard explainers that draw themselves on screen.",
+        "url": "https://github.com/iart-ai/explainer-video-skills"
+      },
+      {
+        "name": "isometric-animation",
+        "description": "Isometric and 2.5D scenes with staggered reveals.",
+        "url": "https://github.com/iart-ai/explainer-video-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "map-animation-skills",
+    "category": "motion-graphics",
+    "title": "Map animation",
+    "audience": "Editorial and explainer map makers",
+    "summary": "Editorial-style maps with camera moves, pins, routes and highlighted regions.",
+    "repo": "https://github.com/iart-ai/map-animation-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/map-animation-skills"
+    ],
+    "skills": [
+      {
+        "name": "map-animation",
+        "description": "Camera moves, pins, routes and region highlights, from Google Earth Studio or code-rendered GeoJSON and SVG.",
+        "url": "https://github.com/iart-ai/map-animation-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "web-animation-skills",
+    "category": "motion-graphics",
+    "title": "Web animation",
+    "audience": "Frontend developers",
+    "summary": "GSAP, page transitions, micro-interactions, SVG, Lottie and smooth 60fps motion for the web.",
+    "repo": "https://github.com/iart-ai/web-animation-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/web-animation-skills"
+    ],
+    "skills": [
+      {
+        "name": "gsap-web",
+        "description": "GSAP timelines, ScrollTrigger, SplitText, Flip and Lenis smooth scrolling.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "60fps-animation",
+        "description": "Keeps animation at 60 to 120fps by moving only transform and opacity.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "page-transition-animation",
+        "description": "Page transitions for the Next.js App Router, including the AnimatePresence exit fix.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "accessible-animation",
+        "description": "Tiered prefers-reduced-motion handling so motion stays accessible.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "micro-interaction",
+        "description": "Hover, press, toast, drawer and layout motion with Framer Motion and CSS.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "glassmorphism",
+        "description": "Frosted and Liquid Glass UI with fallbacks for reduced transparency.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "svg-animation",
+        "description": "Line draw-ons, path morphing and animated icons in SVG.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "lottie-animation",
+        "description": "Lottie and dotLottie playback on web, iOS, Android and React Native.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      },
+      {
+        "name": "ascii-animation",
+        "description": "Generative ASCII fields, and image, video or 3D turned into ASCII.",
+        "url": "https://github.com/iart-ai/web-animation-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "motion-design-skills",
+    "category": "motion-graphics",
+    "title": "Motion design fundamentals",
+    "audience": "Motion designers",
+    "summary": "Timing, easing, colour, composition, After Effects, Remotion and logo reveals.",
+    "repo": "https://github.com/iart-ai/motion-design-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/motion-design-skills"
+    ],
+    "skills": [
+      {
+        "name": "animation-principles",
+        "description": "Timing, easing and the 12 principles of animation, for any tool.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "color-motion",
+        "description": "Palettes, gradients, OKLCH and Lab interpolation, and colour grading.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "shot-composition",
+        "description": "Grids, safe areas, focal hierarchy and camera framing.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "motion-art-direction",
+        "description": "Sets the motion language: tone, pacing and restraint.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "after-effects",
+        "description": "After Effects expressions, rigging, export settings and project hygiene.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "beat-sync-editing",
+        "description": "Editing rhythm, transitions and speed ramps that land on the beat.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "remotion-video",
+        "description": "Programmatic video in React, rendered to MP4 or GIF with Remotion.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "logo-animation",
+        "description": "Logo reveals, stingers, splash screens and loaders.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      },
+      {
+        "name": "motion-background",
+        "description": "Mesh gradients, shader auroras, particles and seamless looping backgrounds.",
+        "url": "https://github.com/iart-ai/motion-design-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "kinetic-typography-skills",
+    "category": "motion-graphics",
+    "title": "Kinetic typography",
+    "audience": "Kinetic type and text animators",
+    "summary": "Split-text reveals, staggers, variable-font transitions and lyric cards.",
+    "repo": "https://github.com/iart-ai/kinetic-typography-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/kinetic-typography-skills"
+    ],
+    "skills": [
+      {
+        "name": "kinetic-typography",
+        "description": "Character, word and line staggers, split-text reveals, variable-font transitions, text on a path, and lyric or title cards in CSS, GSAP, Framer Motion or Remotion.",
+        "url": "https://github.com/iart-ai/kinetic-typography-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "freelance-motion-skills",
+    "category": "motion-graphics",
+    "title": "Freelance motion business",
+    "audience": "Freelancers and studios",
+    "summary": "Briefs, pricing, revisions, delivery specs and brand motion guidelines.",
+    "repo": "https://github.com/iart-ai/freelance-motion-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/freelance-motion-skills"
+    ],
+    "skills": [
+      {
+        "name": "creative-brief",
+        "description": "Turns a vague client request into a motion brief and a list of questions to ask.",
+        "url": "https://github.com/iart-ai/freelance-motion-skills"
+      },
+      {
+        "name": "motion-pricing",
+        "description": "Pricing models, day-rate maths and a line-item quote.",
+        "url": "https://github.com/iart-ai/freelance-motion-skills"
+      },
+      {
+        "name": "client-revisions",
+        "description": "Revision limits, scope-of-work wording and change orders.",
+        "url": "https://github.com/iart-ai/freelance-motion-skills"
+      },
+      {
+        "name": "video-delivery-specs",
+        "description": "Specs per platform, a cutdown matrix and a QC checklist.",
+        "url": "https://github.com/iart-ai/freelance-motion-skills"
+      },
+      {
+        "name": "brand-motion-guidelines",
+        "description": "A brand motion system with easing and timing tokens.",
+        "url": "https://github.com/iart-ai/freelance-motion-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "webgl-animation-skills",
+    "category": "motion-graphics",
+    "title": "WebGL and 3D",
+    "audience": "3D, WebGL and technical artists",
+    "summary": "GLSL shaders, Three.js motion and GPU particle systems.",
+    "repo": "https://github.com/iart-ai/webgl-animation-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/webgl-animation-skills"
+    ],
+    "skills": [
+      {
+        "name": "shader-glsl",
+        "description": "GLSL fragment shaders, noise, SDFs and Three.js ShaderMaterial.",
+        "url": "https://github.com/iart-ai/webgl-animation-skills"
+      },
+      {
+        "name": "threejs-animation",
+        "description": "3D motion on the web: GLTF clips, instancing and React Three Fiber.",
+        "url": "https://github.com/iart-ai/webgl-animation-skills"
+      },
+      {
+        "name": "particle-system",
+        "description": "Confetti, snow, flow fields, curl noise and GPU point shaders.",
+        "url": "https://github.com/iart-ai/webgl-animation-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "manim-skills",
+    "category": "motion-graphics",
+    "title": "Manim math animation",
+    "audience": "Math and education animators",
+    "summary": "Python Manim animations with LaTeX, graphs and a 3D camera.",
+    "repo": "https://github.com/iart-ai/manim-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/manim-skills"
+    ],
+    "skills": [
+      {
+        "name": "manim",
+        "description": "Manim Community Edition scenes with LaTeX morphs, graphs and 3D camera moves, rendered to MP4 or GIF from the CLI.",
+        "url": "https://github.com/iart-ai/manim-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "generative-illustration-skills",
+    "category": "motion-graphics",
+    "title": "Generative illustration",
+    "audience": "Illustrators and creative coders",
+    "summary": "AI-generated sprites animated frame by frame.",
+    "repo": "https://github.com/iart-ai/generative-illustration-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/generative-illustration-skills"
+    ],
+    "skills": [
+      {
+        "name": "generative-illustration",
+        "description": "Animates AI-generated sprite assets frame-accurately with a seek-based render harness.",
+        "url": "https://github.com/iart-ai/generative-illustration-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "javascript-animation-skills",
+    "category": "motion-graphics",
+    "title": "JavaScript films",
+    "audience": "Creative coders",
+    "summary": "Short films drawn entirely in canvas code, with music written in code too.",
+    "repo": "https://github.com/iart-ai/javascript-animation-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/javascript-animation-skills"
+    ],
+    "skills": [
+      {
+        "name": "javascript-animation",
+        "description": "Canvas-drawn short films rendered to MP4 with a seek-and-render harness and no image assets.",
+        "url": "https://github.com/iart-ai/javascript-animation-skills"
+      },
+      {
+        "name": "soundtrack",
+        "description": "Music written with the Web Audio API, rendered offline to WAV and checked against the beat.",
+        "url": "https://github.com/iart-ai/javascript-animation-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "lower-thirds-skills",
+    "category": "motion-graphics",
+    "title": "Lower thirds for streaming",
+    "audience": "Streamers, podcasters and editors",
+    "summary": "Transparent lower thirds for OBS, Premiere, Resolve and Final Cut.",
+    "repo": "https://github.com/iart-ai/lower-thirds-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/lower-thirds-skills"
+    ],
+    "skills": [
+      {
+        "name": "lower-thirds",
+        "description": "Canvas-drawn lower thirds exported as WebM with alpha for OBS, or ProRes 4444 for editors.",
+        "url": "https://github.com/iart-ai/lower-thirds-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "b-roll-skills",
+    "category": "motion-graphics",
+    "title": "B-roll for talking heads",
+    "audience": "YouTubers, course creators and editors",
+    "summary": "Motion-graphic b-roll for talking-head videos, drawn from what is said.",
+    "repo": "https://github.com/iart-ai/b-roll-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/b-roll-skills"
+    ],
+    "skills": [
+      {
+        "name": "talking-head-b-roll",
+        "description": "Transcribes a recording, decides where graphics belong and renders the MP4.",
+        "url": "https://github.com/iart-ai/b-roll-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "talking-head-skills",
+    "category": "motion-graphics",
+    "title": "AI talking heads",
+    "audience": "Creators and educators",
+    "summary": "Talking-head footage from photos and a voice, combined with narration and motion graphics.",
+    "repo": "https://github.com/iart-ai/talking-head-skills",
+    "credit": {
+      "name": "iart.ai",
+      "url": "https://www.iart.ai/skills"
+    },
+    "install": [
+      "npx skills add iart-ai/talking-head-skills"
+    ],
+    "skills": [
+      {
+        "name": "talking-head",
+        "description": "Generates talking-head shots from photos and a voice, then adds narration and editable motion graphics.",
+        "url": "https://github.com/iart-ai/talking-head-skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
+  },
+  {
+    "slug": "office-files",
+    "category": "documents-slides",
     "featured": true,
-    "skills": ["favstash-creator-skills", "playthru", "video-shotcraft"],
-    "alternatives": ["hyperframes", "motion-video-skill"],
-    "tools": ["remotion", "hyperframes", "ffmpeg", "raea"],
-    "inspirations": ["electra-filmworks", "kpr-story", "m-studio-paris", "resn"]
+    "title": "Office files",
+    "audience": "Anyone who ships documents",
+    "summary": "Create and edit Word, Excel, PowerPoint and PDF files from your agent.",
+    "repo": "https://github.com/anthropics/skills",
+    "credit": {
+      "name": "Anthropic",
+      "url": "https://github.com/anthropics/skills"
+    },
+    "install": [
+      "npx skills add anthropics/skills --skill docx --skill xlsx --skill pptx --skill pdf"
+    ],
+    "skills": [
+      {
+        "name": "docx",
+        "description": "Create, edit and review Word documents, including tracked changes and comments.",
+        "url": "https://github.com/anthropics/skills"
+      },
+      {
+        "name": "xlsx",
+        "description": "Build spreadsheets with formulas, formatting and charts, and analyse existing ones.",
+        "url": "https://github.com/anthropics/skills"
+      },
+      {
+        "name": "pptx",
+        "description": "Create, edit and read PowerPoint decks, layouts and speaker notes.",
+        "url": "https://github.com/anthropics/skills"
+      },
+      {
+        "name": "pdf",
+        "description": "Extract text and tables, fill forms, and merge or split PDFs.",
+        "url": "https://github.com/anthropics/skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
   },
   {
-    "slug": "diagrams-isometrics",
-    "title": "Diagrams and isometrics",
-    "audience": "Technical writers and builders",
-    "summary": "SVG diagrams, codebase explainers and isometric machine art.",
-    "featured": false,
-    "skills": ["diagram-design", "archify", "anatomy"],
-    "alternatives": ["fun-isometric"],
-    "tools": ["isocons", "svg-shapes", "bklit-ui", "reicon"],
-    "inspirations": ["bequant", "overseer", "heron-ai", "sunmetalon"]
-  },
-  {
-    "slug": "3d-creative-web",
-    "title": "3D, WebGPU and creative coding",
-    "audience": "Creative developers",
-    "summary": "WebGPU shaders, Three.js models from reference images and Blender workflows.",
-    "featured": false,
-    "skills": ["vgpu", "img2threejs", "blender-skills"],
-    "alternatives": ["pixelfx", "text-to-cad"],
-    "tools": ["ogl", "paper-shaders", "shaders", "pixelfx"],
-    "inspirations": ["active-theory", "lusion", "ameen-abdullah", "noomo-agency"]
-  },
-  {
-    "slug": "clone-and-reverse",
-    "title": "Clone and rebuild",
-    "audience": "Designers and engineers",
-    "summary": "Tools for studying and rebuilding live sites, WebGL animations and videos.",
-    "featured": false,
-    "skills": ["replica-skill", "reanimate", "rea-video"],
-    "alternatives": ["web-clone-skill"],
-    "tools": ["getdesign-md", "refero-styles", "sitereel", "font-of-web"],
-    "inspirations": ["shopify-supply", "thrine", "dorian-lods", "april-zhu"]
-  },
-  {
-    "slug": "web3-and-onchain",
-    "title": "Web3 and onchain",
-    "audience": "Crypto and DeFi teams",
-    "summary": "Solana and Ethereum agent skills, security audits and Web3 site references.",
-    "featured": false,
-    "skills": ["solana-skills", "ethskills", "security-audit-skill"],
-    "alternatives": [],
-    "tools": ["23rd", "canvas-ui", "grainrad", "evil-charts"],
-    "inspirations": ["0g", "solflare", "manifold", "maverick-protocol"]
-  },
-  {
-    "slug": "engineering-core",
-    "title": "Engineering and agent workflow",
-    "audience": "Developers",
-    "summary": "Planning workflows, smaller diffs, security checks and local session memory.",
-    "featured": false,
-    "skills": ["superpowers", "ponytail", "security-audit-skill", "omni-graph"],
-    "alternatives": ["agent-skills"],
-    "tools": ["context7", "axe-core", "ai-templates", "gstack"],
-    "inspirations": ["greptile", "liveblocks", "overseer", "space"]
+    "slug": "slides-visual-docs",
+    "category": "documents-slides",
+    "title": "Slides and visual docs",
+    "audience": "Founders, teachers and presenters",
+    "summary": "Web slide decks, themes for any document and poster-style visuals.",
+    "install": [
+      "npx skills add zarazhangrui/frontend-slides --skill frontend-slides",
+      "npx skills add anthropics/skills --skill theme-factory --skill canvas-design"
+    ],
+    "skills": [
+      {
+        "name": "frontend-slides",
+        "description": "Builds animated slide decks in HTML with your agent's frontend skills.",
+        "url": "https://github.com/zarazhangrui/frontend-slides"
+      },
+      {
+        "name": "theme-factory",
+        "description": "Applies a ready-made or custom theme to slides, docs, reports and pages.",
+        "url": "https://github.com/anthropics/skills"
+      },
+      {
+        "name": "canvas-design",
+        "description": "Designs posters and visual pieces as PNG or PDF.",
+        "url": "https://github.com/anthropics/skills"
+      }
+    ],
+    "tools": [],
+    "inspirations": []
   }
 ]
