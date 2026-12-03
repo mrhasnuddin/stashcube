@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ART_H, ART_W, paintPackArt } from "@/lib/pack-art";
 import { packThemeFor } from "@/lib/pack-themes";
+
+const CELL = 4;
 
 const BAYER_8 = (() => {
   let m = [[0]];
@@ -38,21 +41,29 @@ export function PackCoverCanvas({ slug, category }: { slug: string; category?: s
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const cell = 6;
+      // Paint the motif in greyscale at one pixel per cell, then dither each cell into the ramp.
+      const cell = CELL;
       const cols = Math.ceil(w / cell);
       const rows = Math.ceil(h / cell);
+      const off = document.createElement("canvas");
+      off.width = cols;
+      off.height = rows;
+      const o = off.getContext("2d", { willReadFrequently: true });
+      if (!o) return;
+      o.fillStyle = "#000";
+      o.fillRect(0, 0, cols, rows);
+      const s = Math.max(cols / ART_W, rows / ART_H);
+      o.setTransform(s, 0, 0, s, (cols - ART_W * s) / 2, (rows - ART_H * s) / 2);
+      paintPackArt(o, slug, seed);
+      const px = o.getImageData(0, 0, cols, rows).data;
+
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
-          const u = i / Math.max(1, cols - 1);
-          const v = j / Math.max(1, rows - 1);
-          const wave = 0.14 * Math.sin(i * 0.31 + seed) * Math.cos(j * 0.27 - seed * 0.5);
-          const grad = (1 - u * 0.65) * 0.55 + (1 - v) * 0.45 + wave;
+          const lum = px[(j * cols + i) * 4] / 255;
           const threshold = (BAYER_8[j % 8][i % 8] + 0.5) / 64;
-          if (grad <= threshold * 0.92) continue;
-          let fill = ramp[0];
-          if (grad > 0.42) fill = ramp[1];
-          if (grad > 0.72) fill = ramp[2];
-          ctx.fillStyle = fill;
+          const level = Math.min(3, Math.floor(lum * 3 + threshold));
+          if (!level) continue;
+          ctx.fillStyle = ramp[level - 1];
           ctx.fillRect(i * cell, j * cell, cell - 1, cell - 1);
         }
       }
