@@ -1,0 +1,36 @@
+{
+  "slug": "ascii-rest",
+  "title": "ascii.rest",
+  "url": "https://ascii.rest/",
+  "description": "242 dependency-free animated ASCII art pieces in TypeScript for React, Next.js, Astro, or HTML, with a banner maker, image-to-ASCII tool, and agent skill.",
+  "category": "tools",
+  "subcategory": "developer",
+  "tags": [
+    "ascii",
+    "animation",
+    "typescript",
+    "react",
+    "retro",
+    "developer-tools",
+    "skills",
+    "open-source"
+  ],
+  "install": [
+    "npm install ascii.rest",
+    "npx skills add bas3line/ascii"
+  ],
+  "also": [
+    {
+      "category": "colors-effects",
+      "subcategory": "retro"
+    },
+    {
+      "category": "skills",
+      "subcategory": "frontend-ui"
+    }
+  ],
+  "thumbnail": "/thumbs/ascii-rest.webp",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "source": "manual",
+  "order": 284
+}

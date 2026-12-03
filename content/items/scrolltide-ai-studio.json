@@ -1,0 +1,36 @@
+{
+  "slug": "scrolltide-ai-studio",
+  "title": "Scrolltide AI Studio",
+  "url": "https://github.com/scrolltide/ai-studio-skill",
+  "description": "Free Claude skill for scroll-driven websites — scroll films, layered parallax, and self-drawing paths — built from real Scrolltide source with scroll checkpoint verification.",
+  "category": "skills",
+  "subcategory": "motion",
+  "tags": [
+    "skills",
+    "claude-code",
+    "scroll",
+    "parallax",
+    "motion",
+    "landing-page",
+    "react",
+    "open-source"
+  ],
+  "install": [
+    "/plugin marketplace add scrolltide/ai-studio-skill",
+    "/plugin install ai-studio@scrolltide"
+  ],
+  "also": [
+    {
+      "category": "skills",
+      "subcategory": "frontend-ui"
+    },
+    {
+      "category": "motion",
+      "subcategory": "motion-skills"
+    }
+  ],
+  "thumbnail": "/thumbs/scrolltide-ai-studio.webp",
+  "addedAt": "2026-12-03T12:00:01.000Z",
+  "source": "manual",
+  "order": 285
+}

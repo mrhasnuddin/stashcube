@@ -1,0 +1,27 @@
+{
+  "slug": "bezier-type",
+  "title": "Bezier Type",
+  "url": "https://type-renderer.ai.studio/",
+  "description": "Live browser type design and self-correcting Bezier studio with Brush Studio, Google Font sculpting, curvature analysis, extrema snapping, and SVG/PNG export.",
+  "category": "fonts",
+  "subcategory": "typefaces-tools",
+  "tags": [
+    "typography",
+    "fonts",
+    "bezier",
+    "vector",
+    "type-design",
+    "svg",
+    "design-tools"
+  ],
+  "also": [
+    {
+      "category": "tools",
+      "subcategory": "ai-creative"
+    }
+  ],
+  "thumbnail": "/thumbs/bezier-type.webp",
+  "addedAt": "2026-12-03T12:00:02.000Z",
+  "source": "manual",
+  "order": 286
+}
