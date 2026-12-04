@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CopyButton } from "./CopyButton";
 
 type McpClient = "claude" | "cursor" | "codex" | "url";
-type SkillTab = "unix" | "windows" | "prompt";
+type SkillTab = "npx" | "pnpm" | "bunx" | "unix" | "windows" | "prompt";
 
 export function McpSetup({ siteUrl }: { siteUrl: string }) {
   const [client, setClient] = useState<McpClient>("claude");
@@ -47,13 +47,16 @@ export function McpSetup({ siteUrl }: { siteUrl: string }) {
 }
 
 export function AgentSetup({ siteUrl }: { siteUrl: string }) {
-  const [tab, setTab] = useState<SkillTab>("unix");
+  const [tab, setTab] = useState<SkillTab>("npx");
   const base = siteUrl.replace(/\/$/, "");
 
   const commands: Record<SkillTab, string> = {
+    npx: `npx skills add ${base}`,
+    pnpm: `pnpm dlx skills add ${base}`,
+    bunx: `bunx skills add ${base}`,
     unix: `mkdir -p ~/.claude/skills/stashcube && curl -fsSL ${base}/SKILL.md -o ~/.claude/skills/stashcube/SKILL.md`,
     windows: `New-Item -ItemType Directory -Force "$HOME\\.claude\\skills\\stashcube" | Out-Null; irm ${base}/SKILL.md -OutFile "$HOME\\.claude\\skills\\stashcube\\SKILL.md"`,
-    prompt: `Read ${base}/SKILL.md and use Stashcube's API or MCP to find website references, inspect the screenshots, and pick a starter pack for my project.`,
+    prompt: `Read ${base}/SKILL.md and use Stashcube's API or MCP to recommend skills for my task, search web inspiration, and pick UI libraries.`,
   };
 
   const activeText = commands[tab];
@@ -62,14 +65,23 @@ export function AgentSetup({ siteUrl }: { siteUrl: string }) {
   return (
     <div className="pack-install">
       <div className="pack-tabs" role="tablist" aria-label="Agent install method">
+        <button type="button" role="tab" aria-selected={tab === "npx"} onClick={() => setTab("npx")}>
+          npx
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "pnpm"} onClick={() => setTab("pnpm")}>
+          pnpm
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "bunx"} onClick={() => setTab("bunx")}>
+          bunx
+        </button>
         <button type="button" role="tab" aria-selected={tab === "unix"} onClick={() => setTab("unix")}>
-          macOS / Linux
+          curl
         </button>
         <button type="button" role="tab" aria-selected={tab === "windows"} onClick={() => setTab("windows")}>
           Windows
         </button>
         <button type="button" role="tab" aria-selected={tab === "prompt"} onClick={() => setTab("prompt")}>
-          Agent Prompt
+          Prompt
         </button>
       </div>
       <div className="install pack-cmd">

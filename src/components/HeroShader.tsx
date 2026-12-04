@@ -306,7 +306,7 @@ const trailValueNoise = (a: number, b: number, s: number) =>
     Math.sin(a * 0.07 + b * 0.05 + s * 5.1)) /
   3;
 
-export function HeroShader() {
+export function HeroShader({ className = "hero-shader" }: { className?: string } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -750,5 +750,5 @@ export function HeroShader() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="hero-shader" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

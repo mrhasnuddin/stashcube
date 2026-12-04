@@ -629,14 +629,28 @@ export function renderAgentSkillsIndex() {
   const skillBody = renderSkillMd();
   const sha256 = createHash("sha256").update(skillBody, "utf8").digest("hex");
   return {
-    $schema: "https://agentskills.io/schemas/index-v1.json",
+    $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+    skills: [
+      {
+        name: "stashcube",
+        type: "skill-md",
+        description:
+          "Use Stashcube to recommend AI agent skills for a task, search website design inspiration with screenshots, and find UI, 3D, shader and motion libraries.",
+        url: "/SKILL.md",
+        digest: `sha256:${sha256}`,
+      },
+    ],
+  };
+}
+
+export function renderWellKnownSkillsIndex() {
+  return {
     skills: [
       {
         name: "stashcube",
         description:
-          "Look up website references, UI/3D/motion libraries and starter packs on Stashcube before designing or coding.",
-        url: absUrl("/SKILL.md"),
-        digest: `sha256:${sha256}`,
+          "Use Stashcube to recommend AI agent skills for a task, search website design inspiration with screenshots, and find UI, 3D, shader and motion libraries.",
+        files: ["SKILL.md"],
       },
     ],
   };
@@ -672,12 +686,12 @@ export function renderSkillMd(): string {
   return [
     `---`,
     `name: stashcube`,
-    `description: Look up website references, UI/3D/motion libraries and starter packs on Stashcube before designing or coding. Use when the user asks for site inspiration, design references, UI libraries or skill packs.`,
+    `description: Use Stashcube to recommend AI agent skills for a task, search website inspiration with screenshots, and find UI, 3D, shader and motion libraries before designing or coding.`,
     `---`,
     ``,
-    `# Stashcube: check real sites before you design`,
+    `# Stashcube: skills, web inspiration and UI tools for agents`,
     ``,
-    `Stashcube (\`${base}\`) holds ${totalCount()} UI libraries, 3D tools, shaders, AI skills and website references, plus ${packs.length} starter packs. Connect through the Remote MCP (\`${base}/mcp\`) or the public JSON routes.`,
+    `Stashcube (\`${base}\`) holds ${totalCount()} UI libraries, 3D tools, shaders, AI skills and website references, plus ${packs.length} skill packs. Connect through the Remote MCP (\`${base}/mcp\`) or the public JSON routes to recommend skills for a user's task, pull web inspiration screenshots, and look up UI components or libraries.`,
     ``,
     `## MCP tools (\`${base}/mcp\`)`,
     ``,

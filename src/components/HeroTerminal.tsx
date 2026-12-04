@@ -23,13 +23,7 @@ const MCP_CLIENTS: { id: McpClient; label: string }[] = [
   { id: "url", label: "URL" },
 ];
 
-export function HeroTerminal({
-  siteUrl,
-  defaultCliCommand,
-}: {
-  siteUrl: string;
-  defaultCliCommand: string;
-}) {
+export function HeroTerminal({ siteUrl }: { siteUrl: string }) {
   const [tab, setTab] = useState<TermTab>("skills");
   const [runner, setRunner] = useState<SkillRunner>("npx");
   const [mcpClient, setMcpClient] = useState<McpClient>("claude");
@@ -38,7 +32,7 @@ export function HeroTerminal({
   const skillCmd =
     runner === "curl"
       ? `mkdir -p ~/.claude/skills/stashcube && curl -fsSL ${base}/SKILL.md -o ~/.claude/skills/stashcube/SKILL.md`
-      : rewriteRunner(defaultCliCommand, runner);
+      : rewriteRunner(`npx skills add ${base}`, runner);
 
   const mcpCommands: Record<McpClient, string> = {
     claude: `claude mcp add --transport http stashcube ${base}/mcp`,
@@ -47,7 +41,7 @@ export function HeroTerminal({
     url: `${base}/mcp`,
   };
 
-  const aiPrompt = `Read ${base}/SKILL.md, find website references for my project, and pick the best starter pack.`;
+  const aiPrompt = `Read ${base}/SKILL.md and use Stashcube to recommend skills for my task, find web inspiration, or pick UI components.`;
 
   const activeCommand = tab === "skills" ? skillCmd : tab === "mcp" ? mcpCommands[mcpClient] : aiPrompt;
   const preview = activeCommand.replace(/\s+/g, " ").trim();
@@ -68,7 +62,7 @@ export function HeroTerminal({
               aria-selected={tab === "skills"}
               onClick={() => setTab("skills")}
             >
-              Skills
+              Skill
             </button>
             <button
               type="button"
@@ -130,8 +124,8 @@ export function HeroTerminal({
 
       <p className="hero-term-foot label">
         Works with Claude Code, Cursor, Codex and Antigravity ·{" "}
-        <Link href="/packs" className="hero-term-link">
-          See all starter packs →
+        <Link href="/agents" className="hero-term-link">
+          Full MCP &amp; skill setup →
         </Link>
       </p>
     </div>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
-import { PixelTexture } from "@/components/PixelTexture";
+import { SubpageShader } from "@/components/SubpageShader";
 import { TopNav } from "@/components/TopNav";
 import { STUDIO_URL } from "@/components/DeanStudioLink";
 import { groupsWithCategories, itemsInCategory, totalCount } from "@/lib/content";
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="shell">
           <TopNav groups={groups} packCount={packTotal} skillCount={skillTotal} />
           <main className="page-main">
-            <PixelTexture />
+            <SubpageShader />
             {children}
           </main>
           <Footer />

@@ -70,6 +70,11 @@ const ENDPOINTS = [
   },
   {
     method: "GET",
+    path: "/.well-known/skills/index.json",
+    summary: "Well-known skills discovery manifest powering npx skills add https://stashcube.dev.",
+  },
+  {
+    method: "GET",
     path: "/.well-known/agent-skills/index.json",
     summary: "Well-known agent skills discovery index with SHA-256 digest.",
   },
@@ -112,9 +117,9 @@ const EXAMPLE_PROMPTS = [
       "Search Stashcube inspiration similar to active-theory for a 3D WebGPU portfolio, check the screenshots, and list matching 3D libraries.",
   },
   {
-    title: "Set up a starter pack",
+    title: "Find UI libraries and tools",
     prompt:
-      "Fetch Stashcube's seo pack, check what each skill does, and install the ones that fit this repo.",
+      "Use Stashcube to recommend UI component libraries, icons and motion tools for a SaaS dashboard.",
   },
 ];
 

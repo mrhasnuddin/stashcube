@@ -139,13 +139,10 @@ export default function Home() {
           Tools, skills &amp; inspo for <span style={{ color: "var(--color-primary)" }}>AI-native builders.</span>
         </h1>
         <p className="hero-sub">
-          Install curated agent skill packs in one command, inspect real website references via MCP, or browse the stash.
+          Connect Stashcube to your AI agent via Skill or MCP to recommend skills, pull web inspiration, and find UI libraries.
         </p>
 
-        <HeroTerminal
-          siteUrl={SITE_URL}
-          defaultCliCommand={featured[0]?.cliCommand ?? "npx skills add nutlope/hallmark -g"}
-        />
+        <HeroTerminal siteUrl={SITE_URL} />
 
         <div className="hero-actions">
           <Link className="btn p" href="/c/ui">
