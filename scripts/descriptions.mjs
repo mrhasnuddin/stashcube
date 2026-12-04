@@ -272,4 +272,5 @@ export const descriptions = {
   'ascii-rest': '242 dependency-free animated ASCII art pieces in TypeScript for React, Next.js, Astro, or HTML, with a banner maker, image-to-ASCII tool, and agent skill.',
   'scrolltide-ai-studio': 'Free Claude skill for scroll-driven websites — scroll films, layered parallax, and self-drawing paths — built from real Scrolltide source with scroll checkpoint verification.',
   'bezier-type': 'Live browser type design and self-correcting Bezier studio with Brush Studio, Google Font sculpting, curvature analysis, extrema snapping, and SVG/PNG export.',
+  'bento-ui-motion-grid': 'Free agent skill for building silent, 120fps animated bento grids of product UI cards rendered frame-by-frame in HTML with a 60fps X export.',
 };
