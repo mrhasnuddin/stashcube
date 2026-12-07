@@ -520,6 +520,11 @@
         "text": "Bento UI Motion Grid in Agent Skills, under Motion & Video (cross-listed in Frontend & UI and Motion)."
       },
       {
+        "type": "added",
+        "minor": true,
+        "text": "UI Peak in UI Components, under Animated libraries (cross-listed in Motion and Colors & Effects)."
+      },
+      {
         "type": "changed",
         "text": "Reorganized Agent Skills into domain-specific subcategories (Frontend & UI, Motion & Video, Logo & Brand, Backend & Systems, Clone & Reverse, Web3 & Crypto, Registries & Hubs). Dissolved the generic GitHub category into real functional topics across UI, Motion, 3D, and Skills."
       }

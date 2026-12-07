@@ -273,4 +273,5 @@ export const descriptions = {
   'scrolltide-ai-studio': 'Free Claude skill for scroll-driven websites — scroll films, layered parallax, and self-drawing paths — built from real Scrolltide source with scroll checkpoint verification.',
   'bezier-type': 'Live browser type design and self-correcting Bezier studio with Brush Studio, Google Font sculpting, curvature analysis, extrema snapping, and SVG/PNG export.',
   'bento-ui-motion-grid': 'Free agent skill for building silent, 120fps animated bento grids of product UI cards rendered frame-by-frame in HTML with a 60fps X export.',
+  'uipeak': 'UI components built on shaders, springs, and physics where every element moves, with copyable code by Harshil Acharya.',
 };

@@ -1,0 +1,32 @@
+{
+  "slug": "uipeak",
+  "title": "UI Peak",
+  "url": "https://uipeak.io/",
+  "description": "UI components built on shaders, springs, and physics where every element moves, with copyable code by Harshil Acharya.",
+  "category": "ui",
+  "subcategory": "animated-libraries",
+  "tags": [
+    "ui",
+    "components",
+    "shaders",
+    "springs",
+    "physics",
+    "motion",
+    "micro-interactions",
+    "interactive"
+  ],
+  "also": [
+    {
+      "category": "motion",
+      "subcategory": "ui-motion"
+    },
+    {
+      "category": "colors-effects",
+      "subcategory": "shaders-effects"
+    }
+  ],
+  "thumbnail": "/thumbs/uipeak.webp",
+  "addedAt": "2026-12-07T09:46:00.000Z",
+  "source": "manual",
+  "order": 288
+}
