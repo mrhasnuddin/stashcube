@@ -1,0 +1,33 @@
+{
+  "slug": "awesome-claude-video-skills",
+  "title": "Awesome Claude Video Skills",
+  "url": "https://github.com/zhuyansen/awesome-claude-video-skills",
+  "description": "Curated directory of 180+ open-source video, HyperFrames, Remotion, and motion-graphics skills for Claude Code and Codex, each security-graded and benchmarked.",
+  "category": "skills",
+  "subcategory": "registries",
+  "tags": [
+    "skills",
+    "registry",
+    "video",
+    "motion",
+    "remotion",
+    "hyperframes",
+    "claude-code",
+    "codex",
+    "open-source"
+  ],
+  "also": [
+    {
+      "category": "skills",
+      "subcategory": "motion"
+    },
+    {
+      "category": "motion",
+      "subcategory": "motion-skills"
+    }
+  ],
+  "thumbnail": "/thumbs/awesome-claude-video-skills.webp",
+  "addedAt": "2026-12-14T07:06:00.000Z",
+  "source": "manual",
+  "order": 289
+}
