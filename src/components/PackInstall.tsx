@@ -1,83 +1,64 @@
 "use client";
 
 import { useState } from "react";
+import { packInstallCaption } from "@/lib/install-commands";
 import { rewriteRunner, type PackageRunner } from "@/lib/runner";
-import { CopyButton } from "./CopyButton";
-
-type Mode = "cli" | "prompt" | "commands";
+import { CommandLine } from "./CommandLine";
+import { Tabs } from "./Tabs";
 
 const RUNNERS: PackageRunner[] = ["npx", "pnpm", "bunx"];
 
+function PackCommands({ commands, caption }: { commands: string[]; caption: string }) {
+  const [runner, setRunner] = useState<PackageRunner>("npx");
+  return (
+    <>
+      <div className="agent-install-options" role="group" aria-label="Package runner">
+        {RUNNERS.map((r) => (
+          <button key={r} type="button" className="runner-pill" aria-pressed={runner === r} onClick={() => setRunner(r)}>
+            {r}
+          </button>
+        ))}
+      </div>
+      <p className="install-helper">{caption}</p>
+      {commands.map((c) => {
+        const command = rewriteRunner(c, runner);
+        return <CommandLine key={command} context="terminal" command={command} showContext={false} />;
+      })}
+    </>
+  );
+}
+
+/** How to install one pack: its commands, one copy button each, or a prompt for an AI agent. */
 export function PackInstall({
-  cliCommand,
-  commandsBlock,
+  commands,
+  skillCount,
   agentPrompt,
 }: {
-  cliCommand: string | null;
-  commandsBlock: string;
+  commands: string[];
+  skillCount: number;
   agentPrompt: string;
 }) {
-  const [mode, setMode] = useState<Mode>(cliCommand ? "cli" : "prompt");
-  const [runner, setRunner] = useState<PackageRunner>("npx");
-
-  const activeText =
-    mode === "cli" && cliCommand
-      ? rewriteRunner(cliCommand, runner)
-      : mode === "commands"
-        ? commandsBlock
-        : agentPrompt;
-
-  const previewText = activeText.replace(/\s+/g, " ").trim();
-
+  const caption = packInstallCaption(commands.length, skillCount);
+  if (!commands.length) {
+    return (
+      <div className="pack-install">
+        <CommandLine context="agent-chat" command={agentPrompt} caption={caption} />
+      </div>
+    );
+  }
   return (
     <div className="pack-install">
-      <div className="pack-install-head">
-        <div className="pack-tabs" role="tablist" aria-label="Install format">
-          {cliCommand ? (
-            <>
-              <button type="button" role="tab" aria-selected={mode === "cli"} onClick={() => setMode("cli")}>
-                CLI
-              </button>
-              <button type="button" role="tab" aria-selected={mode === "prompt"} onClick={() => setMode("prompt")}>
-                Agent Prompt
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" role="tab" aria-selected={mode === "prompt"} onClick={() => setMode("prompt")}>
-                Agent Prompt
-              </button>
-              <button type="button" role="tab" aria-selected={mode === "commands"} onClick={() => setMode("commands")}>
-                Commands
-              </button>
-            </>
-          )}
-        </div>
-        {mode === "cli" && cliCommand ? (
-          <div className="pack-runners" role="group" aria-label="Package runner">
-            {RUNNERS.map((r) => (
-              <button
-                key={r}
-                type="button"
-                className="runner-pill"
-                aria-pressed={runner === r}
-                onClick={() => setRunner(r)}
-              >
-                {r}
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
-      <div className="install pack-cmd">
-        <span className="pack-cmd-prompt" aria-hidden="true">
-          {mode === "prompt" ? ">" : "$"}
-        </span>
-        <code className="pack-cmd-code" title={activeText}>
-          {previewText}
-        </code>
-        <CopyButton text={activeText} label="Copy" />
-      </div>
+      <Tabs
+        label="Install format"
+        tabs={[
+          { id: "terminal", label: "Terminal", panel: <PackCommands commands={commands} caption={caption} /> },
+          {
+            id: "prompt",
+            label: "Agent prompt",
+            panel: <CommandLine context="agent-chat" command={agentPrompt} caption="Paste into your AI agent's chat." />,
+          },
+        ]}
+      />
     </div>
   );
 }

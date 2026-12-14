@@ -4,14 +4,17 @@ export type PackTheme = {
 };
 
 const DEFAULT_THEME: PackTheme = {
-  ramp: ["#1B2706", "#4A6D0A", "#95D914"],
+  ramp: ["#171626", "#4F4B7A", "#C7C2FF"],
   seed: 7,
 };
+
+// Packs that always use the site's own Opal colours, whatever their hash says.
+const OPAL_PACKS = new Set(["web-design-landing"]);
 
 // Each pack takes a ramp from its category's family, chosen by slug hash.
 const CATEGORY_RAMPS: Record<string, PackTheme["ramp"][]> = {
   "web-design-build": [
-    ["#1B2706", "#4A6D0A", "#95D914"],
+    ["#171626", "#4F4B7A", "#C7C2FF"],
     ["#082419", "#166544", "#34D399"],
     ["#062129", "#0F5C6E", "#38BDF8"],
   ],
@@ -40,5 +43,5 @@ export function packThemeFor(slug: string, category?: string): PackTheme {
   const ramps = category ? CATEGORY_RAMPS[category] : undefined;
   if (!ramps) return DEFAULT_THEME;
   const h = hash(slug);
-  return { ramp: ramps[h % ramps.length], seed: h % 97 };
+  return { ramp: OPAL_PACKS.has(slug) ? DEFAULT_THEME.ramp : ramps[h % ramps.length], seed: h % 97 };
 }

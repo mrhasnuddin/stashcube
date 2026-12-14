@@ -38,6 +38,12 @@ export type Item = {
   notes?: string;
   /** Commands to install it (skills, plugins), shown with a copy button */
   install?: string[];
+  /** "either": the install lines are choices, pick one. Without it, they are steps to run in order. */
+  installMode?: "either";
+  /** One heading per install line, when the line itself does not say enough. Neighbours with the same heading stay together. */
+  installLabels?: string[];
+  /** Extra help shown under the install lines */
+  installNote?: string;
   visual?: VisualMeta;
   addedAt: string;
   source?: string;

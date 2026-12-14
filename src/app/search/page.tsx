@@ -12,8 +12,7 @@ export default function SearchPage() {
     <>
       <PageHeader trail={[{ label: "Search" }]} hideSearch />
       <div className="page-head">
-        <span className="label">Search</span>
-        <h1>Find a link</h1>
+        <h1 className="page-title">Find a link</h1>
       </div>
       <Suspense fallback={<p className="label">Loading…</p>}>
         <SearchResults items={allItems()} />

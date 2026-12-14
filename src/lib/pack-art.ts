@@ -107,6 +107,23 @@ function stage(c: Ctx) {
 
 const MOTIFS: Record<string, Motif> = {
   // ---------- Web Design & Build ----------
+  "web-design-landing"(c) {
+    // A landing page in a browser window: top bar, headline, button, hero picture, three feature cards.
+    c.translate(0, 7); // Wide cards crop the top 10 units.
+    tile(c, 36, 8, 88, 58, 4, 0.22);
+    boxLine(c, 36, 8, 88, 58, 4, T2, 1.8);
+    box(c, 37, 9, 86, 7, 3, T2);
+    [42, 47, 52].forEach((x) => dot(c, x, 12.5, 1.5, T3));
+    box(c, 43, 22, 34, 4.5, 1, T3);
+    box(c, 43, 29, 26, 4.5, 1, T3);
+    box(c, 43, 37, 18, 6, 2, T2);
+    box(c, 84, 21, 33, 23, 2, T2);
+    poly(c, [[86, 42], [96, 30], [103, 37], [108, 32], [115, 42]], T3);
+    dot(c, 109, 26, 2.4, T3);
+    [43, 69, 95].forEach((x) => box(c, x, 49, 22, 12, 2, T2 * 0.8));
+    sparkle(c, 130, 14, 6, T3);
+    sparkle(c, 28, 50, 3.5, T2);
+  },
   seo(c) {
     [
       [50, 18],

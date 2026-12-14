@@ -1,33 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { copyText } from "@/lib/copy-text";
 import { PixelCells } from "./PixelCells";
 import { PixelCheck } from "./pixel";
 
 type State = "idle" | "busy" | "done";
-
-// Clipboard API first; a hidden textarea and execCommand as the fallback (older browsers, or a page without clipboard permission).
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch {
-      ok = false;
-    }
-    ta.remove();
-    return ok;
-  }
-}
 
 /*
  * Copy CTA (a link, or an install command), a secondary action by default (outlined, no pixel cells). The process state lives inside the button: idle, busy and done labels share one grid cell, so the

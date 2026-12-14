@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ItemView } from "@/lib/content";
+import { plural } from "@/lib/plural";
 import { LazyThumb } from "./LazyThumb";
 import { NewBadge } from "./NewBadge";
 import { PixelArrow, PixelPlaceholder, PopCube } from "./pixel";
@@ -43,26 +44,40 @@ export function ItemTile({ item, priority = false }: { item: ItemView; priority?
   );
 }
 
-export function CategoryTile({ slug, name, group, description, count }: { slug: string; name: string; group: string; description: string; count: number }) {
+/** compact: no description, for the category grid on the home page. */
+export function CategoryTile({
+  slug,
+  name,
+  group,
+  description,
+  count,
+  variant = "full",
+}: {
+  slug: string;
+  name: string;
+  group: string;
+  description: string;
+  count: number;
+  variant?: "full" | "compact";
+}) {
+  const compact = variant === "compact";
   return (
     <div className="cell">
       <span className="pop">
         <PopCube />
       </span>
-      <Link className="tile cat" href={`/c/${slug}`}>
+      <Link className={compact ? "tile cat compact" : "tile cat"} href={`/c/${slug}`}>
         <i className="c" />
         <i className="c" />
         <i className="c" />
         <i className="c" />
         <div className="cat-body">
           <span className="label">{group}</span>
-          <h3>{name}</h3>
-          <p>{description}</p>
+          <h3 className="card-title">{name}</h3>
+          {compact ? null : <p>{description}</p>}
         </div>
         <div className="cap">
-          <span className="mono-count">
-            {count} {count === 1 ? "link" : "links"}
-          </span>
+          <span className="mono-count">{plural(count, "link")}</span>
           <PixelArrow />
         </div>
       </Link>

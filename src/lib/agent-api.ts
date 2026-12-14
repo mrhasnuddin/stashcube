@@ -7,7 +7,9 @@ import {
   totalCount,
   type ItemView,
 } from "./content";
-import { allPacks, featuredPacks, packCount, type PackView } from "./packs";
+import { installMarkdown } from "./install-commands";
+import { allPacks, hasAlternatives, packCount, type PackView } from "./packs";
+import { plural } from "./plural";
 import { SITE_NAME, SITE_URL, STUDIO_NAME } from "./site";
 
 const CORS_HEADERS: Record<string, string> = {
@@ -49,7 +51,15 @@ export function serializeItem(item: ItemView) {
     tags: item.tags,
     description: item.description,
     ...(item.pricing ? { pricing: item.pricing } : {}),
-    ...(item.install?.length ? { install: item.install } : {}),
+    ...(item.install?.length
+      ? {
+          install: item.install,
+          // "steps": run every line in order. "either": the lines are choices, pick one.
+          installMode: item.installMode ?? "steps",
+          ...(item.installLabels ? { installLabels: item.installLabels } : {}),
+          ...(item.installNote ? { installNote: item.installNote } : {}),
+        }
+      : {}),
     ...(item.visual ? { visual: item.visual } : {}),
   };
 }
@@ -67,12 +77,13 @@ export function serializePack(pack: PackView) {
     ...(pack.credit ? { credit: pack.credit } : {}),
     stashcubeUrl: absUrl(`/packs/${pack.slug}`),
     apiUrl: absUrl(`/api/packs/${pack.slug}`),
+    commands: pack.commands,
     cliCommand: pack.cliCommand,
     commandsBlock: pack.commandsBlock,
     agentPrompt: pack.agentPrompt,
     skills: pack.skills.map(serializeItem),
     inlineSkills: pack.inlineSkills,
-    alternatives: pack.alternatives.map(serializeItem),
+    ...(hasAlternatives() ? { alternatives: pack.alternatives.map(serializeItem) } : {}),
     tools: pack.tools.map(serializeItem),
     inspirations: pack.inspirations.map(serializeItem),
   };
@@ -143,17 +154,41 @@ export function getFacets() {
       title: p.title,
       audience: p.audience,
       skillCount: p.skillCount,
-      hasCli: p.cliCommand !== null,
+      hasCli: p.commands.length > 0,
     })),
   };
 }
 
+// Small words that say nothing about the topic. As search terms they match almost every link.
+const STOPWORDS = new Set(
+  "a an and are as at be by for from i in into is it my of on or our that the their this to we with you your".split(" "),
+);
+
 function tokenize(q?: string): string[] {
-  return (q ?? "")
-    .toLowerCase()
-    .split(/\s+/)
-    .map((t) => t.trim())
-    .filter(Boolean);
+  const words = (q ?? "").toLowerCase().split(/[\s,;:!?"()]+/).filter(Boolean);
+  const useful = words.filter((w) => !STOPWORDS.has(w));
+  return useful.length ? useful : words;
+}
+
+// Words that fit nearly every goal, so on their own they never justify recommending a pack.
+const GENERIC_WORDS = new Set(
+  (
+    "ai agent app best brand build business clean code company content create dark design designer developer end feature " +
+    "form free frontend get good help home idea landing light like look make modern need new nice one online page pack " +
+    "personal project screen section simple site skill some startup style text theme tool type use user visual want web " +
+    "website work"
+  ).split(" "),
+);
+
+const SCREEN_WORDS = new Set("app dashboard landing page portfolio shop site store ui website".split(" "));
+const MOTION_WORDS = new Set("ad animation clip film motion reel short video".split(" "));
+const VIDEO_WORDS = new Set("ad clip film reel short video".split(" "));
+
+/** Whole words, lower case, without a plural "s", so "audits" and "audit" are the same word. */
+function wordsOf(text: string): string[] {
+  return (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).map((w) =>
+    /^animat(e|ed|ing|ions?)$/.test(w) ? "animation" : /[^s]s$/.test(w) && w.length > 2 ? w.slice(0, -1) : w,
+  );
 }
 
 function packSummaryItem(p: PackView) {
@@ -163,45 +198,71 @@ function packSummaryItem(p: PackView) {
     title: p.title,
     audience: p.audience,
     summary: p.summary,
+    commands: p.commands,
     cliCommand: p.cliCommand,
     stashcubeUrl: absUrl(`/packs/${p.slug}`),
     apiUrl: absUrl(`/api/packs/${p.slug}`),
   };
 }
 
-export function matchPacks(matchedItems: ItemView[], queryTokens: string[], industry?: string) {
+/**
+ * Packs that fit the goal, best first, two at most. A pack needs at least one meaningful whole word from the goal in its
+ * title, summary, audience or skills, or one of its `keywords` phrases in the goal ("landing page" is made of words too
+ * common to count alone). Nothing fits: an empty list, never a filler pack.
+ */
+export function matchPacks(matchedItems: ItemView[], goal: string, industry?: string) {
   const matchedSlugs = new Set(matchedItems.map((i) => i.slug));
-  const tokens = [...queryTokens, ...(industry ? tokenize(industry.replace(/-/g, " ")) : [])];
+  const goalWords = [...new Set(wordsOf(`${goal} ${industry ?? ""}`))];
+  const words = goalWords.filter((w) => !STOPWORDS.has(w) && !GENERIC_WORDS.has(w));
+  const goalText = ` ${wordsOf(`${goal} ${industry ?? ""}`).join(" ")} `;
+  const forScreen = goalWords.some((w) => SCREEN_WORDS.has(w));
+  const forMotion = goalWords.some((w) => MOTION_WORDS.has(w));
+  const forVideo = goalWords.some((w) => VIDEO_WORDS.has(w));
 
   const scored = allPacks()
     .map((pack) => {
-      let score = 0;
-      const packItems = [...pack.inspirations, ...pack.tools, ...pack.skills];
-      for (const item of packItems) {
-        if (matchedSlugs.has(item.slug)) score += 5;
-      }
+      const title = new Set(wordsOf(`${pack.slug} ${pack.title}`));
+      const skills = new Set(
+        wordsOf([...pack.inlineSkills.map((s) => s.name), ...pack.skills.flatMap((s) => [s.title, ...s.tags])].join(" ")),
+      );
+      const about = new Set(wordsOf(`${pack.summary} ${pack.audience}`));
 
-      const haystack = [
-        pack.slug,
-        pack.title,
-        pack.summary,
-        pack.audience,
-        ...packItems.flatMap((i) => [i.title, ...i.tags]),
-        ...pack.inlineSkills.flatMap((s) => [s.name, s.description]),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      for (const tok of tokens) {
-        if (haystack.includes(tok)) score += 2;
+      let hits = 0;
+      let fit = 0;
+      let named = false;
+      for (const w of words) {
+        const points = title.has(w) ? 5 : skills.has(w) ? 3 : about.has(w) ? 2 : 0;
+        if (points) hits += 1;
+        if (points > 2) named = true;
+        fit += points;
       }
-      return { pack, score };
+      // A video for a landing page is a video goal, so phrases do not count there.
+      const phrases = forVideo
+        ? 0
+        : pack.keywords.filter((k) => goalText.includes(` ${wordsOf(k).join(" ")} `)).length;
+      if (phrases) {
+        hits += phrases;
+        fit += phrases * 4; // Below a title match (5), so "SEO for my landing page" still gives SEO.
+        named = true;
+      }
+      // A pack that makes videos does not fit a page or app goal, and needs a match by name when the goal never mentions motion.
+      const makesVideo = [title, skills, about].some((set) => set.has("video"));
+      if (makesVideo && !forMotion && (forScreen || !named)) hits = 0;
+
+      // These only order packs that fit equally well.
+      let tie = [...pack.inspirations, ...pack.tools].filter((i) => matchedSlugs.has(i.slug)).length;
+      if (title.has("web") && (forScreen || goalWords.includes("web"))) tie += 10;
+      return { pack, hits, fit, tie };
     })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score);
+    .filter((x) => x.hits > 0);
 
-  const chosen = scored.length > 0 ? scored.slice(0, 2).map((x) => x.pack) : featuredPacks().slice(0, 2);
-  return chosen.map(packSummaryItem);
+  const bestHits = Math.max(0, ...scored.map((x) => x.hits));
+  const bestFit = Math.max(0, ...scored.filter((x) => x.hits === bestHits).map((x) => x.fit));
+  return scored
+    .filter((x) => x.hits === bestHits && x.fit === bestFit)
+    .sort((x, y) => y.tie - x.tie)
+    .slice(0, 2)
+    .map((x) => packSummaryItem(x.pack));
 }
 
 export type InspoQuery = {
@@ -274,7 +335,7 @@ export function searchInspo(params: InspoQuery) {
       count: sliced.length,
       totalMatched: ranked.length,
       items: sliced.map(serializeItem),
-      recommendedPacks: matchPacks([anchor, ...sliced], anchor.tags, anchor.subcategory),
+      recommendedPacks: matchPacks([anchor, ...sliced], anchor.tags.join(" "), anchor.subcategory),
     };
   }
 
@@ -369,7 +430,7 @@ export function searchInspo(params: InspoQuery) {
     count: sliced.length,
     totalMatched: ranked.length,
     items: sliced.map(serializeItem),
-    recommendedPacks: matchPacks(sliced, tokens, params.industry),
+    recommendedPacks: matchPacks(sliced, params.q ?? "", params.industry),
   };
 }
 
@@ -453,8 +514,10 @@ export function searchCatalog(params: CatalogQuery) {
   };
 }
 
+export const NO_PACK_MESSAGE =
+  "No starter pack is a close match. Use stashcube_search_stash or stashcube_list_facets to look further. Do not install a pack for this goal.";
+
 export function recommendSetup(params: { goal: string; industry?: string; theme?: string }) {
-  const tokens = tokenize(params.goal);
   const inspo = searchInspo({
     q: params.goal,
     industry: params.industry,
@@ -467,7 +530,7 @@ export function recommendSetup(params: { goal: string; industry?: string; theme?
     .map((x) => inspoPool.find((item) => item.slug === x.slug))
     .filter((x): x is ItemView => Boolean(x));
 
-  const matchedSummaries = matchPacks(matchedViews, tokens, params.industry);
+  const matchedSummaries = matchPacks(matchedViews, params.goal, params.industry);
   const recommendedPacks = matchedSummaries
     .map((summary) => getPackBySlug(summary.slug))
     .filter((p): p is NonNullable<ReturnType<typeof getPackBySlug>> => Boolean(p));
@@ -479,6 +542,7 @@ export function recommendSetup(params: { goal: string; industry?: string; theme?
   return {
     goal: params.goal,
     recommendedPacks,
+    ...(recommendedPacks.length ? {} : { message: NO_PACK_MESSAGE }),
     inspirations: inspo.items,
     companionLibraries: companionLibraries.slice(0, 4),
   };
@@ -509,7 +573,7 @@ export function renderLlmsTxt(): string {
     ``,
     `- \`GET ${absUrl("/.well-known/api-catalog")}\`: RFC 9727 API catalog (\`application/linkset+json\`).`,
     `- \`GET ${absUrl("/api/facets")}\`: Categories, website industries, top tags, visual filters and pack slugs.`,
-    `- \`GET ${absUrl("/api/packs")}\`: All ${packs.length} starter packs with skills, related alternatives, tools, site references and CLI commands.`,
+    `- \`GET ${absUrl("/api/packs")}\`: All ${packs.length} starter packs with skills, tools, site references and CLI commands.`,
     `- \`GET ${absUrl("/api/packs/{slug}")}\`: Single starter pack by slug.`,
     `- \`GET ${absUrl("/api/inspo?q=&industry=&tag=&theme=&aesthetic=&layout=&motion=&includeGalleries=true&similarTo=&limit=10")}\`: Search website references with thumbnail URLs and matching starter packs.`,
     `- \`GET ${absUrl("/api/search?q=&category=&subcategory=&tag=&hasInstall=true&limit=20")}\`: Search all ${totalCount()} links across UI, 3D, icons, fonts, motion, shaders and skills.`,
@@ -517,13 +581,14 @@ export function renderLlmsTxt(): string {
     `## Starter packs`,
     ``,
     ...packs.map(
-      (p) => `- [${p.title}](${absUrl(`/api/packs/${p.slug}`)}): ${p.summary} (${p.skillCount} skills, ${p.alternatives.length} alternatives)`,
+      (p) =>
+        `- [${p.title}](${absUrl(`/api/packs/${p.slug}`)}): ${p.summary} (${plural(p.skillCount, "skill")}${p.alternatives.length ? `, ${plural(p.alternatives.length, "alternative")}` : ""})`,
     ),
     ``,
     `## Categories`,
     ``,
     ...categories.map(
-      (c) => `- [${c.name}](${absUrl(`/c/${c.slug}`)}): ${c.description} (${c.count} links)`,
+      (c) => `- [${c.name}](${absUrl(`/c/${c.slug}`)}): ${c.description} (${plural(c.count, "link")})`,
     ),
     ``,
   ].join("\n");
@@ -560,8 +625,10 @@ export function renderLlmsFullTxt(): string {
       `- Audience: ${p.audience}`,
       `- Summary: ${p.summary}`,
       `- Page: ${absUrl(`/packs/${p.slug}`)}`,
-      ...(p.cliCommand ? [`- CLI: \`${p.cliCommand}\``] : []),
-      `- Core skills: ${[
+      ...(p.commands.length > 1
+        ? [`- CLI (run one at a time):`, ...p.commands.map((c) => `  - \`${c}\``)]
+        : p.commands.map((c) => `- CLI: \`${c}\``)),
+      `- Skills: ${[
         ...p.skills.map((s) => `[${s.title}](${absUrl(`/item/${s.slug}`)})`),
         ...p.inlineSkills.map((s) => `[${s.name}](${s.url})`),
       ].join(", ")}`,
@@ -576,15 +643,17 @@ export function renderLlmsFullTxt(): string {
 
   for (const cat of categories) {
     const catItems = itemsInCategory(cat.slug);
-    lines.push(`### ${cat.name} (\`${cat.slug}\` · ${catItems.length} links)`, `${cat.description}`, ``);
+    lines.push(`### ${cat.name} (\`${cat.slug}\` · ${plural(catItems.length, "link")})`, `${cat.description}`, ``);
     for (const item of catItems) {
       const metaParts = [
         item.url,
         `stashcube: ${absUrl(`/item/${item.slug}`)}`,
         ...(item.tags.length ? [`tags: ${item.tags.join(", ")}`] : []),
-        ...(item.install?.[0] ? [`install: \`${item.install[0]}\``] : []),
       ];
-      lines.push(`- **${item.title}** — ${item.description} (${metaParts.join(" | ")})`);
+      lines.push(
+        `- **${item.title}** — ${item.description} (${metaParts.join(" | ")})`,
+        ...installMarkdown(item).map((l) => `  ${l}`),
+      );
     }
     lines.push(``);
   }
@@ -681,6 +750,7 @@ export function renderApiCatalog() {
 
 export function renderSkillMd(): string {
   const packs = allPacks();
+  const hasAlts = hasAlternatives();
   const base = SITE_URL.replace(/\/$/, "");
 
   return [
@@ -696,10 +766,10 @@ export function renderSkillMd(): string {
     `## MCP tools (\`${base}/mcp\`)`,
     ``,
     `- \`stashcube_list_facets\`: Get exact industry, visual, category and pack slugs.`,
-    `- \`stashcube_recommend_setup\`: Match a project goal to a starter pack (core skills and alternatives), site references and companion libraries.`,
+    `- \`stashcube_recommend_setup\`: Suggest a starter pack when one fits, plus website references and companion libraries.`,
     `- \`stashcube_search_inspo\`: Filter website references by query, industry, theme, aesthetic, layout, motion or \`similarTo\`.`,
     `- \`stashcube_get_image\`: Load \`.webp\` homepage screenshots directly as image blocks.`,
-    `- \`stashcube_get_pack\`: Get install commands, alternatives and companion tools for one pack.`,
+    `- \`stashcube_get_pack\`: Get install commands, skills and companion tools for one pack.`,
     `- \`stashcube_search_stash\`: Search all ${totalCount()} links in the library.`,
     ``,
     `## Workflow`,
@@ -714,18 +784,18 @@ export function renderSkillMd(): string {
     `   - Color roles (background, surface, text, accent)`,
     `   - Spacing, borders, radius and motion`,
     `   - What to borrow from each reference, linking both \`stashcubeUrl\` and \`url\``,
-    `6. **Pick the matching pack and tools.** Call \`stashcube_recommend_setup\` or \`stashcube_get_pack\` (or \`GET ${base}/api/packs/<slug>\`). Check both core \`skills\` and \`alternatives\`, then install only what fits the project so you avoid redundant rules.`,
+    `6. **Pick the matching pack and tools.** Call \`stashcube_recommend_setup\` or \`stashcube_get_pack\` (or \`GET ${base}/api/packs/<slug>\`). Install only what fits the project. If no pack is recommended, do not install one.`,
     ``,
     `## Starter packs`,
     ``,
-    `| Pack | Title | Audience | Core skills | Alternatives |`,
-    `| --- | --- | --- | --- | --- |`,
+    `| Pack | Title | Audience | Skills |${hasAlts ? " Alternatives |" : ""}`,
+    `| --- | --- | --- | --- |${hasAlts ? " --- |" : ""}`,
     ...packs.map(
       (p) =>
-        `| \`${p.slug}\` | ${p.title} | ${p.audience} | ${[...p.skills.map((s) => s.slug), ...p.inlineSkills.map((s) => s.name)].map((n) => `\`${n}\``).join(", ")} | ${p.alternatives.length ? p.alternatives.map((a) => `\`${a.slug}\``).join(", ") : "-"} |`,
+        `| \`${p.slug}\` | ${p.title} | ${p.audience} | ${[...p.skills.map((s) => s.slug), ...p.inlineSkills.map((s) => s.name)].map((n) => `\`${n}\``).join(", ")} |${hasAlts ? ` ${p.alternatives.map((a) => `\`${a.slug}\``).join(", ") || "-"} |` : ""}`,
     ),
     ``,
-    `Fetch any pack via \`GET ${base}/api/packs/<slug>\` to read \`cliCommand\`, \`commandsBlock\`, \`agentPrompt\`, \`alternatives\`, \`tools\` and \`inspirations\`.`,
+    `Fetch any pack via \`GET ${base}/api/packs/<slug>\` to read \`cliCommand\`, \`commandsBlock\`, \`agentPrompt\`,${hasAlts ? " \`alternatives\`," : ""} \`tools\` and \`inspirations\`.`,
     ``,
   ].join("\n");
 }

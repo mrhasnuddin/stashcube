@@ -20,6 +20,7 @@
     "curl -fsSL https://raea.io/install | sh",
     "irm https://raea.io/install.ps1 | iex"
   ],
+  "installMode": "either",
   "also": [
     {
       "category": "skills",

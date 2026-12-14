@@ -15,6 +15,7 @@
     "git clone https://github.com/Leonxlnx/earshot.git",
     "claude mcp add earshot -- /path/to/earshot/.venv/bin/python -m earshot mcp"
   ],
+  "installNote": "Replace /path/to/earshot with the folder you cloned. Set up its .venv first (see the repo).",
   "thumbnail": "/thumbs/earshot.webp",
   "addedAt": "2026-10-19T16:13:11.589Z",
   "source": "manual",

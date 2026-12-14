@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AgentSetup, McpSetup } from "@/components/AgentSetup";
+import { AgentInstall } from "@/components/AgentInstall";
 import { CopyButton } from "@/components/CopyButton";
 import { PageHeader } from "@/components/PageHeader";
 import { absUrl } from "@/lib/agent-api";
@@ -9,7 +9,8 @@ import { pageMeta, safeJsonLd, SITE_URL, STUDIO_NAME } from "@/lib/site";
 import { STUDIO_URL } from "@/components/DeanStudioLink";
 
 export const metadata: Metadata = pageMeta({
-  title: "MCP and agents",
+  title: "Connect your agent: Stashcube MCP and SKILL.md",
+  absoluteTitle: true,
   description:
     "Connect coding agents to Stashcube via the Streamable HTTP MCP server, SKILL.md, llms.txt and public JSON routes.",
   path: "/agents",
@@ -18,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 const MCP_TOOLS = [
   {
     name: "stashcube_recommend_setup",
-    summary: "Matches a project goal to a starter pack (core skills and alternatives), site references and libraries.",
+    summary: "Suggests a starter pack when one fits, plus website references and libraries.",
   },
   {
     name: "stashcube_search_inspo",
@@ -30,7 +31,7 @@ const MCP_TOOLS = [
   },
   {
     name: "stashcube_get_pack",
-    summary: "Returns CLI commands, agent prompt, core skills, alternatives and companion tools for any pack.",
+    summary: "Returns install commands, an agent prompt, skills and companion tools for a pack.",
   },
   {
     name: "stashcube_list_facets",
@@ -71,7 +72,7 @@ const ENDPOINTS = [
   {
     method: "GET",
     path: "/.well-known/skills/index.json",
-    summary: "Well-known skills discovery manifest powering npx skills add https://stashcube.dev.",
+    summary: `Well-known skills discovery manifest powering npx skills add ${SITE_URL}.`,
   },
   {
     method: "GET",
@@ -91,7 +92,7 @@ const ENDPOINTS = [
   {
     method: "GET",
     path: "/api/packs",
-    summary: "All starter packs with skills, alternatives, companion tools, site references and CLI commands.",
+    summary: "All starter packs with skills, companion tools, site references and install commands.",
   },
   {
     method: "GET",
@@ -107,9 +108,9 @@ const ENDPOINTS = [
 
 const EXAMPLE_PROMPTS = [
   {
-    title: "Recommend skills and web inspo",
+    title: "Find website references",
     prompt:
-      "Use Stashcube MCP to suggest a setup for a dark AI devtool landing page, check the top 3 site screenshots, and tell me which skills to install.",
+      "Use Stashcube to find website references for a dark AI devtool landing page, look at the top 3 screenshots, and list UI libraries that fit.",
   },
   {
     title: "Find similar references",
@@ -131,7 +132,7 @@ export default function AgentsPage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "MCP and agents", item: `${SITE_URL}/agents` },
+          { "@type": "ListItem", position: 2, name: "Connect your agent", item: `${SITE_URL}/agents` },
         ],
       },
       {
@@ -153,31 +154,30 @@ export default function AgentsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <PageHeader trail={[{ label: "MCP and agents" }]} />
+      <PageHeader trail={[{ label: "Connect your agent" }]} />
       <div className="page-head">
-        <span className="label">MCP and agents</span>
-        <h1>Connect your agent</h1>
+        <h1 className="page-title">Connect your agent</h1>
         <p>
           No account or API key needed. Point your agent at our MCP endpoint, drop in <code>SKILL.md</code>, or read the JSON routes directly. Everything stays in sync with all{" "}
           {totalCount()} links and {packCount()} packs.
         </p>
       </div>
 
-      <section>
-        <span className="label">1 · Remote MCP</span>
-        <div className="agent-panel">
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <div className="agent-mcp-head">
-            <span className="badge">LIVE</span>
-            <code>{absUrl("/mcp")}</code>
-          </div>
-          <p className="agent-panel-copy">
-            Connect once so your agent can inspect website screenshots, choose between core and alternative skills, and pull exact install commands.
-          </p>
-          <McpSetup siteUrl={SITE_URL} />
+      <AgentInstall
+        mode="full"
+        siteUrl={SITE_URL}
+        mcpIntro={
+          <>
+            <div className="agent-mcp-head">
+              <span className="badge">LIVE</span>
+              <code>{absUrl("/mcp")}</code>
+            </div>
+            <p className="agent-panel-copy">
+              Connect once so your agent can look at website screenshots, pick a starter pack and get exact install commands.
+            </p>
+          </>
+        }
+        mcpExtra={
           <div className="mcp-tools-grid">
             {MCP_TOOLS.map((t) => (
               <div key={t.name} className="mcp-tool-item">
@@ -186,20 +186,13 @@ export default function AgentsPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section>
-        <span className="label">2 · SKILL.md</span>
-        <div className="agent-panel">
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
+        }
+        skillIntro={
           <p className="agent-panel-copy">
             Save <code>SKILL.md</code> to your agent&apos;s skills folder so it checks site references and matching packs before writing UI code.
           </p>
-          <AgentSetup siteUrl={SITE_URL} />
+        }
+        skillExtra={
           <div className="agent-panel-links">
             <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">
               View raw /SKILL.md →
@@ -211,11 +204,13 @@ export default function AgentsPage() {
               View /llms-full.txt →
             </a>
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <section>
-        <span className="label">3 · Endpoints</span>
+      <section aria-labelledby="endpoints">
+        <h2 id="endpoints" className="agent-title">
+          Endpoints
+        </h2>
         <ul className="endpoint-list">
           {ENDPOINTS.map((ep) => {
             const fullUrl = absUrl(ep.path);
@@ -233,8 +228,10 @@ export default function AgentsPage() {
         </ul>
       </section>
 
-      <section>
-        <span className="label">4 · Example prompts</span>
+      <section aria-labelledby="example-prompts">
+        <h2 id="example-prompts" className="agent-title">
+          Example prompts
+        </h2>
         <div className="prompt-grid">
           {EXAMPLE_PROMPTS.map((ex) => (
             <article key={ex.title} className="prompt-card">
@@ -242,7 +239,7 @@ export default function AgentsPage() {
               <i className="c" aria-hidden="true" />
               <i className="c" aria-hidden="true" />
               <i className="c" aria-hidden="true" />
-              <h2>{ex.title}</h2>
+              <h3 className="card-title">{ex.title}</h3>
               <p>{ex.prompt}</p>
               <div className="prompt-card-foot">
                 <CopyButton text={ex.prompt} label="Copy prompt" />

@@ -1,11 +1,12 @@
 import rawPacks from "../../content/packs.json";
 import { getItem, type ItemView } from "./content";
+import { installMarkdown } from "./install-commands";
 
 export const PACK_CATEGORIES = [
   {
     slug: "web-design-build",
     title: "Web Design & Build",
-    summary: "Rank in Google, get cited by AI search, and make your site readable for agents.",
+    summary: "Design your site, rank in Google, get cited by AI search, and make your site readable for agents.",
   },
   {
     slug: "motion-graphics",
@@ -41,6 +42,8 @@ export type PackDef = {
   alternatives?: string[];
   tools: string[];
   inspirations: string[];
+  /** Phrases from a goal that mean this pack, such as "landing page". Agents match on them; pages never show them. */
+  keywords?: string[];
 };
 
 export type PackView = {
@@ -58,7 +61,10 @@ export type PackView = {
   alternatives: ItemView[];
   tools: ItemView[];
   inspirations: ItemView[];
-  /** Non-null only when the whole pack installs with shell-safe CLI commands. */
+  keywords: string[];
+  /** Terminal commands that install the whole pack, one per entry. Empty when the pack needs the agent prompt. */
+  commands: string[];
+  /** The same commands as text, one per line; null when there are none. */
   cliCommand: string | null;
   /** Full multi-line commands reference for all skills in the pack. */
   commandsBlock: string;
@@ -72,10 +78,15 @@ export type CategoryView = {
   summary: string;
   packs: PackView[];
   skillCount: number;
+  /** Terminal commands for every pack in the category. Empty when one of them needs the agent prompt. */
+  commands: string[];
   cliCommand: string | null;
   commandsBlock: string;
   agentPrompt: string;
 };
+
+// One command per line and never "&&": it fails in Windows PowerShell, and the installer asks questions between commands.
+const asText = (commands: string[]) => (commands.length ? commands.join("\n") : null);
 
 function mustResolve(slugs: string[], packSlug: string): ItemView[] {
   return slugs.map((slug) => {
@@ -113,6 +124,12 @@ function buildCommandsBlock(skills: ItemView[]): string {
     .join("\n\n");
 }
 
+function promptLines(item: ItemView, suffix = ""): string[] {
+  const install = installMarkdown(item);
+  if (!install.length) return [`- ${item.title}: ${item.url}${suffix}`];
+  return [`- ${item.title}${suffix}`, ...install.map((l) => `  ${l}`)];
+}
+
 function buildAgentPrompt(
   def: PackDef,
   skills: ItemView[],
@@ -132,17 +149,15 @@ function buildAgentPrompt(
     );
   } else {
     lines.push(
-      `Install these core agent skills (adapt commands to my agent environment):`,
-      ...skills.map((s) => `- ${s.title}: ${(s.install?.length ? s.install : [s.url]).join(" ; ")}`),
+      `Install these agent skills (adapt commands to my agent environment):`,
+      ...skills.flatMap((s) => promptLines(s)),
     );
   }
   if (alternatives.length) {
     lines.push(
       ``,
       `Related alternatives (use if they fit better for a specific task):`,
-      ...alternatives.map(
-        (a) => `- ${a.title}: ${(a.install?.length ? a.install : [a.url]).join(" ; ")} (${a.description})`,
-      ),
+      ...alternatives.flatMap((a) => promptLines(a, ` (${a.description})`)),
     );
   }
   if (tools.length) {
@@ -180,14 +195,14 @@ const packs: PackView[] = (rawPacks as PackDef[]).map((def) => {
   const tools = mustResolve(def.tools, def.slug);
   const inspirations = mustResolve(def.inspirations, def.slug);
 
-  let cliCommand: string | null;
+  let commands: string[];
   let commandsBlock: string;
   if (inlineSkills.length) {
-    cliCommand = def.install!.join(" && ");
+    commands = def.install!;
     commandsBlock = `# ${def.title}\n${def.install!.join("\n")}`;
   } else {
     const shellCommands = skills.map(shellCommandFor);
-    cliCommand = shellCommands.every((c): c is string => c !== null) ? shellCommands.join(" && ") : null;
+    commands = shellCommands.every((c): c is string => c !== null) ? shellCommands : [];
     commandsBlock = buildCommandsBlock(skills);
   }
 
@@ -206,7 +221,9 @@ const packs: PackView[] = (rawPacks as PackDef[]).map((def) => {
     alternatives,
     tools,
     inspirations,
-    cliCommand,
+    keywords: def.keywords ?? [],
+    commands,
+    cliCommand: asText(commands),
     commandsBlock,
     agentPrompt: buildAgentPrompt(def, skills, inlineSkills, alternatives, tools, inspirations),
   };
@@ -214,14 +231,15 @@ const packs: PackView[] = (rawPacks as PackDef[]).map((def) => {
 
 const categories: CategoryView[] = PACK_CATEGORIES.map((c) => {
   const members = packs.filter((p) => p.category === c.slug);
-  const cli = members.map((p) => p.cliCommand);
+  const commands = members.every((p) => p.commands.length) ? members.flatMap((p) => p.commands) : [];
   return {
     slug: c.slug,
     title: c.title,
     summary: c.summary,
     packs: members,
     skillCount: members.reduce((n, p) => n + p.skillCount, 0),
-    cliCommand: cli.every((x): x is string => x !== null) ? cli.join(" && ") : null,
+    commands,
+    cliCommand: asText(commands),
     commandsBlock: members.map((p) => p.commandsBlock).join("\n\n"),
     agentPrompt: [
       `Set up every pack in the Stashcube "${c.title}" category for this project.`,
@@ -232,6 +250,8 @@ const categories: CategoryView[] = PACK_CATEGORIES.map((c) => {
 
 export const allPacks = (): PackView[] => packs;
 export const featuredPacks = (): PackView[] => packs.filter((p) => p.featured);
+/** No pack has alternatives today, so nothing may mention them until one does. */
+export const hasAlternatives = (): boolean => packs.some((p) => p.alternatives.length > 0);
 export const packCount = (): number => packs.length;
 export const getPack = (slug: string): PackView | undefined => packs.find((p) => p.slug === slug);
 export const packCategories = (): CategoryView[] => categories;

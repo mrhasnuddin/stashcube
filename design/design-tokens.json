@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.org/schema.json",
-  "$description": "Stashcube design tokens. Dark only. Three layers: primitive -> semantic -> component. Edit this file, then run: node .claude/skills/design-system/scripts/generate-tokens.cjs --config design/design-tokens.json -o design/design-tokens.css",
+  "$description": "Stashcube design tokens. Dark only. Three layers: primitive -> semantic -> component. Edit this file, then run: node .claude/skills/design-system/scripts/generate-tokens.cjs --config design/design-tokens.json -o design/design-tokens.css (npm run tokens writes the copy the site reads, src/styles/design-tokens.css; keep the two identical)",
   "primitive": {
     "color": {
       "neutral": {
@@ -26,7 +26,8 @@
         },
         "500": {
           "$value": "#636363",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Not for text: 3.31:1 on the background. Borders and decoration only."
         },
         "600": {
           "$value": "#404040",
@@ -94,6 +95,38 @@
           "$value": "#F2B84B",
           "$type": "color"
         }
+      },
+      "opal": {
+        "200": {
+          "$value": "#B8F2E6",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#D9D5FF",
+          "$type": "color",
+          "$description": "Derived, not in the original set. Hover step, same distance from 500 as lime.400 is from lime.500."
+        },
+        "500": {
+          "$value": "#C7C2FF",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#7E8CE0",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#4F4B7A",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#2C2A4A",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#171626",
+          "$type": "color"
+        },
+        "$description": "Option 2, Opal / Mother-of-Pearl. Same step numbers as lime, so each step swaps one for one. 900 to 500 and 200 are the original values. 400 is derived for hover and was not in the original set."
       }
     },
     "spacing": {
@@ -117,20 +150,12 @@
         "$value": "1rem",
         "$type": "dimension"
       },
-      "5": {
-        "$value": "1.25rem",
-        "$type": "dimension"
-      },
       "6": {
         "$value": "1.5rem",
         "$type": "dimension"
       },
       "8": {
         "$value": "2rem",
-        "$type": "dimension"
-      },
-      "10": {
-        "$value": "2.5rem",
         "$type": "dimension"
       },
       "12": {
@@ -144,7 +169,8 @@
       "24": {
         "$value": "6rem",
         "$type": "dimension"
-      }
+      },
+      "$description": "Spacing scale, 9 steps: 4, 8, 12, 16, 24, 32, 48, 64, 96 px (keys 1, 2, 3, 4, 6, 8, 12, 16, 24). The old keys 5 (20px) and 10 (40px) were removed on 14 Dec 2026 after the stylesheet stopped using them."
     },
     "pixel": {
       "unit": {
@@ -175,9 +201,16 @@
       }
     },
     "fontSize": {
+      "$description": "Type scale, 7 sizes: 12, 13, 14, 16, 18, 28, 44 px. Two exceptions: 60px for the home title at 1040px and wider, 32px for page titles under 640px. The old xl (20px) and 2xl (24px) were removed on 14 Dec 2026. Use the semantic text-size tokens in rules.",
       "xs": {
         "$value": "0.75rem",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "12px. The floor. Nothing a person reads is smaller."
+      },
+      "code": {
+        "$value": "0.8125rem",
+        "$type": "dimension",
+        "$description": "13px. Commands and code."
       },
       "sm": {
         "$value": "0.875rem",
@@ -191,25 +224,25 @@
         "$value": "1.125rem",
         "$type": "dimension"
       },
-      "xl": {
-        "$value": "1.25rem",
-        "$type": "dimension"
-      },
-      "2xl": {
-        "$value": "1.5rem",
-        "$type": "dimension"
+      "h2": {
+        "$value": "1.75rem",
+        "$type": "dimension",
+        "$description": "28px. Section headings."
       },
       "3xl": {
         "$value": "2rem",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "32px. Page titles on phones only (under 640px)."
       },
       "4xl": {
         "$value": "2.75rem",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "44px. Page titles."
       },
       "5xl": {
         "$value": "3.75rem",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "60px. Home page title on wide screens only."
       }
     },
     "fontWeight": {
@@ -376,15 +409,15 @@
         "$type": "color"
       },
       "primary": {
-        "$value": "{primitive.color.lime.500}",
+        "$value": "{primitive.color.opal.500}",
         "$type": "color"
       },
       "primary-hover": {
-        "$value": "{primitive.color.lime.400}",
+        "$value": "{primitive.color.opal.400}",
         "$type": "color"
       },
       "primary-active": {
-        "$value": "{primitive.color.lime.600}",
+        "$value": "{primitive.color.opal.600}",
         "$type": "color"
       },
       "primary-foreground": {
@@ -408,8 +441,9 @@
         "$type": "color"
       },
       "subtle-foreground": {
-        "$value": "{primitive.color.neutral.500}",
-        "$type": "color"
+        "$value": "{primitive.color.neutral.400}",
+        "$type": "color",
+        "$description": "Raised from neutral.500 (#636363, 3.31:1) on 2026-12-14. Same value as muted-foreground now. Kept so existing rules keep working; use muted-foreground in new rules."
       },
       "accent": {
         "$value": "{primitive.color.neutral.800}",
@@ -420,7 +454,7 @@
         "$type": "color"
       },
       "highlight": {
-        "$value": "{primitive.color.lime.200}",
+        "$value": "{primitive.color.opal.200}",
         "$type": "color"
       },
       "border": {
@@ -436,7 +470,7 @@
         "$type": "color"
       },
       "ring": {
-        "$value": "{primitive.color.lime.500}",
+        "$value": "{primitive.color.opal.500}",
         "$type": "color"
       },
       "success": {
@@ -453,6 +487,39 @@
       },
       "destructive-foreground": {
         "$value": "{primitive.color.neutral.950}",
+        "$type": "color"
+      },
+      "opal-solid": {
+        "$value": "{primitive.color.opal.500}",
+        "$type": "color"
+      },
+      "opal-solid-hover": {
+        "$value": "{primitive.color.opal.400}",
+        "$type": "color"
+      },
+      "opal-solid-active": {
+        "$value": "{primitive.color.opal.600}",
+        "$type": "color"
+      },
+      "opal-highlight": {
+        "$value": "{primitive.color.opal.200}",
+        "$type": "color"
+      },
+      "opal-foreground": {
+        "$value": "{primitive.color.neutral.950}",
+        "$type": "color"
+      },
+      "opal-foreground-muted": {
+        "$value": "{primitive.color.opal.800}",
+        "$type": "color",
+        "$description": "Secondary text on a lavender fill (500 or 400), for example the count in a selected tab. Not for the pressed fill (600)."
+      },
+      "opal-shade": {
+        "$value": "{primitive.color.opal.700}",
+        "$type": "color"
+      },
+      "opal-tint": {
+        "$value": "{primitive.color.opal.900}",
         "$type": "color"
       }
     },
@@ -474,6 +541,54 @@
         "$type": "fontWeight"
       }
     },
+    "text-size": {
+      "$description": "The type scale by job. Rules use these, not the primitives.",
+      "label": {
+        "$value": "{primitive.fontSize.xs}",
+        "$type": "dimension",
+        "$description": "12px. Labels, counts, tags, dates. The floor."
+      },
+      "code": {
+        "$value": "{primitive.fontSize.code}",
+        "$type": "dimension",
+        "$description": "13px. Commands and code."
+      },
+      "secondary": {
+        "$value": "{primitive.fontSize.sm}",
+        "$type": "dimension",
+        "$description": "14px. Secondary text, buttons, descriptions on cards."
+      },
+      "body": {
+        "$value": "{primitive.fontSize.base}",
+        "$type": "dimension",
+        "$description": "16px. Body text."
+      },
+      "card-title": {
+        "$value": "{primitive.fontSize.lg}",
+        "$type": "dimension",
+        "$description": "18px. Card titles, h3."
+      },
+      "section": {
+        "$value": "{primitive.fontSize.h2}",
+        "$type": "dimension",
+        "$description": "28px. Section headings, h2."
+      },
+      "page-title": {
+        "$value": "{primitive.fontSize.4xl}",
+        "$type": "dimension",
+        "$description": "44px. Every page h1 at 640px and wider."
+      },
+      "page-title-phone": {
+        "$value": "{primitive.fontSize.3xl}",
+        "$type": "dimension",
+        "$description": "32px. Every page h1 under 640px. At 44px the longest one-word titles (351px) do not fit a phone column."
+      },
+      "display": {
+        "$value": "{primitive.fontSize.5xl}",
+        "$type": "dimension",
+        "$description": "60px. Home h1 at 1040px and wider. Below that it uses page-title, then page-title-phone."
+      }
+    },
     "spacing": {
       "component": {
         "$value": "{primitive.spacing.4}",
@@ -486,6 +601,11 @@
       "page-gutter": {
         "$value": "{primitive.spacing.6}",
         "$type": "dimension"
+      },
+      "page-gutter-phone": {
+        "$value": "{primitive.spacing.4}",
+        "$type": "dimension",
+        "$description": "16px. Side padding of every page under 640px."
       },
       "section": {
         "$value": "{primitive.spacing.12}",
@@ -500,6 +620,50 @@
       "content-max": {
         "$value": "80rem",
         "$type": "dimension"
+      }
+    },
+    "size": {
+      "$description": "Smallest height and width of anything a person clicks or taps.",
+      "tap-min": {
+        "$value": "2rem",
+        "$type": "dimension",
+        "$description": "32px. Mouse and trackpad."
+      },
+      "tap-min-touch": {
+        "$value": "2.75rem",
+        "$type": "dimension",
+        "$description": "44px. Touch screens (pointer: coarse)."
+      }
+    },
+    "focus": {
+      "$description": "One focus ring for every control: 2px solid lavender, 2px away from the control.",
+      "ring-width": {
+        "$value": "2px",
+        "$type": "dimension"
+      },
+      "ring-offset": {
+        "$value": "2px",
+        "$type": "dimension"
+      },
+      "ring-color": {
+        "$value": "{semantic.color.ring}",
+        "$type": "color"
+      },
+      "ring": {
+        "$value": "var(--focus-ring-width) solid var(--focus-ring-color)",
+        "$type": "border",
+        "$description": "Use as: outline: var(--focus-ring); outline-offset: var(--focus-ring-offset)."
+      }
+    },
+    "gradient": {
+      "$description": "Opal sheen, mint into lavender into periwinkle. Brand areas only, never a button or tag fill. bands = hard steps for the pixel look, opal = smooth blend.",
+      "opal": {
+        "$value": "linear-gradient(105deg, var(--primitive-color-opal-200), var(--primitive-color-opal-500), var(--primitive-color-opal-600))",
+        "$type": "gradient"
+      },
+      "opal-bands": {
+        "$value": "linear-gradient(105deg, var(--primitive-color-opal-200) 0 40%, var(--primitive-color-opal-500) 0 70%, var(--primitive-color-opal-600) 0)",
+        "$type": "gradient"
       }
     }
   },
@@ -522,7 +686,7 @@
         "$type": "color"
       },
       "pixel-color": {
-        "$value": "{primitive.color.lime.600}",
+        "$value": "{primitive.color.opal.600}",
         "$type": "color"
       },
       "secondary-edge": {
@@ -546,8 +710,9 @@
         "$type": "dimension"
       },
       "padding-x": {
-        "$value": "{primitive.spacing.5}",
-        "$type": "dimension"
+        "$value": "1.25rem",
+        "$type": "dimension",
+        "$description": "20px, half the 40px button height. A fixed button measure, not a step of the spacing scale."
       },
       "font-size": {
         "$value": "{primitive.fontSize.sm}",
@@ -650,15 +815,15 @@
         "$type": "dimension"
       },
       "pop-face-top": {
-        "$value": "{primitive.color.lime.500}",
+        "$value": "{primitive.color.opal.500}",
         "$type": "color"
       },
       "pop-face-left": {
-        "$value": "{primitive.color.lime.600}",
+        "$value": "{primitive.color.opal.600}",
         "$type": "color"
       },
       "pop-face-right": {
-        "$value": "{primitive.color.lime.700}",
+        "$value": "{primitive.color.opal.700}",
         "$type": "color"
       },
       "radius": {
@@ -670,7 +835,7 @@
         "$type": "dimension"
       },
       "shadow-color": {
-        "$value": "{primitive.color.lime.700}",
+        "$value": "{primitive.color.opal.700}",
         "$type": "color"
       },
       "shadow-cell": {
@@ -746,11 +911,15 @@
     },
     "badge": {
       "new-bg": {
-        "$value": "{semantic.color.primary}",
+        "$value": "{semantic.color.opal-tint}",
         "$type": "color"
       },
       "new-fg": {
-        "$value": "{semantic.color.primary-foreground}",
+        "$value": "{semantic.color.opal-highlight}",
+        "$type": "color"
+      },
+      "new-border": {
+        "$value": "{semantic.color.opal-shade}",
         "$type": "color"
       },
       "outline-border": {
@@ -760,6 +929,19 @@
       "radius": {
         "$value": "{primitive.radius.none}",
         "$type": "dimension"
+      }
+    },
+    "count": {
+      "$description": "The small number inside a filter chip or tab.",
+      "fg": {
+        "$value": "{semantic.color.muted-foreground}",
+        "$type": "color",
+        "$description": "Count on any dark surface. Measured 4.99:1 on the lightest chip fill (#1D1D1D) and 5.89:1 on the background."
+      },
+      "fg-on-primary": {
+        "$value": "{semantic.color.opal-foreground-muted}",
+        "$type": "color",
+        "$description": "Count inside a selected lavender tab. 8.19:1."
       }
     },
     "container-line": {

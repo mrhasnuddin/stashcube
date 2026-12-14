@@ -16,6 +16,7 @@
     "/plugin marketplace add cathrynlavery/diagram-design",
     "/plugin install diagram-design@diagram-design"
   ],
+  "installMode": "either",
   "thumbnail": "/thumbs/diagram-design.webp",
   "addedAt": "2026-10-14T16:58:01.470Z",
   "source": "manual",

@@ -13,7 +13,8 @@
   ],
   "install": [
     "git clone https://github.com/marmottajr/habblaud.git",
-    "cd habblaud && npm install"
+    "cd habblaud",
+    "npm install"
   ],
   "thumbnail": "/thumbs/habblaud.webp",
   "addedAt": "2026-10-19T16:16:37.513Z",

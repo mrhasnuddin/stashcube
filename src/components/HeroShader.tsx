@@ -18,12 +18,12 @@ const BAYER_8 = (() => {
 })();
 
 const TOKEN_DEFAULTS = {
-  c900: "#1B2706",
-  c800: "#33480A",
-  c700: "#4A6D0A",
-  c600: "#6C9E0E",
-  c500: "#95D914",
-  c200: "#C2F25A",
+  c900: "#171626",
+  c800: "#2C2A4A",
+  c700: "#4F4B7A",
+  c600: "#7E8CE0",
+  c500: "#C7C2FF",
+  c200: "#B8F2E6",
 };
 
 type RGB = [number, number, number];
@@ -38,7 +38,7 @@ function parseHexColor(hex: string, fallback: string): RGB {
           .join("")
       : clean;
   if (!/^[0-9a-fA-F]{6}$/.test(full)) {
-    return parseHexColor(fallback, "#95D914");
+    return parseHexColor(fallback, "#C7C2FF");
   }
   return [
     parseInt(full.slice(0, 2), 16) / 255,
@@ -52,18 +52,18 @@ function readThemePalette() {
   const v = (name: string) => css.getPropertyValue(name).trim();
   return {
     cellSize: Math.max(4, parseFloat(v("--texture-pixel-cell")) || 8),
-    c900Hex: v("--primitive-color-lime-900") || TOKEN_DEFAULTS.c900,
-    c800Hex: v("--primitive-color-lime-800") || TOKEN_DEFAULTS.c800,
-    c700Hex: v("--primitive-color-lime-700") || TOKEN_DEFAULTS.c700,
-    c600Hex: v("--primitive-color-lime-600") || TOKEN_DEFAULTS.c600,
-    c500Hex: v("--primitive-color-lime-500") || TOKEN_DEFAULTS.c500,
-    c200Hex: v("--primitive-color-lime-200") || TOKEN_DEFAULTS.c200,
-    c900: parseHexColor(v("--primitive-color-lime-900"), TOKEN_DEFAULTS.c900),
-    c800: parseHexColor(v("--primitive-color-lime-800"), TOKEN_DEFAULTS.c800),
-    c700: parseHexColor(v("--primitive-color-lime-700"), TOKEN_DEFAULTS.c700),
-    c600: parseHexColor(v("--primitive-color-lime-600"), TOKEN_DEFAULTS.c600),
-    c500: parseHexColor(v("--primitive-color-lime-500"), TOKEN_DEFAULTS.c500),
-    c200: parseHexColor(v("--primitive-color-lime-200"), TOKEN_DEFAULTS.c200),
+    c900Hex: v("--primitive-color-opal-900") || TOKEN_DEFAULTS.c900,
+    c800Hex: v("--primitive-color-opal-800") || TOKEN_DEFAULTS.c800,
+    c700Hex: v("--primitive-color-opal-700") || TOKEN_DEFAULTS.c700,
+    c600Hex: v("--primitive-color-opal-600") || TOKEN_DEFAULTS.c600,
+    c500Hex: v("--primitive-color-opal-500") || TOKEN_DEFAULTS.c500,
+    c200Hex: v("--primitive-color-opal-200") || TOKEN_DEFAULTS.c200,
+    c900: parseHexColor(v("--primitive-color-opal-900"), TOKEN_DEFAULTS.c900),
+    c800: parseHexColor(v("--primitive-color-opal-800"), TOKEN_DEFAULTS.c800),
+    c700: parseHexColor(v("--primitive-color-opal-700"), TOKEN_DEFAULTS.c700),
+    c600: parseHexColor(v("--primitive-color-opal-600"), TOKEN_DEFAULTS.c600),
+    c500: parseHexColor(v("--primitive-color-opal-500"), TOKEN_DEFAULTS.c500),
+    c200: parseHexColor(v("--primitive-color-opal-200"), TOKEN_DEFAULTS.c200),
   };
 }
 
@@ -216,14 +216,14 @@ void main() {
     return;
   }
 
-  // Stepped lime ramp from dark moss to signature lime-500
+  // Stepped opal ramp from dark twilight to lavender opal-500
   vec3 col = u_c900;
   if (field > 0.20) col = u_c800;
   if (field > 0.36) col = u_c700;
   if (field > 0.52) col = u_c600;
   if (field > 0.68) col = u_c500;
 
-  // Discrete stepped lime-200 pixel sparks (suppressed behind centered text)
+  // Discrete stepped mint opal-200 pixel sparks (suppressed behind centered text)
   float sparkStep = floor(u_time * 3.5);
   float sparkHash = hash21(cell + vec2(sparkStep * 0.37, sparkStep * 0.71));
   float sparkChance = mix(0.014, 0.036, clamp(interactive, 0.0, 1.0));

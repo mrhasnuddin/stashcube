@@ -2,12 +2,18 @@
 
 const S = ["01111", "11000", "11000", "01110", "00011", "00011", "11110"];
 
+// Opal pearl sheen in hard pixel bands: the 105deg, 40% / 70% stops of --gradient-opal-bands, one colour per cell.
+function pearl(x: number, y: number) {
+  const t = ((x - 7) * 0.966 + (y - 7) * 0.259) / (15 * 1.225) + 0.5;
+  return t < 0.4 ? "var(--color-opal-highlight)" : t < 0.7 ? "var(--color-opal-solid)" : "var(--color-opal-solid-active)";
+}
+
 export function LogoTile({ size = 32 }: { size?: number }) {
   const rects: React.ReactNode[] = [];
   for (let y = 0; y < 15; y++)
     for (let x = 0; x < 15; x++) {
       const corner = (x === 0 || x === 14) && (y === 0 || y === 14);
-      if (!corner) rects.push(<rect key={`b${x}-${y}`} x={x} y={y} width="1" height="1" fill="var(--color-primary)" />);
+      if (!corner) rects.push(<rect key={`b${x}-${y}`} x={x} y={y} width="1" height="1" fill={pearl(x, y)} />);
     }
   S.forEach((row, y) =>
     [...row].forEach((b, x) => {
@@ -101,7 +107,7 @@ export function PixelPlaceholder({ seed }: { seed: string }) {
       const d = Math.hypot((x - cx) / 32, (y - cy) / 20);
       const f = 1 - d * 1.15 + Math.sin(x * 0.37 + y * 0.21 + phase) * 0.14;
       if (f <= 0 || f <= (B8[y % 8][x % 8] + 0.5) / 64) continue;
-      const tone = f > 0.65 ? "var(--primitive-color-lime-600)" : f > 0.35 ? "var(--primitive-color-lime-700)" : "var(--primitive-color-lime-800)";
+      const tone = f > 0.65 ? "var(--primitive-color-opal-600)" : f > 0.35 ? "var(--primitive-color-opal-700)" : "var(--primitive-color-opal-800)";
       cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={tone} />);
     }
   return (

@@ -32,7 +32,7 @@ export function ItemList({ items, showCategory = true }: { items: ItemView[]; sh
                 <span className="row-plus log-plus" aria-hidden="true" />
               </summary>
               <div className="row-body">
-                {i.install?.length ? <InstallBlock lines={i.install} /> : null}
+                {i.install?.length ? <InstallBlock item={i} heading="p" /> : null}
                 <div className="row-actions">
                   <a className="btn p" href={i.url} target="_blank" rel="noopener noreferrer">
                     <span className="t">

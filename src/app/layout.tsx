@@ -75,8 +75,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${heading.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <div className="shell">
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
           <TopNav groups={groups} packCount={packTotal} skillCount={skillTotal} />
-          <main className="page-main">
+          <main id="main" className="page-main" tabIndex={-1}>
             <SubpageShader />
             {children}
           </main>

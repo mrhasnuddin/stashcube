@@ -15,8 +15,7 @@ export default function AboutPage() {
     <>
       <PageHeader trail={[{ label: "About" }]} />
       <div className="page-head">
-        <span className="label">About</span>
-        <h1>Why this exists</h1>
+        <h1 className="page-title">Why this exists</h1>
       </div>
       <div className="prose">
         <p>
@@ -29,8 +28,8 @@ export default function AboutPage() {
         <h2>How to use it</h2>
         <p>
           Open Library in the top bar, narrow it with tags, or press / to search the whole stash. Each entry has one line on what it is and a link out. New links arrive in
-          batches, and anything added in the last two weeks gets a NEW mark. You can also grab a Starter pack to install several skills in one line, or connect your agent to{" "}
-          <code>/mcp</code> so it can look up links and site screenshots on its own.
+          batches, and anything added in the last four days gets a NEW mark. You can also open a starter pack to set up several skills for one job, or connect
+          your agent to <code>/mcp</code> so it can look up links and site screenshots on its own.
         </p>
         <h2>Thumbnails</h2>
         <p>

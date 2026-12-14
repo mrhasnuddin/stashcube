@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stashcube design system · 2-flow preview</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Crect x='1' y='1' width='13' height='13' fill='%2395D914'/%3E%3C/svg%3E">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="design-tokens.css">
@@ -60,7 +60,7 @@ main.page-main{
 .ds-section-controls{display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem}
 .ds-divider{border:0;border-top:1px solid var(--color-border);margin:var(--section-gap) 0}
 
-/* corner marks: quiet at rest, lime on hover */
+/* corner marks: quiet at rest, lavender on hover */
 .has-corners{position:relative}
 .has-corners>i.c{
   position:absolute;width:var(--container-line-corner-size);height:var(--container-line-corner-size);
@@ -82,7 +82,7 @@ main.page-main{
 }
 .topbar-inner{
   max-width:var(--layout-content-max);margin:0 auto;height:64px;
-  display:flex;align-items:center;justify-content:space-between;gap:var(--primitive-spacing-5);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--primitive-spacing-4);
   padding:0 var(--primitive-spacing-8);
 }
 .topnav-left{display:flex;align-items:center;gap:var(--primitive-spacing-8);min-width:0}
@@ -175,7 +175,7 @@ main.page-main{
 .hero-dot{width:6px;height:6px;background:var(--color-primary);flex:none}
 .hero-center h1{
   font-size:clamp(2.15rem,6vw,3.75rem);text-wrap:balance;
-  max-width:17ch;margin-top:var(--primitive-spacing-5);
+  max-width:17ch;margin-top:var(--primitive-spacing-6);
 }
 .hero-sub{
   color:var(--color-muted-foreground);font-size:clamp(0.95rem,2vw,1.125rem);
@@ -205,7 +205,7 @@ main.page-main{
   transition:color var(--primitive-duration-fast) linear,border-color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) linear;
 }
 .runner-pill:hover{color:var(--color-foreground)}
-.runner-pill[aria-pressed="true"]{color:var(--color-primary);border-color:rgba(149,217,20,0.35);background:rgba(149,217,20,0.08)}
+.runner-pill[aria-pressed="true"]{color:var(--color-primary);border-color:rgba(199,194,255,0.35);background:rgba(199,194,255,0.08)}
 .hero-term-row{
   display:flex;align-items:center;gap:var(--primitive-spacing-3);
   padding:var(--primitive-spacing-3) var(--primitive-spacing-3) var(--primitive-spacing-3) var(--primitive-spacing-4);
@@ -220,7 +220,7 @@ main.page-main{
 .hero-term-foot{margin-top:var(--primitive-spacing-3);line-height:1.5}
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--primitive-spacing-3);margin-top:var(--primitive-spacing-6)}
 .hero-lanes{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--primitive-spacing-5);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--primitive-spacing-4);
   margin-top:var(--primitive-spacing-6);padding-top:var(--primitive-spacing-4);border-top:1px solid var(--color-border);
 }
 .hero-lanes a{
@@ -237,14 +237,14 @@ main.page-main{
 }
 .flow-card{
   background:var(--color-surface);border:1px solid var(--color-border);
-  padding:1.75rem;display:flex;flex-direction:column;gap:var(--primitive-spacing-5);min-width:0;
+  padding:1.75rem;display:flex;flex-direction:column;gap:var(--primitive-spacing-4);min-width:0;
   transition:border-color var(--primitive-duration-fast) steps(2,end);
 }
 .flow-card:hover{border-color:var(--color-border-strong)}
 .flow-card-head{display:flex;flex-direction:column;gap:0.45rem}
 .flow-kicker{display:inline-flex;align-items:center;gap:0.5rem;color:var(--color-primary)}
 .flow-kicker::before{content:"";width:6px;height:6px;background:var(--color-primary);flex:none}
-.flow-card-head h2{font-size:var(--primitive-fontSize-2xl)}
+.flow-card-head h2{font-size:var(--primitive-fontSize-h2)}
 .flow-card-head p{color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-sm);line-height:1.55;max-width:44ch}
 .flow-routes{display:flex;flex-direction:column;gap:0.65rem;margin-top:auto}
 .flow-route{
@@ -274,7 +274,7 @@ main.page-main{
 .seg-switch button[aria-selected="true"]{background:var(--color-primary);color:var(--color-primary-foreground);font-weight:600}
 
 .underline-tabs{
-  display:flex;flex-wrap:wrap;gap:var(--primitive-spacing-5);
+  display:flex;flex-wrap:wrap;gap:var(--primitive-spacing-4);
   border-bottom:1px solid var(--color-border);margin-bottom:var(--primitive-spacing-6);
 }
 .underline-tabs button{
@@ -343,12 +343,12 @@ main.page-main{
   color:var(--color-muted-foreground);cursor:pointer;font:500 0.875rem/1 var(--font-mono);
   transition:border-color var(--primitive-duration-fast) steps(2,end),color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) steps(2,end);
 }
-.ds-open-btn:hover{border-color:var(--color-primary);color:var(--color-primary);background:rgba(149,217,20,0.08)}
+.ds-open-btn:hover{border-color:var(--color-primary);color:var(--color-primary);background:rgba(199,194,255,0.08)}
 
 /* ---------- 4. Interactive Pack Subpage Preview (/packs/[slug]) ---------- */
 .pack-sub-chrome{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;
-  margin-bottom:var(--primitive-spacing-5);padding-bottom:var(--primitive-spacing-4);
+  margin-bottom:var(--primitive-spacing-6);padding-bottom:var(--primitive-spacing-4);
   border-bottom:1px solid var(--color-border);
 }
 .pack-sub-chrome-left{display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem}
@@ -363,7 +363,7 @@ main.page-main{
   transition:border-color var(--primitive-duration-fast) linear,color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) linear;
 }
 .pack-switch-pill:hover{border-color:var(--color-border-strong);color:var(--color-foreground)}
-.pack-switch-pill[aria-pressed="true"]{background:rgba(149,217,20,0.12);border-color:var(--color-primary);color:var(--color-primary)}
+.pack-switch-pill[aria-pressed="true"]{background:rgba(199,194,255,0.12);border-color:var(--color-primary);color:var(--color-primary)}
 
 .pack-hero-card{
   background:var(--color-surface);border:1px solid var(--color-border-strong);
@@ -401,10 +401,10 @@ main.page-main{
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.75rem;
   margin-bottom:var(--primitive-spacing-4);
 }
-.pack-sub-grid-head h4{font-size:var(--primitive-fontSize-xl)}
+.pack-sub-grid-head h4{font-size:var(--primitive-fontSize-lg)}
 
 .pack-companions{
-  display:flex;flex-direction:column;gap:var(--primitive-spacing-5);
+  display:flex;flex-direction:column;gap:var(--primitive-spacing-4);
   margin-top:var(--primitive-spacing-8);padding-top:var(--primitive-spacing-6);
   border-top:1px solid var(--color-border);
 }
@@ -413,7 +413,7 @@ main.page-main{
   padding:0.35rem 0.75rem;border-radius:9999px;background:var(--color-surface);border:1px solid var(--color-border);
   font:500 0.6875rem/1.1 var(--font-mono);color:var(--color-foreground);
 }
-.pack-companion-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--primitive-spacing-5)}
+.pack-companion-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--primitive-spacing-4)}
 .pack-companion-box{
   background:var(--color-surface);border:1px solid var(--color-border);
   padding:1.1rem;display:flex;flex-direction:column;gap:0.7rem;min-width:0;
@@ -425,7 +425,7 @@ main.page-main{
 }
 
 /* ---------- 5. Unified Alyn-inspired Skill Card Component ---------- */
-.ds-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--primitive-spacing-5)}
+.ds-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--primitive-spacing-4)}
 .ds-skill-grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ds-skill-card{
   background:var(--color-surface);border:1px solid var(--color-border);
@@ -452,7 +452,7 @@ main.page-main{
   padding:3px 7px;background:rgba(10,10,10,0.88);
   border:1px solid var(--color-border-strong);font:600 10px/1 var(--font-mono);color:var(--color-foreground);
 }
-.ds-skill-badge[data-type="CLI"]{border-color:rgba(149,217,20,0.45);color:var(--color-primary)}
+.ds-skill-badge[data-type="CLI"]{border-color:rgba(199,194,255,0.45);color:var(--color-primary)}
 .ds-skill-body{padding:0.9rem 1rem 0.85rem;display:flex;flex-direction:column;gap:0.42rem;flex:1;min-width:0}
 .ds-skill-author{display:flex;align-items:center;gap:0.45rem;min-width:0}
 .ds-author-monogram{
@@ -496,7 +496,7 @@ main.page-main{
   transition:border-color var(--primitive-duration-fast) linear,color var(--primitive-duration-fast) linear,background var(--primitive-duration-fast) linear;
 }
 .ds-pill:hover{border-color:var(--color-border-strong);color:var(--color-foreground)}
-.ds-pill[aria-pressed="true"]{background:rgba(149,217,20,0.12);border-color:var(--color-primary);color:var(--color-primary)}
+.ds-pill[aria-pressed="true"]{background:rgba(199,194,255,0.12);border-color:var(--color-primary);color:var(--color-primary)}
 
 .ds-inspo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--primitive-spacing-6)}
 .ds-inspo-card{
@@ -516,7 +516,7 @@ main.page-main{
 .ds-swatch-dot{width:10px;height:10px;border:1px solid rgba(255,255,255,0.22)}
 .ds-theme-chip{margin-left:4px;font:500 0.625rem/1 var(--font-mono);color:var(--color-muted-foreground);text-transform:uppercase}
 
-.ds-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--primitive-spacing-5)}
+.ds-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--primitive-spacing-4)}
 .ds-cat-card{
   background:var(--color-surface);border:1px solid var(--color-border);
   text-decoration:none;color:inherit;display:flex;flex-direction:column;min-width:0;
@@ -524,7 +524,7 @@ main.page-main{
 }
 .ds-cat-card:hover{border-color:var(--color-primary);transform:translate(-2px,-2px)}
 .ds-cat-body{padding:1.25rem;flex:1;display:flex;flex-direction:column;gap:0.45rem}
-.ds-cat-body h3{font-size:var(--primitive-fontSize-xl)}
+.ds-cat-body h3{font-size:var(--primitive-fontSize-lg)}
 .ds-cat-card:hover .ds-cat-body h3{color:var(--color-primary)}
 .ds-cat-body p{color:var(--color-muted-foreground);font-size:var(--primitive-fontSize-xs);line-height:1.5}
 .ds-cat-foot{
@@ -594,8 +594,8 @@ main.page-main{
 
 /* breakpoints */
 @media (max-width:1040px){
-  .topbar-inner{padding:0 var(--primitive-spacing-5)}
-  .topnav-left{gap:var(--primitive-spacing-5)}
+  .topbar-inner{padding:0 var(--primitive-spacing-6)}
+  .topnav-left{gap:var(--primitive-spacing-4)}
   .topnav-right .search{width:170px}
   .mega-grid,.ds-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ds-bundle-grid,.ds-skill-grid,.ds-skill-grid[data-cols="4"],.ds-inspo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -999,7 +999,7 @@ main.page-main{
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:var(--primitive-spacing-10)">
+      <div style="display:flex;flex-direction:column;gap:var(--primitive-spacing-12)">
         <div>
           <span class="label" style="display:block;margin-bottom:var(--primitive-spacing-3)">Buttons &amp; Copy process state (click first button in each row)</span>
           <div class="row">
@@ -1031,18 +1031,18 @@ main.page-main{
             <div style="background:var(--color-border)">border<br>#2A2A2A</div>
             <div style="background:var(--color-muted-foreground);color:var(--color-background)">muted-fg<br>#8C8C8C</div>
             <div style="background:var(--color-foreground);color:var(--color-background)">foreground<br>#F5F5F5</div>
-            <div style="background:var(--color-primary);color:var(--color-primary-foreground)">primary<br>#95D914</div>
-            <div style="background:var(--color-primary-hover);color:var(--color-primary-foreground)">hover<br>#A8E71F</div>
-            <div style="background:var(--color-primary-active);color:var(--color-primary-foreground)">active<br>#6C9E0E</div>
-            <div style="background:var(--color-highlight);color:var(--color-primary-foreground)">highlight<br>#C2F25A</div>
+            <div style="background:var(--color-primary);color:var(--color-primary-foreground)">primary<br>#C7C2FF</div>
+            <div style="background:var(--color-primary-hover);color:var(--color-primary-foreground)">hover<br>#D9D5FF</div>
+            <div style="background:var(--color-primary-active);color:var(--color-primary-foreground)">active<br>#7E8CE0</div>
+            <div style="background:var(--color-highlight);color:var(--color-primary-foreground)">highlight<br>#B8F2E6</div>
           </div>
         </div>
 
         <div class="type">
           <span class="label" style="display:block;margin-bottom:var(--primitive-spacing-3)">Typography: Bricolage Grotesque, Figtree, Martian Mono</span>
           <div><span class="label">5xl heading</span><h1 style="font-size:var(--primitive-fontSize-5xl)">Stashcube</h1></div>
-          <div><span class="label">2xl heading</span><h2 style="font-size:var(--primitive-fontSize-2xl)">Starter packs</h2></div>
-          <div><span class="label">xl heading</span><h3 style="font-size:var(--primitive-fontSize-xl)">React Bits</h3></div>
+          <div><span class="label">h2 heading, 28px</span><h2 style="font-size:var(--primitive-fontSize-h2)">Starter packs</h2></div>
+          <div><span class="label">lg card title, 18px</span><h3 style="font-size:var(--primitive-fontSize-lg)">React Bits</h3></div>
           <div><span class="label">base body</span><p>Animated, interactive and customizable React components.</p></div>
           <div><span class="label">label mono</span><span class="label" style="color:var(--color-foreground)">Updated Dec 3, 2026</span></div>
         </div>
@@ -1054,11 +1054,16 @@ main.page-main{
 <script>
 // Brand logo tile
 const S = ['01111','11000','11000','01110','00011','00011','11110'];
+// Opal sheen in hard pixel bands, same formula as LogoTile in src/components/pixel.tsx
+function pearl(x, y) {
+  const t = ((x - 7) * 0.966 + (y - 7) * 0.259) / (15 * 1.225) + 0.5;
+  return t < 0.4 ? 'var(--color-opal-highlight)' : t < 0.7 ? 'var(--color-opal-solid)' : 'var(--color-opal-solid-active)';
+}
 function makeLogoTile(size) {
   let r = '';
   for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) {
     const corner = (x === 0 || x === 14) && (y === 0 || y === 14);
-    if (!corner) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#95D914"/>`;
+    if (!corner) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${pearl(x, y)}"/>`;
   }
   S.forEach((row, y) => [...row].forEach((b, x) => {
     if (b === '1') r += `<rect x="${x + 5}" y="${y + 4}" width="1" height="1" fill="#0A0A0A"/>`;
@@ -1466,7 +1471,7 @@ const PACKS = [
     title: 'Frontend and anti-slop',
     audience: 'Founders and frontend devs',
     summary: 'Themes, product mockups and custom type for landing pages and web apps.',
-    ramp: ['#1B2706', '#4A6D0A', '#95D914'],
+    ramp: ['#171626', '#4F4B7A', '#C7C2FF'],
     seed: 11,
     skills: ['hallmark', 'stageshow', 'make-font'],
     alternatives: ['anti-slop', 'genjutsu', 'unslop'],
@@ -1654,7 +1659,7 @@ bindCtas(dsBundleGrid);
 
 function drawAllBundleCanvases() {
   document.querySelectorAll('.bundle-dither-cv').forEach((cv) => {
-    const ramp = (cv.dataset.ramp || '#1B2706,#4A6D0A,#95D914').split(',');
+    const ramp = (cv.dataset.ramp || '#171626,#4F4B7A,#C7C2FF').split(',');
     const seed = parseFloat(cv.dataset.seed || '7');
     drawDitherCanvas(cv, ramp, seed);
   });
@@ -1885,12 +1890,12 @@ document.querySelectorAll('#foundations .tag').forEach((t) => {
     return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255];
   };
   const palette = {
-    c900Hex: v('--primitive-color-lime-900') || '#1B2706',
-    c800Hex: v('--primitive-color-lime-800') || '#33480A',
-    c700Hex: v('--primitive-color-lime-700') || '#4A6D0A',
-    c600Hex: v('--primitive-color-lime-600') || '#6C9E0E',
-    c500Hex: v('--primitive-color-lime-500') || '#95D914',
-    c200Hex: v('--primitive-color-lime-200') || '#C2F25A'
+    c900Hex: v('--primitive-color-opal-900') || '#171626',
+    c800Hex: v('--primitive-color-opal-800') || '#2C2A4A',
+    c700Hex: v('--primitive-color-opal-700') || '#4F4B7A',
+    c600Hex: v('--primitive-color-opal-600') || '#7E8CE0',
+    c500Hex: v('--primitive-color-opal-500') || '#C7C2FF',
+    c200Hex: v('--primitive-color-opal-200') || '#B8F2E6'
   };
   const c900 = hex2rgb(palette.c900Hex);
   const c800 = hex2rgb(palette.c800Hex);

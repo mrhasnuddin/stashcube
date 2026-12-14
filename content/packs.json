@@ -1,8 +1,87 @@
 [
   {
-    "slug": "seo",
+    "slug": "web-design-landing",
     "category": "web-design-build",
     "featured": true,
+    "title": "Web design and landing pages",
+    "audience": "Founders and developers shipping their own site",
+    "summary": "Build landing pages, SaaS dashboards and dark devtool sites that don't look templated.",
+    "install": [
+      "npx skills add nutlope/hallmark --skill hallmark",
+      "npx skills add shadcn-ui/ui --skill shadcn",
+      "npx skills add benjitaylor/skills --skill stageshow",
+      "npx skills add Jakubantalik/transitions.dev --skill transitions-dev",
+      "npx skills add vercel-labs/agent-skills --skill web-design-guidelines"
+    ],
+    "skills": [
+      {
+        "name": "hallmark",
+        "description": "Designs new pages with a chosen layout, type and colour direction instead of the usual AI template.",
+        "url": "https://github.com/Nutlope/hallmark"
+      },
+      {
+        "name": "shadcn",
+        "description": "Adds and composes shadcn/ui components correctly in React and Tailwind projects.",
+        "url": "https://github.com/shadcn-ui/ui"
+      },
+      {
+        "name": "stageshow",
+        "description": "Builds product mockups and cursor demos in React for your hero and feature cards.",
+        "url": "https://github.com/benjitaylor/skills"
+      },
+      {
+        "name": "transitions-dev",
+        "description": "Adds ready-made CSS transitions to menus, modals, tabs, loaders and number changes.",
+        "url": "https://github.com/Jakubantalik/transitions.dev"
+      },
+      {
+        "name": "web-design-guidelines",
+        "description": "Checks your UI code for accessibility and usability problems and lists them by file and line.",
+        "url": "https://github.com/vercel-labs/agent-skills"
+      }
+    ],
+    "tools": [
+      "cult-ui",
+      "motion",
+      "hugeicons",
+      "evil-charts",
+      "best-free-fonts",
+      "paper-shaders"
+    ],
+    "inspirations": [
+      "saas-landing-page",
+      "lapa-ninja",
+      "landing-love",
+      "webinspoo",
+      "bentogrids"
+    ],
+    "keywords": [
+      "web design",
+      "website design",
+      "website redesign",
+      "design a website",
+      "build a website",
+      "landing page",
+      "marketing page",
+      "marketing site",
+      "homepage",
+      "hero section",
+      "redesign",
+      "saas dashboard",
+      "admin dashboard",
+      "analytics dashboard",
+      "devtool",
+      "dev tool",
+      "developer tool",
+      "portfolio site",
+      "portfolio website",
+      "ui design",
+      "frontend design"
+    ]
+  },
+  {
+    "slug": "seo",
+    "category": "web-design-build",
     "title": "SEO",
     "audience": "Site owners and marketers",
     "summary": "Technical audits, schema and programmatic pages to rank in Google.",

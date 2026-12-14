@@ -71,24 +71,20 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
   return (
     <article className="item">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <PageHeader trail={[{ label: cat.group }, { label: cat.name, href: `/c/${cat.slug}` }, { label: item.title }]} />
+      <PageHeader trail={[
+          { label: cat.group },
+          { label: cat.name, href: `/c/${cat.slug}` },
+          ...(sub ? [{ label: sub.name, href: `/c/${cat.slug}?sub=${sub.slug}` }] : []),
+          { label: item.title },
+        ]} />
       <div className="item-grid">
         <div>
-          <p className="label item-cat-trail">
-            <Link href={`/c/${cat.slug}`}>{cat.name}</Link>
-            {sub ? (
-              <>
-                <span className="sep">/</span>
-                <Link href={`/c/${cat.slug}?sub=${sub.slug}`}>{sub.name}</Link>
-              </>
-            ) : null}
-          </p>
           {item.comingSoon ? (
             <p className="badges">
               <span className="badge soon">COMING SOON</span>
             </p>
           ) : null}
-          <h1>{item.title}</h1>
+          <h1 className="page-title">{item.title}</h1>
           {item.description ? <p className="lede">{item.description}</p> : null}
           <p className="label host">
             {host(item.url)} · Added {date(item.addedAt)}
@@ -104,8 +100,8 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
           </div>
           {item.install?.length ? (
             <div style={{ marginTop: "var(--primitive-spacing-6)" }}>
-              <span className="label">Install</span>
-              <InstallBlock lines={item.install} />
+              <h2>Install</h2>
+              <InstallBlock item={item} heading="h3" />
             </div>
           ) : null}
           {(() => {
@@ -125,7 +121,7 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
           })()}
           {item.visual ? (
             <div className="visual-block">
-              <span className="label">Visual profile</span>
+              <h2>Visual profile</h2>
               {item.visual.designNotes ? <p className="visual-notes">{item.visual.designNotes}</p> : null}
               {item.visual.palette?.length ? (
                 <div className="visual-swatches" aria-label="Color palette">
@@ -182,10 +178,10 @@ export default async function ItemPage(props: PageProps<"/item/[slug]">) {
       </div>
 
       {more.length > 0 ? (
-        <section style={{ marginTop: "var(--primitive-spacing-12)" }}>
+        <section style={{ marginTop: "var(--primitive-spacing-12)" }} aria-labelledby="more-heading">
           <div className="section-head">
-            <span className="label">More in {cat.name}</span>
-            <Link href={`/c/${cat.slug}`}>See all</Link>
+            <h2 id="more-heading">More in {cat.name}</h2>
+            <Link href={`/c/${cat.slug}`}>See all →</Link>
           </div>
           <div className="grid">
             {more.map((i) => (

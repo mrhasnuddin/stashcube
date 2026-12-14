@@ -1,65 +1,58 @@
 import Link from "next/link";
 import { STUDIO_URL } from "@/components/DeanStudioLink";
+import { AgentInstall } from "@/components/AgentInstall";
 import { HeroShader } from "@/components/HeroShader";
-import { HeroTerminal } from "@/components/HeroTerminal";
-import { HomeSkillsCatalog } from "@/components/HomeSkillsCatalog";
 import { CategoryTile, ItemTile } from "@/components/ItemTile";
 import { PackCard } from "@/components/PackCard";
-import { PackCategoryTabs } from "@/components/PackCategoryTabs";
 import { PixelCells } from "@/components/PixelCells";
 import { PixelArrow } from "@/components/pixel";
-import { getCategory, groupsWithCategories, itemsInCategory, latestItems, totalCount } from "@/lib/content";
-import { featuredPacks, packCategories, packCount } from "@/lib/packs";
+import { SearchBox } from "@/components/SearchBox";
+import { groupsWithCategories, latestItems, totalCount } from "@/lib/content";
+import { featuredPacks, packCount } from "@/lib/packs";
 import { SITE_NAME, SITE_URL, STUDIO_NAME, safeJsonLd } from "@/lib/site";
-
-const HERO_LANES = [
-  { href: "/c/ui", label: "Frontend UI" },
-  { href: "/c/inspiration", label: "Web Inspo" },
-  { href: "/c/skills", label: "Agent Skills" },
-  { href: "/c/motion", label: "Motion" },
-  { href: "/c/3d-tools", label: "3D Tools" },
-  { href: "/c/colors-effects", label: "Shaders" },
-];
-
-const HOME_PACKS_PER_CATEGORY = 9;
 
 export default function Home() {
   const groups = groupsWithCategories();
   const categoryCount = groups.reduce((n, g) => n + g.categories.length, 0);
-  const latest = latestItems(8);
+  const latest = latestItems(4);
   const featured = featuredPacks();
-  const packCats = packCategories();
-  const inspoItems = itemsInCategory("inspiration");
-  const inspoPreview = inspoItems.slice(0, 4);
-
-  const allSkills = itemsInCategory("skills");
-  const skillsCategory = getCategory("skills");
-  const subcategories = skillsCategory?.subcategories ?? [];
-
   const itemTotal = totalCount();
-  const totalPacks = packCount();
-  const toolsAndRefsTotal = itemTotal - allSkills.length;
+  const packTotal = packCount();
 
+  const doors = [
+    {
+      href: "/packs",
+      kicker: "Get a bundle",
+      title: "Starter packs",
+      text: "Agent skills grouped by job, so you can set up a whole task at once.",
+      more: `See ${packTotal} packs →`,
+    },
+    {
+      href: "#browse-categories",
+      kicker: "Browse yourself",
+      title: "The library",
+      text: "UI components, fonts, 3D tools, website inspiration and single skills, sorted by category.",
+      more: `Browse ${categoryCount} categories →`,
+    },
+  ];
+
+  // Shown on the page and sent to search engines as FAQ data, so both always say the same.
   const faqItems = [
     {
       q: "What is Stashcube?",
-      a: `Stashcube is a curated directory of ${itemTotal} frontend tools, AI agent skills, UI/3D/shader libraries, and website references across ${categoryCount} categories, maintained by ${STUDIO_NAME}.`,
+      a: `Stashcube is a curated directory of ${itemTotal} frontend tools, AI agent skills, UI and 3D libraries, and website references in ${categoryCount} categories, maintained by ${STUDIO_NAME}.`,
     },
     {
-      q: "How do Stashcube Starter Packs work?",
-      a: `Stashcube includes ${totalPacks} focused starter packs of agent skills you can install in one command with npx, pnpm, or bunx, or copy as an Agent Prompt for Claude Code, Cursor, Codex, and Antigravity.`,
+      q: "How do starter packs work?",
+      a: `A starter pack is a set of agent skills for one job. Open a pack to copy its install commands, run them one at a time, or give your agent the ready-made prompt. There are ${packTotal} packs.`,
     },
     {
-      q: "How do I connect Stashcube MCP to my coding agent?",
-      a: `Point any MCP client at ${SITE_URL}/mcp (a stateless Streamable HTTP endpoint that needs no API key or account) to search inspirations, inspect .webp screenshots, and fetch starter packs.`,
+      q: "How do I connect Stashcube to my coding agent?",
+      a: `Add ${SITE_URL}/mcp as a remote MCP server. MCP is the standard way AI apps plug into outside tools. It works with Claude Code, Antigravity, Codex, Cursor and other MCP clients, with no account or API key.`,
     },
     {
-      q: "Is Stashcube free to use for humans and AI agents?",
-      a: "Yes. Browsing the directory, installing starter packs, and calling /mcp, /SKILL.md, /llms.txt, /llms-full.txt, and all public /api/* JSON routes are open access with no sign-up required.",
-    },
-    {
-      q: "How are tools, skills, and website references organized?",
-      a: `Resources are grouped across ${categoryCount} categories and sub-categories with visual tags, thumbnails, and direct install commands so both humans and coding agents can pick references quickly.`,
+      q: "Is Stashcube free?",
+      a: "Yes. You can browse, install starter packs and use the agent endpoints without signing up.",
     },
   ];
 
@@ -95,20 +88,13 @@ export default function Home() {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: [
-            ...featured.map((p, idx) => ({
-              "@type": "ListItem",
-              position: idx + 1,
-              name: p.title,
-              url: `${SITE_URL}/packs/${p.slug}`,
-            })),
-            ...allSkills.slice(0, 12).map((s, idx) => ({
-              "@type": "ListItem",
-              position: featured.length + idx + 1,
-              name: s.title,
-              url: `${SITE_URL}/item/${s.slug}`,
-            })),
-          ],
+          numberOfItems: featured.length,
+          itemListElement: featured.map((p, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: p.title,
+            url: `${SITE_URL}/packs/${p.slug}`,
+          })),
         },
       },
       {
@@ -133,139 +119,72 @@ export default function Home() {
         <HeroShader />
         <span className="hero-pill label">
           <i className="hero-dot" aria-hidden="true" />
-          {itemTotal} curated tools, skills &amp; web inspos across {categoryCount} categories
+          {itemTotal} links in {categoryCount} categories
         </span>
-        <h1>
-          Tools, skills &amp; inspo for <span style={{ color: "var(--color-primary)" }}>AI-native builders.</span>
+        <h1 className="page-title">
+          Tools, skills &amp; inspo for <span className="hero-accent">AI-native builders.</span>
         </h1>
         <p className="hero-sub">
-          Connect Stashcube to your AI agent via Skill or MCP to recommend skills, pull web inspiration, and find UI libraries.
+          Find UI libraries, agent skills and website inspiration yourself, or connect your AI agent and let it look for you.
         </p>
+        <div className="hero-search">
+          <SearchBox placeholder="Search tools, skills and sites" />
+        </div>
 
-        <HeroTerminal siteUrl={SITE_URL} />
+        <AgentInstall mode="compact" siteUrl={SITE_URL} />
 
         <div className="hero-actions">
-          <Link className="btn p" href="/c/ui">
+          <Link className="btn p" href="/packs">
             <span className="t">
-              Browse library <PixelArrow />
+              Get a starter pack <PixelArrow />
             </span>
             <PixelCells kind="btn" />
           </Link>
-          <Link className="btn s" href="/packs">
-            <span className="t">Starter packs ({totalPacks})</span>
-          </Link>
-          <Link className="btn s" href="/agents">
-            <span className="t">Connect MCP</span>
-          </Link>
+          <a className="btn s" href="#browse-categories">
+            <span className="t">Browse categories</span>
+          </a>
         </div>
-
-        <nav className="hero-lanes" aria-label="Popular lanes">
-          {HERO_LANES.map((lane) => (
-            <Link key={lane.href} href={lane.href}>
-              {lane.label}
-            </Link>
-          ))}
-        </nav>
       </section>
 
-      <section className="flow-grid" aria-label="Choose your workflow">
-        <article className="flow-card">
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <div className="flow-card-head">
-            <span className="label flow-kicker">Flow 01 · Use AI skills</span>
-            <h2>Equip your coding agent</h2>
-            <p>Grab a ready-made pack for your project type, or browse all {allSkills.length} skills one by one.</p>
-          </div>
-          <div className="flow-routes">
-            <Link href="/packs" className="flow-route">
-              <span className="flow-route-copy">
-                <strong>Starter packs</strong>
-                <span>Bundled skills grouped by job, ready in one command</span>
-              </span>
-              <span className="flow-route-meta">{totalPacks} packs →</span>
-            </Link>
-            <a href="#skills-catalogue" className="flow-route">
-              <span className="flow-route-copy">
-                <strong>Self-browse skills</strong>
-                <span>Filter individual agent skills by domain and copy install lines</span>
-              </span>
-              <span className="flow-route-meta">{allSkills.length} skills →</span>
-            </a>
-          </div>
-        </article>
-
-        <article className="flow-card">
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <i className="c" aria-hidden="true" />
-          <div className="flow-card-head">
-            <span className="label flow-kicker">Flow 02 · Inspiration &amp; tools</span>
-            <h2>Find references &amp; libraries</h2>
-            <p>Study real site designs by palette and mood, or pick UI, 3D, shader and motion tools.</p>
-          </div>
-          <div className="flow-routes">
-            <Link href="/c/inspiration" className="flow-route">
-              <span className="flow-route-copy">
-                <strong>Web inspiration</strong>
-                <span>Real websites tagged by theme, layout, motion and hex palette</span>
-              </span>
-              <span className="flow-route-meta">{inspoItems.length} sites →</span>
-            </Link>
-            <a href="#browse-categories" className="flow-route">
-              <span className="flow-route-copy">
-                <strong>Tools &amp; UI libraries</strong>
-                <span>Components, icons, fonts, 3D engines, shaders and motion libs</span>
-              </span>
-              <span className="flow-route-meta">{toolsAndRefsTotal} links →</span>
-            </a>
-          </div>
-        </article>
-      </section>
-
-      <section>
-        <div className="section-head">
-          <span className="label">Skill packs · Start in 10 seconds</span>
-          <Link href="/packs">See all {totalPacks} packs →</Link>
-        </div>
-        <PackCategoryTabs tabs={packCats.map((c) => ({ slug: c.slug, title: c.title, count: c.packs.length }))}>
-          {packCats.map((c) => (
-            <div key={c.slug}>
-              <p className="pack-cat-summary">{c.summary}</p>
-              <div className="bundle-grid">
-                {c.packs.slice(0, HOME_PACKS_PER_CATEGORY).map((pack) => (
-                  <PackCard key={pack.slug} pack={pack} headingLevel="h3" />
-                ))}
-              </div>
-              {c.packs.length > HOME_PACKS_PER_CATEGORY ? (
-                <Link className="pack-cat-more" href={`/packs#${c.slug}`}>
-                  See all {c.packs.length} {c.title} packs →
+      <section aria-labelledby="start-heading">
+        <h2 id="start-heading">Two ways to start</h2>
+        <div className="doors">
+          {doors.map((d) => (
+            <article key={d.href} className="card door-card">
+              <i className="c" aria-hidden="true" />
+              <i className="c" aria-hidden="true" />
+              <i className="c" aria-hidden="true" />
+              <i className="c" aria-hidden="true" />
+              <span className="label door-kicker">{d.kicker}</span>
+              <h3 className="card-title">
+                <Link href={d.href} className="card-link">
+                  {d.title}
                 </Link>
-              ) : null}
-            </div>
+              </h3>
+              <p className="card-desc">{d.text}</p>
+              <span className="card-go" aria-hidden="true">
+                {d.more}
+              </span>
+            </article>
           ))}
-        </PackCategoryTabs>
+        </div>
       </section>
 
-      <HomeSkillsCatalog skills={allSkills} subcategories={subcategories} />
-
-      <section>
+      <section aria-labelledby="packs-heading">
         <div className="section-head">
-          <span className="label">Web inspiration · Visual references for humans &amp; MCP</span>
-          <Link href="/c/inspiration">See all {inspoItems.length} sites →</Link>
+          <h2 id="packs-heading">Top starter packs</h2>
+          <Link href="/packs">All {packTotal} packs →</Link>
         </div>
-        <div className="grid">
-          {inspoPreview.map((i, n) => (
-            <ItemTile key={i.slug} item={i} priority={n < 4} />
+        <div className="bundle-grid">
+          {featured.map((pack) => (
+            <PackCard key={pack.slug} pack={pack} headingLevel="h3" />
           ))}
         </div>
       </section>
 
-      <section id="browse-categories">
-        <span className="label">Browse by category</span>
+      <section id="browse-categories" aria-labelledby="categories-heading">
+        <h2 id="categories-heading">Browse {categoryCount} categories</h2>
+        <p className="section-sub">{itemTotal} links in total. Some are listed in more than one category.</p>
         <div className="grid cat-grid">
           {groups.flatMap((g) =>
             g.categories.map((c) => (
@@ -276,32 +195,31 @@ export default function Home() {
                 group={g.name}
                 description={c.description}
                 count={c.count}
+                variant="compact"
               />
             )),
           )}
         </div>
       </section>
 
-      <section>
+      <section aria-labelledby="latest-heading">
         <div className="section-head">
-          <span className="label">Latest additions</span>
-          <Link href="/new">See all →</Link>
+          <h2 id="latest-heading">Latest additions</h2>
+          <Link href="/new" aria-label="See all latest additions">
+            See all →
+          </Link>
         </div>
-        <div className="grid">
+        <div className="grid latest-grid">
           {latest.map((i) => (
             <ItemTile key={i.slug} item={i} />
           ))}
         </div>
-      </section>
 
-      <section className="home-faq" aria-labelledby="faq-heading">
-        <div className="section-head">
-          <span id="faq-heading" className="label">
-            Frequently asked questions
-          </span>
+        <div className="section-head home-faq">
+          <h2 id="faq-heading">Common questions</h2>
           <Link href="/about">About Stashcube →</Link>
         </div>
-        <div className="faq-list">
+        <div className="faq-list" role="group" aria-labelledby="faq-heading">
           {faqItems.map((item) => (
             <details key={item.q} className="faq-item">
               <summary>

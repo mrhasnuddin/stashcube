@@ -17,6 +17,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const tileSvg = await readFile(path.join(root, 'brand', 'stashcube-tile.svg'), 'utf8');
 
+// Opal sheen on the accent words: the hard pixel bands of --gradient-opal-bands
+const PEARL = 'background:linear-gradient(105deg,#B8F2E6 0 40%,#C7C2FF 0 70%,#7E8CE0 0);-webkit-background-clip:text;background-clip:text;color:transparent';
+
 const page = (w, h, square) => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Martian+Mono:wght@500&display=block" rel="stylesheet">
@@ -28,13 +31,13 @@ canvas{position:absolute;inset:0}
 .logo{display:flex;align-items:center;gap:${square ? 28 : 22}px}
 .logo svg{width:${square ? 90 : 75}px;height:${square ? 90 : 75}px}
 .word{font-weight:800;letter-spacing:-0.03em;font-size:${square ? 76 : 62}px;line-height:1}
-.word b{color:#95D914;font-weight:800}
+.word b{${PEARL};font-weight:800}
 h1{font-weight:800;letter-spacing:-0.035em;line-height:1.02;font-size:${square ? 118 : 76}px;max-width:${square ? 960 : 860}px;text-wrap:balance}
 h1 .nb{white-space:nowrap}
-h1 em{font-style:normal;color:#95D914}
+h1 em{font-style:normal;${PEARL}}
 .foot{font-family:'Martian Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:${square ? 25 : 20}px;color:#8C8C8C;display:flex;flex-direction:${square ? "column" : "row"};gap:${square ? 14 : 28}px;align-items:${square ? "flex-start" : "center"};margin-top:${square ? 56 : 36}px;white-space:nowrap}
 .foot .row{display:flex;gap:18px;align-items:center}
-.foot .row i{width:8px;height:8px;background:#95D914;display:block}
+.foot .row i{width:8px;height:8px;background:#C7C2FF;display:block}
 .foot>span{color:#F5F5F5}
 </style></head><body>
 <canvas id="c" width="${w}" height="${h}"></canvas>
@@ -51,11 +54,11 @@ const B8=(()=>{let m=[[0]];for(let n=1;n<8;n*=2){const t=[];for(let y=0;y<2*n;y+
 const rng=s=>()=>{s|=0;s=(s+0x6d2b79f5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
 const noise=(a,b,s)=>(Math.sin(a*.37+b*.21+s)+Math.sin(a*.11-b*.43+s*2.3)+Math.sin(a*.07+b*.05+s*5.1))/3;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),w=${w},h=${h},cell=${square ? 20 : 16},rnd=rng(7);
-const shades=[[.78,'#95D914'],[.55,'#6C9E0E'],[.3,'#4A6D0A'],[0,'#33480A']];
+const shades=[[.78,'#C7C2FF'],[.55,'#7E8CE0'],[.3,'#4F4B7A'],[0,'#2C2A4A']];
 for(let j=0;j<Math.ceil(h/cell);j++)for(let i=0;i<Math.ceil(w/cell);i++){
   const x=i*cell,y=j*cell,f=1-Math.hypot((w-x)/(w*.7),(y/h)*${square ? 1.6 : 1.9})+noise(i,j,3)*.28;
   if(f<=0||f<=(B8[j%8][i%8]+.5)/64)continue;
-  let c=shades.find(s=>f>=s[0])[1];if(f>.35&&rnd()<.025)c='#C2F25A';
+  let c=shades.find(s=>f>=s[0])[1];if(f>.35&&rnd()<.025)c='#B8F2E6';
   ctx.fillStyle=c;ctx.fillRect(x,y,cell-2,cell-2)}
 </script></body></html>`;
 
@@ -76,7 +79,7 @@ for (const [file, w, h, square] of [
 }
 await browser.close();
 
-// icons: the lime tile, nearest-neighbour from its 15x15 grid so the pixels stay sharp
+// icons: the opal tile, nearest-neighbour from its 15x15 grid so the pixels stay sharp
 const tile15 = await sharp(Buffer.from(tileSvg), { density: 72 }).png().toBuffer();
 const scaled = (size) => sharp(tile15).resize(size, size, { kernel: 'nearest' });
 // padded on black, for the home-screen and manifest icons (the tile sits inside the safe zone)

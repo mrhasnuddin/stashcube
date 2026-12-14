@@ -42,7 +42,7 @@ const TOOLS = [
   {
     name: "stashcube_recommend_setup",
     description:
-      "Given a project goal, recommend the best Stashcube Starter Pack (with core skills and related alternatives so the agent can choose what fits), matching visual inspirations, and companion libraries.",
+      "Given a project goal, suggest a Stashcube starter pack if one fits, plus website references and companion libraries. recommendedPacks is empty when nothing fits.",
     annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -95,7 +95,7 @@ const TOOLS = [
   {
     name: "stashcube_get_pack",
     description:
-      "Get install commands, agent prompt, core skills, alternatives, companion tools and site references for a pack (or pass 'all' to list every pack).",
+      "Get install commands, agent prompt, skills, companion tools and site references for a pack (or pass 'all' to list every pack).",
     annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",

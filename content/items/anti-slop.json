@@ -15,6 +15,11 @@
     "npx antislop-ai",
     "npx skills add miqdadbadjuber/anti-slop"
   ],
+  "installMode": "either",
+  "installLabels": [
+    "Full installer",
+    "Skill folders only"
+  ],
   "thumbnail": "/thumbs/anti-slop.webp",
   "addedAt": "2026-10-20T13:33:15.817Z",
   "source": "manual",

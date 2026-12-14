@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { PageHeader } from "@/components/PageHeader";
-import { getCategory, groupsWithCategories, itemsInCategory } from "@/lib/content";
+import { getCategory, groupsWithCategories, itemsInCategory, type Category } from "@/lib/content";
+import { plural } from "@/lib/plural";
 import { pageMeta, safeJsonLd, SITE_URL } from "@/lib/site";
+
+const describe = (cat: Category, count: number) => `${cat.description} ${plural(count, "link")} on Stashcube.`;
 
 export function generateStaticParams() {
   return groupsWithCategories().flatMap((g) => g.categories.map((c) => ({ category: c.slug })));
@@ -16,7 +19,7 @@ export async function generateMetadata(props: PageProps<"/c/[category]">): Promi
   const count = itemsInCategory(category).length;
   return pageMeta({
     title: cat.name,
-    description: `${cat.description} Browse ${count} curated ${cat.name.toLowerCase()} resources on Stashcube.`,
+    description: describe(cat, count),
     path: `/c/${category}`,
   });
 }
@@ -41,7 +44,7 @@ export default async function CategoryPage(props: PageProps<"/c/[category]">) {
       {
         "@type": "CollectionPage",
         name: cat.name,
-        description: `${cat.description} Browse ${items.length} curated ${cat.name.toLowerCase()} resources on Stashcube.`,
+        description: describe(cat, items.length),
         url: `${SITE_URL}/c/${cat.slug}`,
         mainEntity: {
           "@type": "ItemList",
@@ -62,8 +65,7 @@ export default async function CategoryPage(props: PageProps<"/c/[category]">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <PageHeader trail={[{ label: cat.group }, { label: cat.name }]} />
       <div className="page-head">
-        <span className="label">{cat.group}</span>
-        <h1>{cat.name}</h1>
+        <h1 className="page-title">{cat.name}</h1>
         <p>{cat.description}</p>
       </div>
       <Gallery items={items} subcategories={cat.subcategories} />

@@ -3,11 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PackInstall } from "@/components/PackInstall";
 import { PageHeader } from "@/components/PageHeader";
-import { SkillCard } from "@/components/SkillCard";
-import { getCategory } from "@/lib/content";
+import { PackSkillCard, SkillCard } from "@/components/SkillCard";
+import { getCategory, getItem } from "@/lib/content";
 import { packThemeFor } from "@/lib/pack-themes";
 import { allPacks, getPack, getPackCategory } from "@/lib/packs";
+import { plural } from "@/lib/plural";
 import { SITE_URL, pageMeta, safeJsonLd } from "@/lib/site";
+
+/** An inline skill is named after its folder, and an item page for that skill uses the same name as its slug. */
+const itemHrefOf = (skillName: string) => (getItem(skillName) ? `/item/${skillName}` : undefined);
 
 export function generateStaticParams() {
   return allPacks().map((p) => ({ slug: p.slug }));
@@ -19,7 +23,7 @@ export async function generateMetadata(props: PageProps<"/packs/[slug]">): Promi
   if (!pack) return {};
   return pageMeta({
     title: pack.title,
-    description: `${pack.summary} Install ${pack.skillCount} curated agent skills in one command.`,
+    description: `${pack.summary} Includes ${plural(pack.skillCount, "agent skill")}, install commands and an agent prompt.`,
     path: `/packs/${pack.slug}`,
   });
 }
@@ -35,13 +39,11 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
   const theme = packThemeFor(pack.slug, pack.category);
   const skillsCategory = getCategory("skills");
   const subNameBySlug = new Map((skillsCategory?.subcategories ?? []).map((s) => [s.slug, s.name]));
-  const cols = pack.skillCount === 4 ? "4" : "3";
   const listed = pack.inlineSkills.length
-    ? pack.inlineSkills.map((s) => ({
-        name: s.name,
-        description: s.description,
-        url: s.url,
-      }))
+    ? pack.inlineSkills.map((s) => {
+        const itemHref = itemHrefOf(s.name);
+        return { name: s.name, description: s.description, url: itemHref ? `${SITE_URL}${itemHref}` : s.url };
+      })
     : pack.skills.map((s) => ({
         name: s.title,
         description: s.description,
@@ -111,8 +113,13 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
         ]}
       />
 
-      <div className="pack-sub-chrome">
-        <Link href={categoryHref} className="btn s pack-back-btn">
+      <div className="page-head">
+        <h1 className="page-title">{pack.title}</h1>
+        <p>{pack.summary}</p>
+      </div>
+
+      <div className="pack-nav">
+        <Link href={categoryHref} className="btn s">
           <span className="t">← {category.title}</span>
         </Link>
         <nav className="pack-switcher-pills" aria-label={`Switch ${category.title} pack`}>
@@ -143,11 +150,9 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
               ))}
             </span>
             <span className="label">
-              {pack.audience} · {pack.skillCount} {pack.skillCount === 1 ? "skill" : "skills"}
+              {pack.audience} · {plural(pack.skillCount, "skill")}
             </span>
           </div>
-          <h1>{pack.title}</h1>
-          <p>{pack.summary}</p>
           {pack.credit ? (
             <p className="pack-credit">
               Skills by <a href={pack.credit.url}>{pack.credit.name}</a>
@@ -161,41 +166,24 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
           ) : null}
         </div>
 
-        <PackInstall cliCommand={pack.cliCommand} commandsBlock={pack.commandsBlock} agentPrompt={pack.agentPrompt} />
+        <PackInstall commands={pack.commands} skillCount={pack.skillCount} agentPrompt={pack.agentPrompt} />
       </section>
 
       <section aria-labelledby="pack-skills-heading">
-        <div className="pack-sub-grid-head">
-          <h2 id="pack-skills-heading">
-            {pack.skillCount} {pack.skillCount === 1 ? "skill" : "skills"} in this pack.
-          </h2>
-          <span className="label">
-            {pack.cliCommand
-              ? `One command installs all ${pack.skillCount} skills`
-              : "Use the agent prompt above to install"}
-          </span>
+        <div className="pack-skills-head">
+          <h2 id="pack-skills-heading">{plural(pack.skillCount, "skill")} in this pack</h2>
         </div>
 
-        {pack.inlineSkills.length ? (
-          <ol className="pack-inline-skills">
-            {pack.inlineSkills.map((skill) => (
-              <li key={skill.name}>
-                <a href={skill.url}>
-                  <code>{skill.name}</code>
-                </a>
-                <p>{skill.description}</p>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <div className="catalog-grid pack-skills-grid" data-cols={cols}>
-            {pack.skills.map((skill, idx) => {
-              const subSlug = skill.subs[0] ?? skill.subcategory ?? "";
-              const subLabel = subNameBySlug.get(subSlug) ?? skill.categoryName ?? "Agent skill";
-              return <SkillCard key={skill.slug} item={skill} subLabel={subLabel} priority={idx < 4} />;
-            })}
-          </div>
-        )}
+        <div className="catalog-grid">
+          {pack.inlineSkills.map((skill) => (
+            <PackSkillCard key={skill.name} skill={skill} itemHref={itemHrefOf(skill.name)} />
+          ))}
+          {pack.skills.map((skill, idx) => {
+            const subSlug = skill.subs[0] ?? skill.subcategory ?? "";
+            const subLabel = subNameBySlug.get(subSlug) ?? skill.categoryName ?? "Agent skill";
+            return <SkillCard key={skill.slug} item={skill} subLabel={subLabel} priority={idx < 4} />;
+          })}
+        </div>
 
         {pack.alternatives.length || pack.tools.length || pack.inspirations.length ? (
           <div className="pack-companions">
@@ -204,9 +192,9 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
                 <span className="label pack-companion-label">
                   Related alternatives · Alternatives your agent can compare
                 </span>
-                <div className="pack-alt-strip">
+                <div className="pack-pill-list">
                   {pack.alternatives.map((alt) => (
-                    <Link key={alt.slug} href={`/item/${alt.slug}`} className="pack-alt-pill">
+                    <Link key={alt.slug} href={`/item/${alt.slug}`} className="pack-pill">
                       {alt.title}
                     </Link>
                   ))}
@@ -220,7 +208,7 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
                   <span className="label">Companion tools</span>
                   <div className="pack-pill-list">
                     {pack.tools.map((tool) => (
-                      <Link key={tool.slug} href={`/item/${tool.slug}`}>
+                      <Link key={tool.slug} href={`/item/${tool.slug}`} className="pack-pill">
                         {tool.title}
                       </Link>
                     ))}
@@ -228,10 +216,10 @@ export default async function PackDetailPage(props: PageProps<"/packs/[slug]">) 
                 </div>
 
                 <div className="pack-companion-box">
-                  <span className="label">Web inspiration</span>
+                  <span className="label">Website inspiration</span>
                   <div className="pack-pill-list">
                     {pack.inspirations.map((inspo) => (
-                      <Link key={inspo.slug} href={`/item/${inspo.slug}`}>
+                      <Link key={inspo.slug} href={`/item/${inspo.slug}`} className="pack-pill">
                         {inspo.title}
                       </Link>
                     ))}

@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ItemView } from "@/lib/content";
+import { copyText } from "@/lib/copy-text";
+import { cardInstall } from "@/lib/install-commands";
 import { LazyThumb } from "./LazyThumb";
 import { NewBadge } from "./NewBadge";
 import { PixelPlaceholder } from "./pixel";
+
+const COPIED_MS = 2000;
 
 function authorOf(url: string): string {
   try {
@@ -29,78 +33,69 @@ function badgeOf(install?: string[]): "PLUGIN" | "NPM" | "CLI" | null {
   return "CLI";
 }
 
-async function copyCommand(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch {
-      ok = false;
-    }
-    ta.remove();
-    return ok;
-  }
+function Shell({ url, cover, title, description, foot }: { url: string; cover?: ReactNode; title: ReactNode; description: string; foot: ReactNode }) {
+  const author = authorOf(url);
+  return (
+    <article className="card">
+      <i className="c" aria-hidden="true" />
+      <i className="c" aria-hidden="true" />
+      <i className="c" aria-hidden="true" />
+      <i className="c" aria-hidden="true" />
+      {cover}
+      <div className="card-body">
+        <div className="skill-author">
+          <span className="skill-monogram" aria-hidden="true">
+            {author.slice(0, 2)}
+          </span>
+          <span className="skill-author-handle">{author}</span>
+        </div>
+        <h3 className="card-title">{title}</h3>
+        <p className="card-desc">{description}</p>
+        <div className="card-foot">{foot}</div>
+      </div>
+    </article>
+  );
 }
 
-/** Alyn-inspired skill card with inset thumbnail, author handle, quick CLI copy, and category chip. */
-export function SkillCard({
-  item,
-  subLabel,
-  priority = false,
-}: {
-  item: ItemView;
-  subLabel: string;
-  priority?: boolean;
-}) {
+function CopyAction({ label, command, name }: { label: string; command: string; name: string }) {
   const [copied, setCopied] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
-  const author = authorOf(item.url);
-  const initials = author.slice(0, 2);
-  const badge = badgeOf(item.install);
-  const cmd = item.install?.[0]?.trim();
-
-  const handleCopy = async () => {
-    if (!cmd) return;
-    const ok = await copyCommand(cmd);
-    if (!ok) return;
+  const copy = async () => {
+    if (!(await copyText(command))) return;
     setCopied(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopied(false), 1400);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), COPIED_MS);
   };
 
   return (
-    <article className="skill-card">
-      <i className="c" aria-hidden="true" />
-      <i className="c" aria-hidden="true" />
-      <i className="c" aria-hidden="true" />
-      <i className="c" aria-hidden="true" />
+    <button type="button" className="card-action" data-copied={copied ? "true" : undefined} onClick={copy}>
+      <span aria-live="polite">{copied ? "Copied" : label}</span>
+      <span className="sr"> for {name}</span>
+    </button>
+  );
+}
 
-      <Link href={`/item/${item.slug}`} className="skill-card-link">
-        <div className="skill-card-thumb">
+/** A skill with its own item page. The whole card opens it; the footer action copies the command or leads to the steps. */
+export function SkillCard({ item, subLabel, priority = false }: { item: ItemView; subLabel: string; priority?: boolean }) {
+  const badge = badgeOf(item.install);
+  const action = cardInstall(item);
+  const href = `/item/${item.slug}`;
+
+  return (
+    <Shell
+      url={item.url}
+      cover={
+        <div className="card-cover">
           {item.thumbnail ? (
-            <LazyThumb
-              src={item.thumbnail}
-              fill
-              sizes="(max-width: 820px) 100vw, 320px"
-              priority={priority}
-              className="thumb-img"
-            />
+            <LazyThumb src={item.thumbnail} fill sizes="(max-width: 820px) 100vw, 320px" priority={priority} className="thumb-img" />
           ) : (
             <PixelPlaceholder seed={item.slug} />
           )}
@@ -115,38 +110,49 @@ export function SkillCard({
             </span>
           ) : null}
         </div>
+      }
+      title={
+        <Link href={href} className="card-link">
+          {item.title}
+        </Link>
+      }
+      description={item.description}
+      foot={
+        <>
+          {action.kind === "copy" ? (
+            <CopyAction label={action.label} command={action.command} name={item.title} />
+          ) : (
+            <Link href={href} className="card-action" aria-label={`${action.label.replace(" →", "")} for ${item.title}`}>
+              {action.label}
+            </Link>
+          )}
+          <span className="card-tag">{subLabel}</span>
+        </>
+      }
+    />
+  );
+}
 
-        <div className="skill-card-body">
-          <div className="skill-author">
-            <span className="skill-monogram" aria-hidden="true">
-              {initials}
-            </span>
-            <span className="skill-author-handle">{author}</span>
-          </div>
-          <strong className="skill-card-title">{item.title}</strong>
-          <p className="skill-card-desc">{item.description}</p>
-        </div>
-      </Link>
+type PackSkill = { name: string; description: string; url: string };
 
-      <div className="skill-card-foot">
-        {cmd ? (
-          <button
-            type="button"
-            className="skill-copy-inline"
-            data-copied={copied ? "true" : undefined}
-            title={cmd}
-            onClick={handleCopy}
-          >
-            <span aria-hidden="true">$</span>
-            <span>{copied ? "Copied" : "Copy CLI"}</span>
-          </button>
-        ) : (
-          <Link href={`/item/${item.slug}`} className="skill-card-more">
-            Details →
+/** A skill written into a pack. It opens its item page when Stashcube has one (`itemHref`), else the maker's page in a new tab. */
+export function PackSkillCard({ skill, itemHref }: { skill: PackSkill; itemHref?: string }) {
+  return (
+    <Shell
+      url={skill.url}
+      title={
+        itemHref ? (
+          <Link href={itemHref} className="card-link">
+            {skill.name}
           </Link>
-        )}
-        <span className="skill-cat-chip">{subLabel}</span>
-      </div>
-    </article>
+        ) : (
+          <a href={skill.url} className="card-link" target="_blank" rel="noopener noreferrer">
+            {skill.name}
+          </a>
+        )
+      }
+      description={skill.description}
+      foot={<span className="card-tag">{itemHref ? "View details →" : "Opens in new tab ↗"}</span>}
+    />
   );
 }

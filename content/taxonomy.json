@@ -107,6 +107,45 @@
       "name": "Create",
       "categories": [
         {
+          "slug": "inspiration",
+          "name": "Website Inspiration",
+          "description": "Individual websites worth keeping for reference, grouped by industry.",
+          "subcategories": [
+            {
+              "slug": "web3-crypto",
+              "name": "Web3 and Crypto"
+            },
+            {
+              "slug": "saas-ai",
+              "name": "SaaS and AI"
+            },
+            {
+              "slug": "3d-immersive",
+              "name": "3D and Immersive"
+            },
+            {
+              "slug": "architecture",
+              "name": "Architecture"
+            },
+            {
+              "slug": "corporate",
+              "name": "Corporate and Industrial"
+            },
+            {
+              "slug": "studios-agencies",
+              "name": "Studios and Agencies"
+            },
+            {
+              "slug": "film-entertainment",
+              "name": "Film and Entertainment"
+            },
+            {
+              "slug": "portfolios",
+              "name": "Portfolios"
+            }
+          ]
+        },
+        {
           "slug": "3d-tools",
           "name": "3D Tools",
           "description": "Tools and libraries for 3D on the web.",
@@ -181,45 +220,6 @@
           "slug": "logos",
           "name": "Logos",
           "description": "Logo references and tools to test your own."
-        },
-        {
-          "slug": "inspiration",
-          "name": "Website Inspiration",
-          "description": "Individual websites worth keeping for reference, grouped by industry.",
-          "subcategories": [
-            {
-              "slug": "web3-crypto",
-              "name": "Web3 and Crypto"
-            },
-            {
-              "slug": "saas-ai",
-              "name": "SaaS and AI"
-            },
-            {
-              "slug": "3d-immersive",
-              "name": "3D and Immersive"
-            },
-            {
-              "slug": "architecture",
-              "name": "Architecture"
-            },
-            {
-              "slug": "corporate",
-              "name": "Corporate and Industrial"
-            },
-            {
-              "slug": "studios-agencies",
-              "name": "Studios and Agencies"
-            },
-            {
-              "slug": "film-entertainment",
-              "name": "Film and Entertainment"
-            },
-            {
-              "slug": "portfolios",
-              "name": "Portfolios"
-            }
-          ]
         },
         {
           "slug": "galleries",

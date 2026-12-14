@@ -58,8 +58,7 @@ export default function ChangelogPage() {
     <>
       <PageHeader trail={[{ label: "Changelog" }]} />
       <div className="page-head">
-        <span className="label">Changelog</span>
-        <h1>What changed</h1>
+        <h1 className="page-title">What changed</h1>
         <p>The latest build first. Big updates get their own version, and the small fixes and tweaks around them are folded in.</p>
       </div>
       {latest ? (
@@ -73,14 +72,14 @@ export default function ChangelogPage() {
         </section>
       ) : null}
       {older.length ? (
-        <section className="log-box log-older" aria-label="Earlier builds">
-          <span className="label log-flag">Earlier builds</span>
+        <section className="log-box log-older" aria-labelledby="earlier-builds">
+          <h2 id="earlier-builds">Earlier builds</h2>
           {older.map((e) => (
             <details className="log-fold" key={e.version}>
               <summary>
                 <div>
                   <Meta e={e} />
-                  <h2>{e.title}</h2>
+                  <h3 className="card-title">{e.title}</h3>
                 </div>
                 <span className="log-toggle" aria-hidden="true">
                   <span className="log-plus" />

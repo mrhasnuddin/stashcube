@@ -19,9 +19,9 @@ export function Footer() {
         </div>
         <nav className="site-footer-links" aria-label="Footer">
           <Link href="/packs">Starter packs</Link>
-          <Link href="/c/inspiration">Web inspo</Link>
-          <Link href="/agents">MCP and agents</Link>
-          <Link href="/new">Recently added</Link>
+          <Link href="/c/inspiration">Website Inspiration</Link>
+          <Link href="/agents">Connect your agent</Link>
+          <Link href="/new">Latest additions</Link>
           <Link href="/changelog">Changelog</Link>
           <Link href="/about">About</Link>
           <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">
@@ -29,9 +29,6 @@ export function Footer() {
           </a>
           <a href="/llms.txt" target="_blank" rel="noopener noreferrer">
             llms.txt
-          </a>
-          <a href="/mcp" target="_blank" rel="noopener noreferrer">
-            /mcp
           </a>
         </nav>
       </div>

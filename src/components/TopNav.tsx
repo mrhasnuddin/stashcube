@@ -4,9 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NewBadge } from "./NewBadge";
-import { PixelCells } from "./PixelCells";
 import { SearchBox } from "./SearchBox";
-import { LogoTile, PixelArrow } from "./pixel";
+import { LogoTile } from "./pixel";
 
 type NavCategory = {
   slug: string;
@@ -113,19 +112,13 @@ export function TopNav({
               aria-current={pathname === "/agents" ? "page" : undefined}
               onClick={closeMenus}
             >
-              MCP
+              Connect
             </Link>
           </nav>
         </div>
 
         <div className="topnav-right">
           <SearchBox />
-          <Link className="btn p topnav-cta" href="/agents" onClick={closeMenus}>
-            <span className="t">
-              Get MCP <PixelArrow />
-            </span>
-            <PixelCells kind="btn" />
-          </Link>
         </div>
 
         <button
@@ -140,7 +133,7 @@ export function TopNav({
       </div>
 
       {skillsOpen ? (
-        <div id="skills-dropdown" className="mega-menu" role="region" aria-label="Agent skill routes">
+        <div id="skills-dropdown" className="mega-menu" role="region" aria-label="Skills">
           <div className="mega-menu-inner skills-drop-panel">
             <i className="c" aria-hidden="true" />
             <i className="c" aria-hidden="true" />
@@ -148,14 +141,14 @@ export function TopNav({
             <i className="c" aria-hidden="true" />
             <div className="skills-drop-grid">
               <Link href="/packs" className="drop-route" onClick={closeMenus}>
-                <span className="label">Route A · Bundled</span>
+                <span className="label">Get a bundle</span>
                 <strong>Starter packs ({packCount})</strong>
-                <span>Ready-to-install skill packs grouped by job, each with its own subpage and CLI line.</span>
+                <span>Agent skills grouped by job. Open a pack to see its install commands.</span>
               </Link>
               <Link href="/c/skills" className="drop-route" onClick={closeMenus}>
-                <span className="label">Route B · Self-browse</span>
-                <strong>Browse all skills ({skillCount})</strong>
-                <span>Filter individual agent skills by domain, copy one install line, or inspect each resource.</span>
+                <span className="label">Browse yourself</span>
+                <strong>Agent Skills ({skillCount})</strong>
+                <span>Filter single skills and pick only what you need.</span>
               </Link>
             </div>
           </div>
@@ -184,7 +177,6 @@ export function TopNav({
                         <span className="mega-link-name">{c.name}</span>
                         <span className="mega-link-meta">
                           <NewBadge since={c.newSince} />
-                          <span className="mono-count">{c.count}</span>
                         </span>
                       </Link>
                     </li>
@@ -206,13 +198,13 @@ export function TopNav({
               Starter packs ({packCount})
             </Link>
             <Link href="/c/skills" className="mobile-nav-item" onClick={closeMenus}>
-              Browse skills ({skillCount})
+              Agent Skills ({skillCount})
             </Link>
             <Link href="/c/inspiration" className="mobile-nav-item" onClick={closeMenus}>
-              Web inspo
+              Website Inspiration
             </Link>
             <Link href="/agents" className="mobile-nav-item" onClick={closeMenus}>
-              Get MCP
+              Connect your agent
             </Link>
           </div>
           <div className="mobile-drawer-groups">
@@ -223,7 +215,6 @@ export function TopNav({
                   {g.categories.map((c) => (
                     <Link key={c.slug} href={`/c/${c.slug}`} className="mobile-cat-link" onClick={closeMenus}>
                       <span>{c.name}</span>
-                      <span className="mono-count">{c.count}</span>
                     </Link>
                   ))}
                 </div>

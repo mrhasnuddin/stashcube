@@ -16,7 +16,13 @@
   "order": 167,
   "install": [
     "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/gstack",
-    "cd ~/gstack && ./setup"
+    "cd ~/gstack",
+    "./setup"
+  ],
+  "installLabels": [
+    "Mac, Linux or Git Bash",
+    "Mac, Linux or Git Bash",
+    "Mac, Linux or Git Bash"
   ],
   "subcategory": "backend-systems"
 }
