@@ -275,4 +275,5 @@ export const descriptions = {
   'bento-ui-motion-grid': 'Free agent skill for building silent, 120fps animated bento grids of product UI cards rendered frame-by-frame in HTML with a 60fps X export.',
   'uipeak': 'UI components built on shaders, springs, and physics where every element moves, with copyable code by Harshil Acharya.',
   'awesome-claude-video-skills': 'Curated directory of 180+ open-source video, HyperFrames, Remotion, and motion-graphics skills for Claude Code and Codex, each security-graded and benchmarked.',
+  'brand-teardown-kit': 'Claude Code plugin that estimates how a young DTC or CPG consumer brand is performing from public sources using six parallel research agents.',
 };

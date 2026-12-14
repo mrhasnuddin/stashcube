@@ -1,0 +1,32 @@
+{
+  "slug": "brand-teardown-kit",
+  "title": "Brand Teardown Kit",
+  "url": "https://github.com/pvilk/brand-teardown-kit",
+  "description": "Claude Code plugin that estimates how a young DTC or CPG consumer brand is performing from public sources using six parallel research agents.",
+  "category": "skills",
+  "subcategory": "logo-brand",
+  "tags": [
+    "skills",
+    "claude-code",
+    "branding",
+    "research",
+    "dtc",
+    "cpg",
+    "agents",
+    "open-source"
+  ],
+  "install": [
+    "/plugin marketplace add pvilk/brand-teardown-kit",
+    "/plugin install brand-teardown@brand-teardown-kit"
+  ],
+  "also": [
+    {
+      "category": "tools",
+      "subcategory": "productivity"
+    }
+  ],
+  "thumbnail": "/thumbs/brand-teardown-kit.webp",
+  "addedAt": "2026-12-14T07:14:00.000Z",
+  "source": "manual",
+  "order": 290
+}
